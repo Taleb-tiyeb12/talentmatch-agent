@@ -1,0 +1,8 @@
+**Senior ASP.NET MVC Web Developer – Full‑Stack & SharePoint Specialist**
+
+- 10+ years of professional experience with ASP.NET MVC, C#, and full‑stack web development.  
+- Proven track record migrating legacy applications (e.g., ColdFusion, legacy .NET) to modern ASP.NET architectures.  
+- Strong expertise in SQL Server, MySQL, Oracle, and designing data‑driven dashboards using Highcharts or similar visualization libraries.  
+- Hands‑on experience with SharePoint development, customization, and integration within enterprise environments.  
+- Proficient in front‑end technologies: HTML5, CSS3, JavaScript, jQuery, Bootstrap, and responsive UI design.  
+- Familiarity with CI/CD pipelines, TFS/Azure DevOps, Git, and automated build/deployment processes.

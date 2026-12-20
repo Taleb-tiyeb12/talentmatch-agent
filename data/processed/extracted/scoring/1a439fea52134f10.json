@@ -1,0 +1,105 @@
+{
+  "score": 35.2,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "Windows network administration (domain)"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree mentioned."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Engineering Technician 01/2014 - Current",
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference.",
+        "Installation of network systems."
+      ],
+      "justification": "Resume shows multiple years in engineering technician roles with hardware and networking tasks."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference."
+      ],
+      "justification": "Shows ability to analyze hardware issues, though specific troubleshooting examples are limited."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of Windows domain administration."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Assist in implementing production software in a high volume manufacturing environment."
+      ],
+      "justification": "Indicates involvement in software implementation and hardware analysis, meeting basic requirement."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Use MS Excel and PowerPoint to create presentations and spreadsheets."
+      ],
+      "justification": "Demonstrates creation of written materials and presentations."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No evidence of VB6 or MS Access programming."
+    }
+  ],
+  "strengths": [
+    "Extensive multi-year experience as an engineering technician",
+    "Proven ability to set up and manage network infrastructure",
+    "Strong documentation and training skills"
+  ],
+  "gaps": [
+    "Lacks an associate degree",
+    "No Windows domain administration experience",
+    "No VB6 or MS Access programming experience"
+  ],
+  "summary": "The candidate has solid hands‑on engineering and networking experience spanning over a decade, with strong documentation and training capabilities. However, key gaps such as the required associate degree, Windows domain administration, and VB6/Access programming limit fit for this role.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 2.17,
+    "llm_calls": 1,
+    "input_tokens": 1562,
+    "output_tokens": 1357,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

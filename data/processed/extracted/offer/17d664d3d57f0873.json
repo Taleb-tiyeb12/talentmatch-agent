@@ -1,0 +1,71 @@
+{
+  "title": "Digital Project Manager",
+  "summary": "The role involves managing a portfolio of digital projects using Prince II methodology, coordinating multi‑disciplinary teams and third‑party vendors, and delivering client updates and reports. The candidate must have digital marketing experience, strong written communication, and be proficient with MS Project and MS Office while holding a clean driving licence.",
+  "min_years_experience": null,
+  "education_level": null,
+  "criteria": [
+    {
+      "name": "Digital Project Management Experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Mid‑weight experience managing digital projects end‑to‑end"
+    },
+    {
+      "name": "Project Management Certification",
+      "category": "education",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Certified in Prince II, PMI, or equivalent practical project management training"
+    },
+    {
+      "name": "Third‑Party Management Skills",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Proven ability to manage external vendors and client relationships"
+    },
+    {
+      "name": "Multi‑Disciplinary Team Leadership",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Demonstrated experience leading teams across multiple disciplines"
+    },
+    {
+      "name": "MS Project Proficiency",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Skilled user of Microsoft Project for planning and tracking"
+    },
+    {
+      "name": "MS Office Proficiency",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Proficient in Microsoft Office suite (Word, Excel, PowerPoint)"
+    },
+    {
+      "name": "Digital Marketing Sector Experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Significant experience working within the digital marketing industry"
+    },
+    {
+      "name": "Written Communication",
+      "category": "soft_skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Excellent writing skills for client reports and project documentation"
+    },
+    {
+      "name": "Clean Driving Licence",
+      "category": "other",
+      "importance": "must_have",
+      "weight": 1,
+      "description": "Full clean driving licence as required for client site visits"
+    }
+  ]
+}

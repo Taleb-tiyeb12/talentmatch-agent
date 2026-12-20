@@ -1,0 +1,71 @@
+{
+  "personal": {
+    "name": "Emily Johnson",
+    "email": "emily.johnson@example.com",
+    "phone": "(555) 165-7304",
+    "location": "San Diego, CA",
+    "birth_year": 1994
+  },
+  "headline": "Finance",
+  "summary": "A versatile, highly motivated, adaptable, and responsible accounting graduate. Possessing highly analytical skill and ability to manage and complete projects to the highest standards. Now wish to transition solid background in accounting and finance towards business and property consultancy, which is a challenging position that will enable me to capitalise my own knowledge and work experience.",
+  "total_years_experience": 13.5,
+  "skills": [
+    "Time management",
+    "Customer relations",
+    "Self-motivated",
+    "Communication skills",
+    "Interpersonal skills",
+    "Multilingual",
+    "Ms Office",
+    "Critical thinking",
+    "Attention to detail",
+    "Creative thinking",
+    "Managerial techniques",
+    "Finance",
+    "Access",
+    "Excel",
+    "Word",
+    "Promotion",
+    "Sales",
+    "C"
+  ],
+  "experiences": [
+    {
+      "title": "Finance",
+      "company": null,
+      "start": "07/2013",
+      "end": "Current",
+      "summary": "Proposed and achieved cost savings, forecasted operating costs, analyzed budgets and financial reports, worked with management to ensure expense plans, performed budgeting/modeling, calculated commissions, and managed petty cash and bank transactions."
+    },
+    {
+      "title": "Junior Auditor",
+      "company": null,
+      "start": "02/2012",
+      "end": "06/2012",
+      "summary": "Analyzed and reviewed cost reports, reported internal control issues, gathered data for internal audits, articulated audit findings, and met with clients to assess business controls and process gaps."
+    }
+  ],
+  "education": [
+    {
+      "degree": "S.E",
+      "field": "Accounting",
+      "institution": "Kwik Kian Gie School of Business",
+      "year": "2013"
+    },
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "Don Bosco 2 Senior High School",
+      "year": "2008"
+    }
+  ],
+  "certifications": [
+    "Wall Street Institute",
+    "KAP A.K Rahman",
+    "PT. Mitra Manunggal Mahardika"
+  ],
+  "languages": [
+    "English",
+    "Indonesian"
+  ]
+}

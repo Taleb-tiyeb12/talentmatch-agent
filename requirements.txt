@@ -1,0 +1,37 @@
+# ─── Environnement ───────────────────────────────────────────────
+python-dotenv>=1.0.1
+pydantic>=2.8.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+scipy>=1.13.0
+
+# ─── LLM & agents (modules 1, 2, 4) ──────────────────────────────
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-groq>=0.2.0
+langgraph>=0.2.30
+langsmith>=0.1.100
+
+# ─── RAG (module 3) ──────────────────────────────────────────────
+chromadb>=0.5.0
+langchain-chroma>=0.1.4
+langchain-huggingface>=0.1.0
+sentence-transformers>=3.0.0
+rank_bm25>=0.2.2
+pymupdf>=1.24.0
+
+# ─── API, interface, PDF ─────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+streamlit>=1.38.0
+fpdf2>=2.7.9
+
+# ─── Données & outils optionnels ─────────────────────────────────
+kaggle>=1.6.17
+six>=1.16.0   # requis par kaggle mais non déclaré
+tavily-python>=0.5.0
+
+# ─── Notebooks ───────────────────────────────────────────────────
+ipykernel>=6.29.0

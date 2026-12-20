@@ -1,0 +1,79 @@
+{
+  "personal": {
+    "name": "Wei Zhang",
+    "email": "wei.zhang@example.com",
+    "phone": "(555) 333-5741",
+    "location": "Chicago, IL",
+    "birth_year": 1982
+  },
+  "headline": "Information Technology Specialist I",
+  "summary": "",
+  "total_years_experience": 22.0,
+  "skills": [
+    "Account Management",
+    "Cables",
+    "Cabling",
+    "Help Desk",
+    "Linux",
+    "MS Exchange Server",
+    "SharePoint",
+    "Network Security",
+    "Desktop Support",
+    "Unix",
+    "HP Unix",
+    "VBScript",
+    "Visual Basic",
+    "Windows Server",
+    "Active Directory",
+    "Geographic Information System",
+    "Group Policy",
+    "SCOM",
+    "SCCM",
+    "PowerShell",
+    "SAN",
+    "Hyper-V",
+    "Lync",
+    "Microsoft System Center",
+    "Operations Manager",
+    "Proofpoint",
+    "iBoss",
+    "ArcGIS",
+    "vSphere",
+    "EMC Networker",
+    "Azure",
+    "MS Office",
+    "Skype for Business",
+    "Track It",
+    "Escape Financial System",
+    "Aeries",
+    "Alertus",
+    "Laserfiche",
+    "Maas360"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Specialist I",
+      "company": null,
+      "start": "07/2008",
+      "end": "Current",
+      "summary": "Serves as LAN Administrator, installs and maintains over 100 servers, manages a Hyper‑V cluster of 9 nodes, administers Exchange 2010, Lync 2013, Active Directory 2012, Microsoft System Center and Operations Manager 2012, Proofpoint spam filter, iBoss web filter, ArcGIS, SANs, writes PowerShell and VBScript scripts, and administers vSphere."
+    },
+    {
+      "title": "Technology Specialist III",
+      "company": null,
+      "start": "06/2001",
+      "end": "07/2008",
+      "summary": "Installed and configured HP network switches, managed servers and SANs, maintained Blackberry Enterprise server, Fedora Core Linux, Windows 2003 domain controllers, wrote VBScript and DOS scripts for automation, implemented district GIS with ArcGIS, installed and supported various software, and used Ghost imaging for computer deployment."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Computer Science courses",
+      "field": null,
+      "institution": null,
+      "year": "2013"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

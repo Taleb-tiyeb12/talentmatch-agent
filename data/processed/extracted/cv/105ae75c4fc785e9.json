@@ -1,0 +1,67 @@
+{
+  "personal": {
+    "name": "Claire Dubois",
+    "email": "claire.dubois@example.com",
+    "phone": "(555) 444-2674",
+    "location": "Chicago, IL",
+    "birth_year": 1987
+  },
+  "headline": "Information Technology Manager/Analyst",
+  "summary": "Innovative and solution-focused web development manager/analyst with extensive experience in program and project management. Skilled in identifying technology needs, creating actionable plans, and leading multidisciplinary teams to implement solutions. Strong leader and team player who develops staff and drives strategic initiatives.",
+  "total_years_experience": 27.5,
+  "skills": [
+    "Project management",
+    "Program management",
+    "Process improvement",
+    "Requirements gathering",
+    "Team leader",
+    "Strategic planning",
+    "Results-oriented",
+    "Effective multi-tasker",
+    "Data analysis",
+    "Team player",
+    "Team building",
+    "Extensive technology experience"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Manager/Analyst",
+      "company": null,
+      "start": "07/2006",
+      "end": "Current",
+      "summary": "Analyzed technology needs of the Graduate College, developed short- and long-term goals, and led multi-disciplinary teams to implement solutions, overseeing multiple websites and managing the IT team."
+    },
+    {
+      "title": "Manager",
+      "company": null,
+      "start": "06/2003",
+      "end": "06/2006",
+      "summary": "Assisted in running the Des Moines Store, managing 25 employees, training staff, handling daily cash, and reconciling accounts."
+    },
+    {
+      "title": "Web Communications Manager",
+      "company": null,
+      "start": "01/1999",
+      "end": "01/2003",
+      "summary": "Developed and managed websites and web software projects within a $2 million budget, directed development teams, created project plans, and led rollout of company-wide intranet and new corporate website."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S",
+      "field": "Marketing",
+      "institution": "Iowa State University",
+      "year": "1998"
+    },
+    {
+      "degree": "Graduate Certificate",
+      "field": "Family Financial Planning",
+      "institution": "Iowa State University",
+      "year": null
+    }
+  ],
+  "certifications": [
+    "Microsoft Front Page Certified"
+  ],
+  "languages": []
+}

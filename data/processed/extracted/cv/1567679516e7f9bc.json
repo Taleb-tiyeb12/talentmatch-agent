@@ -1,0 +1,126 @@
+{
+  "personal": {
+    "name": "Rahul Gupta",
+    "email": "rahul.gupta@example.com",
+    "phone": "(555) 799-2169",
+    "location": "Portland, OR",
+    "birth_year": 1995
+  },
+  "headline": "Director Of Information Technology",
+  "summary": "Seasoned IT leader with over a decade of experience directing information technology operations, network engineering, and help‑desk management. Demonstrated ability to cut IT budgets, implement MPLS and phone systems, and establish IT governance, security, and financial controls across multiple sites. Skilled in managing large user bases, leading cross‑functional teams, and delivering reliable network and infrastructure services.",
+  "total_years_experience": null,
+  "skills": [
+    "Networking",
+    "Cisco Nexus 7K",
+    "Cisco UCS",
+    "Cisco UCCX",
+    "Cisco Call Manager",
+    "Cisco Unity",
+    "Cisco Attendant Console",
+    "Cisco Jabber",
+    "Cisco ASA",
+    "Cisco ISE",
+    "Cisco ACS",
+    "Cisco VoIP",
+    "Cisco Routers",
+    "Cisco Switches",
+    "Cisco Wireless Controllers",
+    "Cisco Wireless Access Points",
+    "Cisco IronPort",
+    "Juniper Firewall",
+    "Windows Server",
+    "SCO Unix",
+    "SUSE Linux",
+    "Windows XP",
+    "Windows Vista",
+    "Windows 7",
+    "Windows 10",
+    "Cisco IOS",
+    "Dell PowerEdge",
+    "IBM Bladecenter",
+    "Dell PCs",
+    "HP PCs",
+    "Lenovo PCs",
+    "Juniper Switches",
+    "Fortinet Switches",
+    "Barracuda Firewall",
+    "POS Systems",
+    "Label Printers",
+    "Barcode Scanners",
+    "RF Scanners",
+    "MAS90",
+    "Microsoft Office",
+    "VMware",
+    "Groupwise",
+    "Exchange 2007",
+    "Aldon",
+    "Remedy",
+    "Putty",
+    "SecureCRT",
+    "VNC",
+    "Wireshark",
+    "Snorby",
+    "SolarWinds Orion",
+    "SQL",
+    "Epicor ERP",
+    "Nexpose",
+    "Snort",
+    "Symantec",
+    "Trustwave",
+    "PCI Compliance",
+    "Budget Management",
+    "Change Management",
+    "Vendor Management",
+    "IT Governance",
+    "Project Management"
+  ],
+  "experiences": [
+    {
+      "title": "Director of Information Technology",
+      "company": null,
+      "start": "01/2015",
+      "end": "Current",
+      "summary": "Served as the primary IT contact for a corporate headquarters supporting 60 local and 150 remote users. Reduced IT budget by over 45%, implemented a new MPLS network and phone system saving $180k annually, and established an IT Governance department overseeing security, audit, procurement, and financial management."
+    },
+    {
+      "title": "Network Engineer/I.T. Manager",
+      "company": null,
+      "start": "01/2013",
+      "end": "01/2015",
+      "summary": "Led an IT infrastructure team and helped cut the IT budget by 15%. Designed and managed security solutions, data‑center operations, and WAN/LAN/VoIP connectivity for over 300 sites, serving 200 local and 1,500 remote users."
+    },
+    {
+      "title": "Network Administrator/Help Desk Manager",
+      "company": null,
+      "start": "01/2010",
+      "end": "01/2013",
+      "summary": "Provided technical expertise for network emergencies, managed LAN/WAN and Cisco UC systems across 300 sites, and delivered KPI reporting and vendor coordination for a large distributed environment."
+    },
+    {
+      "title": "Help Desk Analyst",
+      "company": null,
+      "start": "01/2010",
+      "end": "01/2010",
+      "summary": "Supported over 7,000 Taco Bell stores, troubleshooting POS and network issues, logging tickets in Remedy, and using Putty for remote access."
+    },
+    {
+      "title": "Help Desk Support/IT Technician/Network Admin",
+      "company": null,
+      "start": "01/2009",
+      "end": "01/2009",
+      "summary": "Delivered first‑level support for a 300‑user, multi‑site environment, handling hardware, software, and connectivity issues across Windows and Linux servers, Cisco routers and switches, and managing web filtering with Barracuda."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S",
+      "field": "Computer Networking Systems",
+      "institution": "ITT Technical Institute",
+      "year": null
+    }
+  ],
+  "certifications": [
+    "CCNA"
+  ],
+  "languages": []
+}

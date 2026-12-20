@@ -1,0 +1,79 @@
+{
+  "personal": {
+    "name": "Leila Haddad",
+    "email": "leila.haddad@example.com",
+    "phone": "(555) 400-6925",
+    "location": "Portland, OR",
+    "birth_year": 1981
+  },
+  "headline": "Director Of Information Technology",
+  "summary": "Leila Haddad is a solutions‑oriented IT leader with extensive experience in designing and deploying data centers, SaaS platforms, and hybrid cloud environments. She has managed large IT budgets, led cross‑functional teams, and implemented robust cyber security and compliance programs. Her expertise spans network design, project management, and technical support for 24x7x365 operations.",
+  "total_years_experience": 28.0,
+  "skills": [
+    "Communication",
+    "Cloud Environments Design & Implementation",
+    "Network Design & Implementation",
+    "VOIP",
+    "Cyber Security",
+    "Project Management",
+    "Technical Support Management",
+    "Budget Management",
+    "RFP Responses",
+    "Emerging Technologies",
+    "Desktop Support",
+    "Windows Server",
+    "Cisco Routers",
+    "Firewalls",
+    "ERP",
+    "Accounting",
+    "HR",
+    "Network Design",
+    "Policies",
+    "Processes",
+    "Strategic Planning",
+    "Software Development",
+    "Technical Support",
+    "Written Communication",
+    "Help Desk",
+    "Enterprise"
+  ],
+  "experiences": [
+    {
+      "title": "Director of Information technology",
+      "company": null,
+      "start": "Sep 2005",
+      "end": "Current",
+      "summary": "Designed and deployed the company’s first data center and led the transition to a SaaS model, establishing hybrid cloud environments, cyber security policies, and a technical support team to support a 24x7x365 IT organization."
+    },
+    {
+      "title": "Information technology Manager",
+      "company": null,
+      "start": "Sep 2003",
+      "end": "Sep 2005",
+      "summary": "Managed a $120M IT budget for county‑wide human services programs, led a bi‑county steering committee for RFP processes, and oversaw a $2.5M system rollout to 2000 users, including network design, architecture, and HIPAA compliance."
+    },
+    {
+      "title": "Information technology Manager",
+      "company": null,
+      "start": "Sep 1998",
+      "end": "Mar 2003",
+      "summary": "Directed national point‑of‑sale network across 100+ retail locations, managed ERP, accounting, and HR systems, and served as liaison for vendor and CFO on major projects, implementing Cisco routers, firewalls, and Windows Server infrastructure."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Masters of Science",
+      "field": "Information Technology",
+      "institution": "CSUF IT Fullerton",
+      "year": null
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Information Technology",
+      "institution": "University of Phoenix",
+      "year": null
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

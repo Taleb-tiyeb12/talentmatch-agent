@@ -1,0 +1,102 @@
+{
+  "personal": {
+    "name": "Arjun Patel",
+    "email": "arjun.patel@example.com",
+    "phone": "(555) 703-5557",
+    "location": "Austin, TX",
+    "birth_year": 1999
+  },
+  "headline": "Information Technology (Internship)",
+  "summary": "MBA graduate with a focus on business management across healthcare and IT sectors, seeking a business analyst role. Experienced in analyzing user-system issues, developing web solutions, and leading business initiatives. Demonstrated ability to drive growth and manage cross‑functional projects.",
+  "total_years_experience": 4.3,
+  "skills": [
+    "Microsoft Office",
+    "Excel",
+    "PowerPoint",
+    "Word",
+    "Outlook",
+    "SQL",
+    "Adobe Suite",
+    "Flash",
+    "Photoshop",
+    "Illustrator",
+    "3D Max",
+    "PHP",
+    "Java",
+    "C#",
+    "Visual Basic",
+    "HTML",
+    "Programming",
+    "CRM",
+    "ERP",
+    "RFID",
+    "E-Commerce",
+    "EPC",
+    "Financial Accounting",
+    "Human Resources",
+    "Business Marketing",
+    "International Trade",
+    "App Development",
+    "SEM",
+    "Analysis",
+    "QMS",
+    "Statistics",
+    "Healthcare"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology (Internship)",
+      "company": null,
+      "start": "July 2014",
+      "end": "September 2014",
+      "summary": "Examined problems between users and systems. Worked at different stations of a hospital, including ER, Registration, Pharmacy, Central Sterile Supplies Department (CSSD), and Medical Supplies store room."
+    },
+    {
+      "title": "Business Analyst",
+      "company": null,
+      "start": "September 2013",
+      "end": "December 2015",
+      "summary": "Worked with the Tourism Bureau to publish \"Taiwan Hot Spring Voucher\" to promote Taiwan. Generated 3K followers on a Facebook fan page within 3 months. Built and designed the official website."
+    },
+    {
+      "title": "Chief Executive Officer",
+      "company": null,
+      "start": "May 2012",
+      "end": "January 2015",
+      "summary": "Expanded five new business sites, including two large‑scale department stores. Planned cultural events such as the Simple Life Festival in Taipei and Shanghai. Launched a limited‑edition custom dress with bloggers, selling 100 dresses in 4 hours and increasing sales by 25% in two quarters."
+    },
+    {
+      "title": "Campus Youth E- Service Volunteer",
+      "company": null,
+      "start": "September 2011",
+      "end": "June 2013",
+      "summary": "Planned summer and winter camps for children lacking educational resources. Served as team lead and recorder."
+    }
+  ],
+  "education": [
+    {
+      "degree": "MBA",
+      "field": "Business Administration and Management",
+      "institution": "Metropolitan State University",
+      "year": "2016"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Information Management",
+      "institution": "National Taipei University of Nursing and Health Science",
+      "year": "2015"
+    },
+    {
+      "degree": "English",
+      "field": "English Dialect and Language",
+      "institution": "Global Language Institute",
+      "year": "2015"
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    "Chinese",
+    "English",
+    "Japanese"
+  ]
+}

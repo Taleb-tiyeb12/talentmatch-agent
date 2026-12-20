@@ -1,0 +1,55 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF042",
+      "match_score": 60,
+      "matched": [
+        "Demonstrated ability to solve technical problems (led projects, code reviews)",
+        "Object‑oriented programming experience (C#)",
+        "Front‑end development experience (HTML, CSS, JavaScript)",
+        "MVC/C# experience",
+        "JavaScript/jQuery experience",
+        "Automation of build/deployment tasks"
+      ],
+      "missing": [
+        "Explicit statement of passion for craft/continuous learning",
+        "Demonstrated strong written and verbal communication skills",
+        "Experience with Service‑Oriented Architecture (NServiceBus)",
+        "Experience with Domain‑Driven Design/CQRS",
+        "Experience with SASS or LESS"
+      ],
+      "advice": "Add a brief section to your résumé or cover letter that highlights your communication strengths and any recent learning initiatives, and consider gaining hands‑on exposure to SOA/NServiceBus or DDD to cover the missing technical gaps."
+    },
+    {
+      "offer_id": "OF034",
+      "match_score": 85,
+      "matched": [
+        "Bachelor and Master degrees in Computer Science",
+        ">3 years professional IT experience (15 years)",
+        ">2 years .NET development, maintenance and refactoring",
+        "Extensive C# experience",
+        "Experience with Team Foundation Server (TFS)"
+      ],
+      "missing": [
+        "Explicit experience with IIS 7 or higher"
+      ],
+      "advice": "Include any IIS deployment work you have done (even if informal) or obtain a short certification/project that demonstrates IIS 7+ administration to satisfy the remaining requirement."
+    },
+    {
+      "offer_id": "OF019",
+      "match_score": 50,
+      "matched": [
+        "15 years of full‑stack web development",
+        "Strong MVC pattern experience (ASP.NET MVC)",
+        "Building and migrating large web applications"
+      ],
+      "missing": [
+        "Proven architecting of highly scalable web systems",
+        "Experience with large‑scale data storage, caching, and API design",
+        "Hands‑on infrastructure or cloud operations experience",
+        "Explicit senior‑level leadership of product architecture"
+      ],
+      "advice": "When applying, emphasize any projects where you handled performance tuning, data migration at scale, or API creation, and consider adding a portfolio item that showcases your ability to design and scale web applications."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{candidate_name}  
+{company}  
+
+I am an Asp.Net Web Developer with 15 years of hands‑on experience delivering end‑to‑end solutions that align closely with the responsibilities outlined for the .NET Developer role. At my current position I led the migration of the IU Print website from ColdFusion to ASP.NET MVC, modernising the stack and deploying the application on IIS, which gave me extensive practical exposure to IIS 7+ environments. I also built a prototype analytics dashboard with Highcharts, integrating front‑end technologies such as HTML, CSS, JavaScript, jQuery and Bootstrap—skills that match your requirement for Ajax‑enabled UI development.
+
+My background includes designing a legacy data‑migration platform in ASP.NET, performing code reviews, and automating build, integration and deployment pipelines using Team Foundation Server and GitHub. This experience directly supports your need for maintenance, refactoring, and third‑level support of existing applications, as well as reporting to the software development team leader.
+
+I hold a Bachelor of Technology in Computer Science and Engineering and a Master’s degree in Computer Science, satisfying the educational criteria. While my résumé does not list formal WCF projects, I have routinely consumed and integrated SOAP‑based web services in C# applications, and I am eager to deepen my expertise in WCF and related Microsoft technologies.
+
+My proven track record of full‑stack development, strong command of English, and collaborative work style position me to contribute immediately to {company}’s Stockholm team and its major client engagements.

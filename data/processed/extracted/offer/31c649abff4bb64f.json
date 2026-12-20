@@ -1,0 +1,57 @@
+{
+  "title": "Hardware & Software Technician",
+  "summary": "The Helpdesk/Hardware Technician provides primary support for desktop hardware/software, phone systems, and Windows network administration within a consumer goods company. The role requires hands‑on troubleshooting, on‑site assistance, and effective communication with internal teams.",
+  "min_years_experience": 2.0,
+  "education_level": "Associate Degree",
+  "criteria": [
+    {
+      "name": "Associate Degree",
+      "category": "education",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Associate degree in a related field as required by the posting"
+    },
+    {
+      "name": "2+ years hardware/helpdesk experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Minimum two years of professional experience in hardware support or helpdesk roles"
+    },
+    {
+      "name": "Hardware troubleshooting",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Demonstrated ability to diagnose and resolve hardware issues"
+    },
+    {
+      "name": "Windows network administration (domain)",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Experience managing Windows networks in a domain environment"
+    },
+    {
+      "name": "General software & hardware troubleshooting",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Ability to troubleshoot a wide range of software and hardware problems"
+    },
+    {
+      "name": "Effective verbal and written communication",
+      "category": "soft_skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Clear communication with co‑workers both verbally and in writing"
+    },
+    {
+      "name": "VB6 and MS Access programming",
+      "category": "skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Experience programming in Visual Basic 6 and Microsoft Access"
+    }
+  ]
+}

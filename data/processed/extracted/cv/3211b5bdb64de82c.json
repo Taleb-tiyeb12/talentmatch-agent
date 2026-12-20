@@ -1,0 +1,91 @@
+{
+  "personal": {
+    "name": "Yuki Tanaka",
+    "email": "yuki.tanaka@example.com",
+    "phone": "(555) 275-9751",
+    "location": "Boston, MA",
+    "birth_year": 1980
+  },
+  "headline": "Training Manager",
+  "summary": "Qualified Training Manager with over 10 years of experience in training, leadership, and development across military and civilian environments. Proven ability to design and implement innovative training programs, manage large teams, and deliver results in high‑security settings. Strong skills in curriculum development, project management, and client‑focused solutions.",
+  "total_years_experience": null,
+  "skills": [
+    "Training",
+    "Development",
+    "Supervision",
+    "Policy Development",
+    "Train the Trainer",
+    "Remote Employee Management",
+    "Curriculum Development",
+    "Talent Development",
+    "Military Training",
+    "Civilian Training",
+    "Master Black Belt",
+    "Operations Management",
+    "Cross-functional Team Management",
+    "Training Manual",
+    "Call Center Management",
+    "Customer Service Management",
+    "Administration",
+    "Consulting",
+    "Course Development",
+    "Client Relations",
+    "Delivery",
+    "Instruction",
+    "Leadership Development",
+    "Project Management",
+    "Contract Acquisition",
+    "RFP",
+    "Role Playing",
+    "Research & Development",
+    "Quality Assurance",
+    "Standard Operating Procedures",
+    "Data Analysis"
+  ],
+  "experiences": [
+    {
+      "title": "Training Manager",
+      "company": null,
+      "start": "08/2011",
+      "end": "09/2015",
+      "summary": "Designed and delivered comprehensive training programs, supervised 70 facilitators across multiple locations, and managed budgets and performance metrics to enhance workforce development."
+    },
+    {
+      "title": "Owner/Partner Defense Contractor",
+      "company": null,
+      "start": "10/2006",
+      "end": "07/2011",
+      "summary": "Supervised and trained personnel for high‑level security operations, developed business plans and budgets, and created specialized training scenarios for military and civilian agencies."
+    },
+    {
+      "title": "Program Administrator II, Project Manager. Training Specialist II: US Army (CISAC)",
+      "company": null,
+      "start": "01/2004",
+      "end": "09/2006",
+      "summary": "Managed project scheduling and procurement for classified inventory processes, provided instruction to Army personnel, and served as consultant for retraining and role‑playing exercises."
+    },
+    {
+      "title": "Role Player",
+      "company": null,
+      "start": "01/2003",
+      "end": "01/2004",
+      "summary": "Delivered role‑playing services and developed training scenarios for US Army Intelligence Center, ensuring quality assurance and SOP compliance."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Arts (Equivalent)",
+      "field": "Theology",
+      "institution": "University of the South",
+      "year": "2007"
+    },
+    {
+      "degree": "Associates (Equivalent)",
+      "field": "Office Automation/Computer Specialist",
+      "institution": "Coleman University",
+      "year": "1989"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

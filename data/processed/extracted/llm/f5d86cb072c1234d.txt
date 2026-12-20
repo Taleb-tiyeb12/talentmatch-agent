@@ -1,0 +1,14 @@
+Dear Hiring Team,
+
+I am writing to express my interest in the .NET Developer position at {company}. With 15 years of professional experience as an ASP.NET Web Developer, I have a proven track record of migrating legacy systems, building full‑stack web applications, and delivering robust dashboards—experience that aligns directly with your need for development, maintenance, and refactoring of .NET solutions.
+
+My recent role (April 2015 – present) involved migrating a large ColdFusion site to ASP.NET MVC, designing a Highcharts analytics dashboard, and managing the complete build‑integration‑deployment pipeline using Team Foundation Server. Earlier, as a Software Engineer (2011‑2014), I led a legacy data‑migration project to ASP.NET, performed code reviews, pair programming, and oversaw deployment automation—demonstrating the depth of expertise you require in C#, .NET 4, and Visual Studio.
+
+I am proficient in front‑end technologies (HTML, CSS, JavaScript, jQuery, Bootstrap) and have extensive experience with T‑SQL and Microsoft SQL Server, ensuring seamless data‑layer integration. My daily use of TFS, GitHub, and Visual SourceSafe reflects a strong command of source‑control and version‑management practices.
+
+While my background does not include formal work with IIS 7, SOAP/WCF, or Active Directory, I have consistently adapted to new platform components during migration projects and am confident in quickly mastering these technologies to meet your project’s needs.
+
+I am eager to contribute to {company}’s innovative solutions and collaborate closely with the client’s IT team in Stockholm. Thank you for considering my application.
+
+Sincerely,  
+{candidate_name}

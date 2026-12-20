@@ -1,0 +1,104 @@
+{
+  "personal": {
+    "name": "Arjun Patel",
+    "email": "arjun.patel@example.com",
+    "phone": "(555) 703-5557",
+    "location": "Austin, TX",
+    "birth_year": 1999
+  },
+  "headline": "Information Technology (Internship)",
+  "summary": "MBA graduate with experience in business analysis across healthcare and IT sectors. Skilled in leveraging data and industry best practices to drive business decisions. Seeking an analyst role to apply expertise in business strategy.",
+  "total_years_experience": 7.0,
+  "skills": [
+    "Chinese",
+    "English",
+    "Japanese",
+    "Microsoft Office",
+    "Excel",
+    "PowerPoint",
+    "Word",
+    "Outlook",
+    "SQL",
+    "Adobe Suite",
+    "Flash",
+    "Photoshop",
+    "Illustrator",
+    "3D Max",
+    "PHP",
+    "Java",
+    "C#",
+    "Visual Basic",
+    "HTML",
+    "Programming",
+    "CRM",
+    "ERP",
+    "RFID",
+    "E-Commerce",
+    "EPC",
+    "Financial Accounting",
+    "Human Resources",
+    "Business Marketing",
+    "International Trade",
+    "App Development",
+    "SEM",
+    "Analysis",
+    "QMS",
+    "Healthcare"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology (Internship)",
+      "company": null,
+      "start": "July 2014",
+      "end": "September 2014",
+      "summary": "Examined problems between users and systems. Worked at different stations of hospital, including ER, Registration, Pharmacy, Central Sterile Supplies Department (CSSD), and Medical Supplies store room."
+    },
+    {
+      "title": "Business Analyst",
+      "company": null,
+      "start": "September 2013",
+      "end": "December 2015",
+      "summary": "Worked with Tourism Bureau to publish 'Taiwan Hot Spring Voucher' to promote Taiwan. Generated 3K followers in Facebook Fan page within 3 months and built and designed official website."
+    },
+    {
+      "title": "Chief Executive Officer",
+      "company": null,
+      "start": "May 2012",
+      "end": "January 2015",
+      "summary": "Expanded five new business sites, including two at large-scale department stores. Planned cultural events and launched limited edition custom dress with bloggers, achieving record sales of 100 dresses sold out within 4 hours and increasing sales by 25% in two quarters."
+    },
+    {
+      "title": "Campus Youth E- Service Volunteer",
+      "company": null,
+      "start": "September 2011",
+      "end": "June 2013",
+      "summary": "Planned summer and winter camps for kids lacking educational resources. Served as team lead and recorder."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Business Administration (MBA)",
+      "field": "Business Administration and Management",
+      "institution": "Metropolitan State University",
+      "year": "2016"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Information Management",
+      "institution": "National Taipei University of Nursing and Health Science",
+      "year": "2015"
+    },
+    {
+      "degree": "English",
+      "field": "English Dialect and Language",
+      "institution": "Global Language Institute",
+      "year": "2015"
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    "Chinese",
+    "English",
+    "Japanese"
+  ]
+}

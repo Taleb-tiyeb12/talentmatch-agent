@@ -1,0 +1,114 @@
+{
+  "personal": {
+    "name": "Daniel Clark",
+    "email": "daniel.clark@example.com",
+    "phone": "(555) 227-7201",
+    "location": "Chicago, IL",
+    "birth_year": 1992
+  },
+  "headline": "Information Technology Coordinator",
+  "summary": "Highly talented and accomplished Paralegal with extensive experience in investigative and online legal research. More than 5 years of experience working in the legal field. Knowledgeable in all aspects of case preparation and representation, previous court experience, familiar with filings, petitions, case management, and interviewing.",
+  "total_years_experience": 19.4,
+  "skills": [
+    "LexisNexis",
+    "Westlaw",
+    "Concordance",
+    "CaseMap",
+    "Court Procedures",
+    "Interview Techniques",
+    "Word",
+    "Excel",
+    "PowerPoint",
+    "Access",
+    "Project",
+    "Executive Support",
+    "Business Analysis",
+    "Communication",
+    "Business Operations",
+    "Documentation",
+    "Time Management",
+    "IT Support",
+    "Leadership",
+    "Legal Terminology",
+    "Managerial Experience",
+    "Meeting Organization",
+    "Problem Solving",
+    "Paralegal",
+    "Performance Appraisals",
+    "Personnel",
+    "Presentations",
+    "Processes",
+    "Procurement",
+    "Project Management",
+    "LR&W"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Coordinator",
+      "company": "Company Name, City, State",
+      "start": "01/2014",
+      "end": "Current",
+      "summary": "Supported the CIO and Senior Leadership Team by managing calendars, documentation, and IT operations assessment, while coordinating business resiliency programs and IT communication initiatives."
+    },
+    {
+      "title": "Executive Assistant, Contractor",
+      "company": "Company Name, City, State",
+      "start": "01/2013",
+      "end": "09/2013",
+      "summary": "Provided executive support to Vice Presidents, managing calendars, travel, and program coordination, and overseeing hardware procurement and employee onboarding."
+    },
+    {
+      "title": "Legal Administrative Supervisor",
+      "company": "Company Name, City, State",
+      "start": "10/2006",
+      "end": "07/2012",
+      "summary": "Supervised administrative staff in the Law School Division, coordinated client meetings, prepared reports, and supported senior attorneys with research and documentation."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field": "Computer Information Systems",
+      "institution": "Strayer University",
+      "year": "2008"
+    },
+    {
+      "degree": "Certificate of Completion",
+      "field": "Paralegal Studies",
+      "institution": "College of Lake County",
+      "year": "2013"
+    },
+    {
+      "degree": "CFTC - Computer Forensics Technician Certification",
+      "field": "Computer Forensics",
+      "institution": "College of Lake County",
+      "year": "2014"
+    },
+    {
+      "degree": "CFAC - Computer Forensics Analyst Certification",
+      "field": "Computer Forensics",
+      "institution": "College of Lake County",
+      "year": "2014"
+    },
+    {
+      "degree": "Certificate of Completion, Cisco Studies",
+      "field": "Cisco Studies",
+      "institution": null,
+      "year": "2013"
+    },
+    {
+      "degree": "Encase and FTK Certification Candidate",
+      "field": "Encase and FTK",
+      "institution": null,
+      "year": "2016"
+    }
+  ],
+  "certifications": [
+    "CFTC - Computer Forensics Technician Certification",
+    "CFAC - Computer Forensics Analyst Certification",
+    "Certificate of Completion, Paralegal Studies",
+    "Certificate of Completion, Cisco Studies",
+    "Encase and FTK Certification Candidate"
+  ],
+  "languages": []
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Hardware & Software Technician",
+  "summary": "The Hardware & Software Technician provides helpdesk support, hardware and software troubleshooting, and Windows network administration for the company. The role includes on‑call weekend duties and collaboration with various teams to maintain IT services.",
+  "min_years_experience": 2.0,
+  "education_level": "Associate Degree",
+  "criteria": [
+    {
+      "name": "2 years hardware/helpdesk experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Minimum two years of professional hardware or helpdesk experience, or an associate degree."
+    },
+    {
+      "name": "Hardware troubleshooting",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Ability to diagnose and resolve hardware problems."
+    },
+    {
+      "name": "Windows network administration",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Experience managing Windows network in a domain environment."
+    },
+    {
+      "name": "On-call weekend support",
+      "category": "other",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Availability to be on call one weekend per month for emergency support."
+    },
+    {
+      "name": "Communication skills",
+      "category": "soft_skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Effective verbal and written communication with co‑workers."
+    },
+    {
+      "name": "Software troubleshooting",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Ability to troubleshoot a wide range of software problems."
+    },
+    {
+      "name": "Interest in software development",
+      "category": "soft_skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Desire to develop software."
+    },
+    {
+      "name": "VB6 and MS Access programming",
+      "category": "skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Experience programming in VB6 and Microsoft Access."
+    },
+    {
+      "name": "Lift 5 pounds",
+      "category": "other",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Physical ability to lift up to 5 pounds."
+    },
+    {
+      "name": "Sit for long periods",
+      "category": "other",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Ability to sit for extended periods at a computer monitor."
+    }
+  ]
+}

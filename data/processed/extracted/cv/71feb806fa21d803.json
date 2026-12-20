@@ -1,0 +1,71 @@
+{
+  "personal": {
+    "name": "Sarah Thompson",
+    "email": "sarah.thompson@example.com",
+    "phone": "(555) 167-4456",
+    "location": "Portland, OR",
+    "birth_year": 1997
+  },
+  "headline": "Engineering Supervisor",
+  "summary": "I am a Mechanical Engineer with 8 years of product design experience with an emphasis on non-metallic materials used in oil field-related equipment, as well as a year in HVAC experience. Proficient in CAD and FEA software, I am also experienced with ISO document control processes and ASTM/API/NORSOK requirements. My leadership skills are exemplified by my dedication, strong work ethic, and ability to motivate colleagues through example.",
+  "total_years_experience": 20.0,
+  "skills": [
+    "AutoCAD",
+    "Solidworks",
+    "Ansys",
+    "LabView",
+    "Matlab",
+    "Microsoft Office",
+    "ISO 9001",
+    "ASTM",
+    "API",
+    "Process Engineering",
+    "QA",
+    "Project Management",
+    "HVAC",
+    "Bluehill testing software",
+    "Algore FEA",
+    "ProE",
+    "Manufacturing Processes",
+    "Materials",
+    "Design",
+    "Drafting",
+    "Testing",
+    "Quality",
+    "Renovation",
+    "Multimeter"
+  ],
+  "experiences": [
+    {
+      "title": "Engineering Supervisor",
+      "company": null,
+      "start": "June 2010",
+      "end": "Current",
+      "summary": "Lead design of high pressure choke and gate valve seals for oil field equipment, overseeing quality standards that earned ISO 9001 and AS9100 certification, and managed material specifications, testing, and process qualification for PEEK and PTFE molding. Directed NORSOK and API qualification and led the implementation of HPHT testing equipment."
+    },
+    {
+      "title": "Design Engineer",
+      "company": null,
+      "start": "June 2007",
+      "end": "June 2010",
+      "summary": "Designed and developed new sealing solutions for oil field service, performing material evaluation and custom testing, and authored test reports for customers."
+    },
+    {
+      "title": "Project Engineer",
+      "company": null,
+      "start": "August 2006",
+      "end": "May 2007",
+      "summary": "Installed HVAC systems in academic facilities, performing flow calculations, vibration and electrical measurements, and coordinating project schedules."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field": "Mechanical Engineering",
+      "institution": "University of Texas",
+      "year": "2006"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

@@ -1,0 +1,72 @@
+{
+  "personal": {
+    "name": "Aminata Diallo",
+    "email": "aminata.diallo@example.com",
+    "phone": "(555) 370-1711",
+    "location": "New York, NY",
+    "birth_year": 1992
+  },
+  "headline": "Information Technology Coordinator",
+  "summary": "Experienced Information Technology Coordinator with over 30 years of experience managing IT infrastructure, ERP implementations, and network security for large organizations. Proven track record in leading system migrations, developing custom databases, and overseeing disaster recovery and vendor contracts.",
+  "total_years_experience": 30.0,
+  "skills": [
+    "Active Directory",
+    "SQL",
+    "Sybase",
+    "Microsoft Access",
+    "Navision",
+    "ERP",
+    "Cisco",
+    "Fortinet",
+    "Network security",
+    "Windows Server",
+    "Windows",
+    "Unix",
+    "SCO Unix",
+    "Exchange",
+    "Magento",
+    "WebGui",
+    "VoIP",
+    "Disaster recovery",
+    "Project management",
+    "Database design",
+    "Hardware",
+    "Email",
+    "Office",
+    "Reporting",
+    "System administration"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Coordinator",
+      "company": null,
+      "start": "May 2000",
+      "end": "Current",
+      "summary": "Managed IT operations for 150 users, leading the $300,000 Navision ERP implementation, upgrading databases to SQL, and developing custom applications that increased revenue for financial institutions. Oversaw network infrastructure, disaster recovery planning, and vendor contracts while providing end‑user support and training."
+    },
+    {
+      "title": "Information Systems Manager",
+      "company": null,
+      "start": "January 1996",
+      "end": "Current",
+      "summary": "Designed and maintained proprietary customer‑relation databases and implemented Microsoft 2003 SBS, while directing corporate website development and internet marketing initiatives. Responsible for corporate network security and Wi‑Fi, and coordinated hardware and software installations."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Arts",
+      "field": "Business Management",
+      "institution": "Curry College",
+      "year": null
+    }
+  ],
+  "certifications": [
+    "Microsoft Certified Professional",
+    "Comp-TA A+ Certified",
+    "Microsoft SOL 2000 Design and Administration",
+    "Microsoft Access I. II. III",
+    "Navision Report Writer I & II",
+    "Web design"
+  ],
+  "languages": []
+}

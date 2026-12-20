@@ -1,0 +1,79 @@
+{
+  "personal": {
+    "name": "Maria Garcia",
+    "email": "maria.garcia@example.com",
+    "phone": "(555) 199-6881",
+    "location": "Atlanta, GA",
+    "birth_year": 1994
+  },
+  "headline": "It Support Technician",
+  "summary": "Experience in network/hardware/operating system troubleshooting, web page design, PC assembly, technical support, and customer service. Analytical Helpdesk technician adept at resolving complex issues. Critical thinker who addresses customer support issues quickly and consistently exceeds performance standards.",
+  "total_years_experience": null,
+  "skills": [
+    "Network troubleshooting",
+    "Hardware troubleshooting",
+    "Operating system troubleshooting",
+    "Web page design",
+    "PC assembly",
+    "Technical support",
+    "Customer service",
+    "Helpdesk",
+    "IOS",
+    "SharePoint",
+    "Cisco Telephony",
+    "Bomgar",
+    "Visio",
+    "Que Monitoring",
+    "SAP",
+    "Active Directory",
+    "MobileIron",
+    "HPSM",
+    "WordPress",
+    "Expressions Web",
+    "Database management",
+    "Project management",
+    "MIS",
+    "Systems analysis",
+    "Usability testing",
+    "Network infrastructure",
+    "Wireless",
+    "VDI",
+    "Patch management",
+    "Server room operations"
+  ],
+  "experiences": [
+    {
+      "title": "IT Support Technician",
+      "company": null,
+      "start": "12/2014",
+      "end": "Current",
+      "summary": "Provided technical assistance for computer systems, software, and hardware, handling 15-20 daily support calls and training users while maintaining system performance."
+    },
+    {
+      "title": "Network Assistant Intern",
+      "company": null,
+      "start": "01/2014",
+      "end": "05/2014",
+      "summary": "Assisted university network administrator with wireless, VDI, patchwork, network infrastructure, hardware management, and server room operations."
+    },
+    {
+      "title": "Technology Assistant Intern",
+      "company": null,
+      "start": "08/2013",
+      "end": "05/2014",
+      "summary": "Maintained university website, managed help desk work orders, and deployed hardware/software to students and faculty."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field": "Management Information Systems",
+      "institution": "William Woods University",
+      "year": "May 2014"
+    }
+  ],
+  "certifications": [
+    "IC3 Internet and Computing Core Certification"
+  ],
+  "languages": []
+}

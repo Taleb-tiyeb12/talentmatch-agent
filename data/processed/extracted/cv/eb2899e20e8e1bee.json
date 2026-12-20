@@ -1,0 +1,110 @@
+{
+  "personal": {
+    "name": "Lukas Schneider",
+    "email": "lukas.schneider@example.com",
+    "phone": "(555) 573-7216",
+    "location": "Denver, CO",
+    "birth_year": 1995
+  },
+  "headline": "Director Of Information Technology",
+  "summary": "Dynamic IT leader with over a decade of experience directing infrastructure, application support, and cybersecurity initiatives. Proven ability to manage large‑scale budgets, lead cross‑functional teams, and deliver technology solutions that improve efficiency and reduce costs. Skilled in project and program management, stakeholder engagement, and emerging technologies such as AI and cloud services.",
+  "total_years_experience": 26.0,
+  "skills": [
+    "Agile",
+    "Business intelligence",
+    "Change management",
+    "Collaboration",
+    "Conflict resolution",
+    "Critical thinking",
+    "Data migration",
+    "IT management",
+    "Insurance",
+    "ITIL",
+    "Time management",
+    "Perl",
+    "Problem solving",
+    "Project lifecycle management",
+    "Project management",
+    "Leadership",
+    "Python",
+    "Risk assessment",
+    "Salesforce",
+    "CRM",
+    "SDLC",
+    "Six Sigma",
+    "SQL",
+    "Communication",
+    "AI",
+    "Budgeting",
+    "Research",
+    "Marketing",
+    "Business process re-engineering",
+    "Access",
+    "Sales",
+    "Excel",
+    "Scheduling",
+    "Network design",
+    "Software development",
+    "Optimization",
+    "Oracle",
+    "Staffing",
+    "Data collection",
+    "Strategic planning",
+    "Databases",
+    "Processes",
+    "Upgrades",
+    "Design",
+    "Production",
+    "Senior management",
+    "Profit",
+    "Vision"
+  ],
+  "experiences": [
+    {
+      "title": "Director of Information Technology",
+      "company": null,
+      "start": "11/2012",
+      "end": "Current",
+      "summary": "Develops, tracks and controls long‑term IT operating budgets and cost‑benefit analyses; leads technical upgrade projects, data migration and integrations; coordinates strategy with management to align with client vision; reviews architecture to reduce costs by 18% and optimizes network design for growth."
+    },
+    {
+      "title": "Senior Consulting IT Program Manager",
+      "company": null,
+      "start": "12/2014",
+      "end": "12/2020",
+      "summary": "Managed concurrent business process re‑engineering and software development projects; performed program research, cost estimates and budgeting; reduced staffing and operational costs by 15%; conducted risk assessments and integrated Salesforce data cleansing, migration and AI‑driven solutions, increasing sales profit by 30%."
+    },
+    {
+      "title": "Business Products Specialist",
+      "company": null,
+      "start": "05/2008",
+      "end": "11/2012",
+      "summary": "Cultivated relationships with business owners to assess risk and insurance needs; streamlined CRM data migration to Salesforce; executed marketing programs generating 40% of qualified leads and exceeded sales goals by 12%."
+    },
+    {
+      "title": "Product Design Project Team Lead",
+      "company": null,
+      "start": "11/2000",
+      "end": "06/2004",
+      "summary": "Led four concurrent projects for nuclear core clients, overseeing planning, design, testing, budgeting and scheduling; applied change management to boost end‑user adoption and delivered quality assessments based on technical specifications."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science",
+      "field": "Information Technology Management",
+      "institution": "Western Governors University",
+      "year": "2019"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Business Administration and Management, Marketing and Management, International Business",
+      "institution": "University Of South Carolina - Columbia",
+      "year": "2004"
+    }
+  ],
+  "certifications": [
+    "Certified Associate in Project Management (CAPM)"
+  ],
+  "languages": []
+}

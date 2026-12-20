@@ -1,0 +1,146 @@
+{
+  "score": 60.3,
+  "label": "possible match",
+  "missing_must_haves": [
+    "On-call weekend support"
+  ],
+  "criteria": [
+    {
+      "criterion": "2 years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "IT Support Technician",
+        "12/2014 - Current  |  Company Name, City, State"
+      ],
+      "justification": "The candidate has been working as an IT Support Technician since 12/2014, clearly exceeding the 2‑year requirement."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Provide technical assistance and support for incoming queries and issues related to computer systems, software, and hardware."
+      ],
+      "justification": "The resume shows regular hardware support and problem resolution, indicating strong troubleshooting ability."
+    },
+    {
+      "criterion": "Windows network administration",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 6,
+      "evidence": [
+        "Active Directory",
+        "Assisted University network administrator with daily tasks including"
+      ],
+      "justification": "Experience with Active Directory and assisting a network administrator demonstrates relevant Windows network exposure, though domain‑admin duties are not explicit."
+    },
+    {
+      "criterion": "On-call weekend support",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of weekend on‑call availability."
+    },
+    {
+      "criterion": "Communication skills",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Train computer users",
+        "Created documentation manual for business clients",
+        "Respond to queries either in person or over the phone."
+      ],
+      "justification": "Multiple examples of verbal and written communication through training, documentation, and phone support."
+    },
+    {
+      "criterion": "Software troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Provide technical assistance and support for incoming queries and issues related to computer systems, software, and hardware."
+      ],
+      "justification": "The candidate explicitly supports and troubleshoots software issues as part of their role."
+    },
+    {
+      "criterion": "Interest in software development",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Designed multiple websites using WordPress and Expressions Web",
+        "Compiled and developed new accounting and financial tracking system to be used by small or medium firms"
+      ],
+      "justification": "Projects involving website design and a custom accounting system show a clear interest in software development."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No VB6 or MS Access experience is listed."
+    },
+    {
+      "criterion": "Lift 5 pounds",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "Physical lifting ability is not mentioned."
+    },
+    {
+      "criterion": "Sit for long periods",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No statement about ability to sit for extended periods."
+    }
+  ],
+  "strengths": [
+    "Over 9 years of hardware/help‑desk experience",
+    "Strong hardware and software troubleshooting skills",
+    "Clear communication through training, documentation, and phone support",
+    "Familiarity with Windows network tools such as Active Directory"
+  ],
+  "gaps": [
+    "No explicit Windows domain administration experience",
+    "No on‑call weekend support mentioned",
+    "Lacks VB6/MS Access programming experience",
+    "Physical ability (lifting, sitting) not addressed"
+  ],
+  "summary": "The candidate comfortably meets and exceeds the core hardware/help‑desk and troubleshooting requirements and demonstrates solid communication abilities. However, they lack documented Windows domain admin duties, on‑call weekend availability, and the specific programming and physical‑ability criteria.",
+  "confidence": 0.96,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": [
+          "[2 years hardware/helpdesk experience] quote not found in the resume: \"IT Support Technician ... Provide technical assistance and support ... hardware.\"",
+          "[Hardware troubleshooting] quote not found in the resume: \"Provide technical assistance and support ... hardware.\"",
+          "[Windows network administration] quote not found in the resume: \"Assisted University network administrator with daily tasks including ... network infrastructure, hardware management, and server room operations.\"",
+          "[Software troubleshooting] quote not found in the resume: \"Provide technical assistance and support ... software.\""
+        ]
+      },
+      {
+        "attempt": 2,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 5.23,
+    "llm_calls": 2,
+    "input_tokens": 3890,
+    "output_tokens": 3650,
+    "prompt_version": "scoring/v1",
+    "reflection": true
+  }
+}

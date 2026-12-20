@@ -1,0 +1,82 @@
+{
+  "personal": {
+    "name": "Mei Chen",
+    "email": "mei.chen@example.com",
+    "phone": "(555) 925-3615",
+    "location": "San Diego, CA",
+    "birth_year": 1985
+  },
+  "headline": "Information Assurance Professional",
+  "summary": "Dedicated Information Assurance Professional well-versed in analyzing and mitigating risk and finding cost-effective solutions. Excels at boosting performance and productivity by establishing realistic goals and enforcing deadlines. Versatile IT professional with 37 years of Enterprise design and engineering methodology.",
+  "total_years_experience": 27.8,
+  "skills": [
+    "Enterprise platforms",
+    "Product Lifecycle Management (PLM)",
+    "Project tracking",
+    "Hardware and software upgrade planning",
+    "Product requirements documentation",
+    "Self-directed",
+    "MS Visio",
+    "Decisive",
+    "Collaborative",
+    "Active Directory Layout",
+    "Data storage engineering",
+    "Information Assurance",
+    "Risk Management Framework (RMF)",
+    "Active Directory design and deployment",
+    "Workstation build and deployment",
+    "Systems Accreditation Packages",
+    "Red Hat Enterprise Linux installation and hardening",
+    "Network Design & Troubleshooting",
+    "High Performance Computing",
+    "Active Directory",
+    "Hardware Engineering",
+    "Information Technology",
+    "Red Hat Enterprise Linux Servers",
+    "MS Windows Servers",
+    "MS Windows Desktop",
+    "Architectural Diagrams",
+    "Accreditation Boundarys",
+    "Risk Management",
+    "Enterprise Strategies",
+    "Vendor Relations",
+    "Desktop Publishing Software: Photoshop",
+    "Desktop Publishing Software: Illustrator",
+    "Desktop Publishing Software: HTML",
+    "Team Work",
+    "Collaboration"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology",
+      "company": null,
+      "start": "02/2011",
+      "end": "Current",
+      "summary": "Managed accreditation efforts for a major department modernization project, leading to multiple successful Authorization To Operate decisions, and implemented vulnerability management for existing accredited systems."
+    },
+    {
+      "title": "Systems Engineer",
+      "company": null,
+      "start": "02/2006",
+      "end": "02/2011",
+      "summary": "Initiated processing strategies to fulfill department analyst requirements, designed and implemented a local storage solution exceeding 200TB, and built a Red Hat Linux high compute cluster that reduced big data processing time from 30 hours to 30 minutes."
+    },
+    {
+      "title": "Senior Systems Analyst",
+      "company": null,
+      "start": "02/1999",
+      "end": "02/2006",
+      "summary": "Improved corporate and client communications by designing, building, and deploying three enterprise network solutions, expanding capabilities to support Washington Navy Yard, Norfolk, and Hawaii facilities, and developing preventive strategies to enhance system security."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Associate of Science",
+      "field": "Electronic Engineering",
+      "institution": "Florence Darlington Technical School",
+      "year": "1980"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

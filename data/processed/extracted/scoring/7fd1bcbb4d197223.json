@@ -1,0 +1,117 @@
+{
+  "score": 27.0,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "Windows network administration (domain)"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "The resume does not mention any associate degree."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference.",
+        "Set up dual network infrastructure utilizing both wired and wireless routers.",
+        "Installation of network systems."
+      ],
+      "justification": "Multiple years of hardware and networking work demonstrate sufficient experience for the role."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 3,
+      "evidence": [
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference.",
+        "Analyzed production reports and resolved operational and manufacturing problems to ensure scheduling needs."
+      ],
+      "justification": "The candidate shows hardware analysis ability but limited explicit troubleshooting details."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of Windows domain administration experience."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Analyzed production reports and resolved operational and manufacturing problems to ensure scheduling needs.",
+        "Assisted in administration of software database.",
+        "Use MS Excel and PowerPoint to create presentations and spreadsheets."
+      ],
+      "justification": "Evidence of resolving both software and hardware issues across various tasks."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 8,
+      "evidence": [
+        "Use MS Excel and PowerPoint to create presentations and spreadsheets.",
+        "Create and maintain production training certifications.",
+        "Generate training matrix to determine and eliminate training gaps."
+      ],
+      "justification": "Strong written communication demonstrated through presentations, training documentation, and reporting."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No VB6 or MS Access programming experience is listed."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑year experience with hardware and network infrastructure",
+    "Proven ability to document processes and create training materials",
+    "Consistent involvement in problem resolution across production and IT contexts"
+  ],
+  "gaps": [
+    "No associate degree mentioned",
+    "No evidence of Windows domain administration experience",
+    "Lacks VB6 or MS Access programming skills",
+    "Helpdesk‑specific experience not explicitly described"
+  ],
+  "summary": "The candidate brings solid hardware and networking experience and strong documentation skills, but lacks the required associate degree and specific Windows domain and VB6/Access expertise. These gaps may limit fit for the core technical requirements of the role.",
+  "confidence": 0.95,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": [
+          "[General software & hardware troubleshooting] quote not found in the resume: \"Assist in administration of software database.\""
+        ]
+      },
+      {
+        "attempt": 2,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 4.18,
+    "llm_calls": 2,
+    "input_tokens": 3630,
+    "output_tokens": 2794,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

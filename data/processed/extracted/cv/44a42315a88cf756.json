@@ -1,0 +1,107 @@
+{
+  "personal": {
+    "name": "Kenji Watanabe",
+    "email": "kenji.watanabe@example.com",
+    "phone": "(555) 422-4483",
+    "location": "New York, NY",
+    "birth_year": 1987
+  },
+  "headline": "E-Learning Designer",
+  "summary": "Highly skilled and experienced educator with a strong background in information technology. Adept at addressing the needs of a variety of learners and administrators. Strongly knowledgeable about all approaches to distance learning.",
+  "total_years_experience": 35.0,
+  "skills": [
+    "Captivate",
+    "Media Encoder",
+    "Reader",
+    "Excel",
+    "Internet Explorer",
+    "Media Player",
+    "Outlook",
+    "Paint",
+    "PowerPoint",
+    "SharePoint",
+    "Skype",
+    "Visio",
+    "Word",
+    "Chrome",
+    "Docs",
+    "Drive",
+    "Forms",
+    "Gmail",
+    "Sheets",
+    "DB2",
+    "SQL",
+    "Stored Procedures",
+    "Kenexa",
+    "iMovie",
+    "Voice Record Pro",
+    "SAP Success Factors",
+    "Snag It",
+    "VMWare",
+    "YouTube",
+    "C",
+    "HTML",
+    "Javascript"
+  ],
+  "experiences": [
+    {
+      "title": "E-LEARNING DESIGNER",
+      "company": null,
+      "start": "07/2015",
+      "end": "Current",
+      "summary": "Designed, developed, and project managed education teams for regulatory compliance and patient safety curricula, including learning objectives, storyboarding, interactive design, and instructional design."
+    },
+    {
+      "title": "INSTRUCTIONAL DESIGNER",
+      "company": null,
+      "start": "05/2009",
+      "end": "06/2015",
+      "summary": "Gathered requirements, allocated and managed budgets, designed and developed curriculum, managed eLearning and ILT delivery, planned and executed training, and integrated technology in training."
+    },
+    {
+      "title": "TRAINER",
+      "company": null,
+      "start": "01/1991",
+      "end": "04/2009",
+      "summary": "Designed, developed, authored, delivered, and implemented training across classroom and online for data and security software, managing projects and collaborating with stakeholders."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science",
+      "field": "Instructional Design and Technology",
+      "institution": "Western Illinois University",
+      "year": "2015"
+    },
+    {
+      "degree": "Master of Science",
+      "field": "Computer Science",
+      "institution": "DePaul University",
+      "year": "1994"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Facilities Planning and Management",
+      "institution": "Pennsylvania State University",
+      "year": "1984"
+    }
+  ],
+  "certifications": [
+    "IBM Database",
+    "IBM Application Development",
+    "IBM Technology Expert",
+    "NIH Protecting Human Research Participants",
+    "Writing",
+    "Editing",
+    "Community Service",
+    "Innovation Hub Stakeholder at the Illinois Math and Science Academy",
+    "Volunteer Instructional Designer at York High School",
+    "Society President for the Children of the American Revolution Society",
+    "Volunteer for York Athletic Boosters",
+    "Volunteer for York Academic Boosters",
+    "Coach for Sandburg Science Olympiad Team",
+    "Coach for American Youth Soccer Organization",
+    "Volunteer for Elmhurst Swim Team"
+  ],
+  "languages": []
+}

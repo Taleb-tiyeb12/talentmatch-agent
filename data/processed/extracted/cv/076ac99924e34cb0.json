@@ -1,0 +1,67 @@
+{
+  "personal": {
+    "name": "Piotr Nowak",
+    "email": "piotr.nowak@example.com",
+    "phone": "(555) 463-4432",
+    "location": "Denver, CO",
+    "birth_year": 1997
+  },
+  "headline": "Asp.Net Web Developer",
+  "summary": "Asp.Net Web Developer with over 15 years of experience in migrating legacy systems, building dashboards, and developing SharePoint and web applications. Skilled in ASP.NET MVC, C#, SQL Server, and front‑end technologies, I have led projects such as IU Print migration and the DEBTS tax solution. I excel in full‑stack development, code reviews, and deployment automation.",
+  "total_years_experience": 15.0,
+  "skills": [
+    "C#",
+    "ASP.NET",
+    "MVC",
+    "SharePoint",
+    "Visual Studio",
+    "SQL Server",
+    "MySQL",
+    "Oracle",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "jQuery",
+    "Bootstrap",
+    "JIRA",
+    "Team Foundation Server",
+    "GitHub",
+    "Visual Source Safe",
+    "Highcharts",
+    "SFTP"
+  ],
+  "experiences": [
+    {
+      "title": "ASP.Net Web Developer",
+      "company": null,
+      "start": "April 2015",
+      "end": "Current",
+      "summary": "Migrated IU Print website from ColdFusion to ASP.NET MVC and developed a prototype analytics dashboard using Highcharts."
+    },
+    {
+      "title": "Software Engineer",
+      "company": null,
+      "start": "July 2011",
+      "end": "July 2014",
+      "summary": "Designed and developed a legacy data migration application to ASP.NET, performed code reviews, pair programming, and managed build, integration, and deployment processes."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Masters",
+      "field": "Computer Science",
+      "institution": "Indiana University",
+      "year": "2015"
+    },
+    {
+      "degree": "Bachelor of Technology",
+      "field": "Computer Science and Engineering",
+      "institution": "Jawaharlal Nehru Technological University",
+      "year": "2011"
+    }
+  ],
+  "certifications": [
+    "RFA"
+  ],
+  "languages": []
+}

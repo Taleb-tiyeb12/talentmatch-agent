@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "issues": [
+    "Contains generic opening sentence \"Dear Hiring Team,\" which could apply to any application.",
+    "Contains generic statement \"I am writing to express my interest in the .NET Developer position at {company}.\" which is not specific to the candidate.",
+    "Contains generic closing sentence \"Thank you for considering my application.\" which is a standard phrase.",
+    "Contains generic sign‑off \"Sincerely,\" which is a common template phrase."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "packs": [
+    {
+      "candidate_id": "CV005",
+      "questions": [
+        "Can you describe a recent situation where you resolved a complex hardware issue for a user? What steps did you take and what was the outcome?",
+        "Tell us about a time you worked with Active Directory or Windows domain environments. What tasks did you perform and how did you ensure security/compliance?",
+        "Give an example of documentation or training material you created for end‑users. How did you measure its effectiveness?",
+        "Have you ever needed to develop or modify a small application or script (e.g., in VB6 or MS Access) to automate a support task? If not, how would you approach learning it quickly?",
+        "Our role requires an associate degree as a baseline qualification. Can you discuss any equivalent training, certifications, or experience that you believe meets this requirement?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation – Hardware & Software Technician",
+        "body": "Dear {candidate_name},\n\nThank you for applying for the Hardware & Software Technician role at our company. We were impressed with your experience in help‑desk support and hardware troubleshooting. We would like to invite you to a virtual interview on [DATE/TIME] to discuss your background and the position in more detail.\n\nPlease let us know if the proposed time works for you or suggest an alternative. If you have any questions, feel free to reply to this email.\n\nWe look forward to speaking with you.\n\nBest regards,\n[Recruiter Name]\n[Company Name]"
+      }
+    }
+  ]
+}

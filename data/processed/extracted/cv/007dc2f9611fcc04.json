@@ -1,0 +1,85 @@
+{
+  "personal": {
+    "name": "Youssef Benali",
+    "email": "youssef.benali@example.com",
+    "phone": "(555) 894-1916",
+    "location": "Boston, MA",
+    "birth_year": 1976
+  },
+  "headline": "Engineering Technician",
+  "summary": "Engineering Technician with extensive experience in production accuracy, training, safety audits, and material management across multiple manufacturing environments. Skilled in MS Office, Oracle, and network infrastructure, with a strong focus on process improvement and cross-functional collaboration.",
+  "total_years_experience": 19.0,
+  "skills": [
+    "Budget",
+    "Hardware",
+    "Network Systems",
+    "Database",
+    "Documentation",
+    "Inspection",
+    "Logistics",
+    "Meetings",
+    "MS Excel",
+    "Microsoft Office",
+    "Outlook",
+    "PowerPoint",
+    "Operating Systems",
+    "Oracle",
+    "Personnel",
+    "Presentations",
+    "Quality",
+    "Routers",
+    "Safety",
+    "Scheduling",
+    "Shipping",
+    "Spreadsheets",
+    "Supervision",
+    "Internet"
+  ],
+  "experiences": [
+    {
+      "title": "Engineering Technician",
+      "company": null,
+      "start": "01/2014",
+      "end": "Current",
+      "summary": "Responsible for ensuring production accuracy through documentation analysis, training development, and safety audits, while managing material transactions in Oracle and coordinating with vendors and internal teams to resolve production issues."
+    },
+    {
+      "title": "Consultant",
+      "company": null,
+      "start": "12/2012",
+      "end": "12/2012",
+      "summary": "Analyzed networking needs, set up dual network infrastructure, and assisted in server deployment for updates."
+    },
+    {
+      "title": "Consultant",
+      "company": null,
+      "start": "12/2012",
+      "end": "12/2012",
+      "summary": "Assisted in design of deployment server for distribution of updates to computer labs."
+    },
+    {
+      "title": "Engineering Technician",
+      "company": null,
+      "start": "01/2011",
+      "end": "12/2013",
+      "summary": "Maintained documentation, analyzed production accuracy, managed incoming product and shipping processes, assisted manufacturing engineering on new product production and quality procedures, and reviewed production orders."
+    },
+    {
+      "title": "Manufacturing Lead",
+      "company": null,
+      "start": "07/2004",
+      "end": "12/2010",
+      "summary": "Analyzed production orders, planned operations, documented status reports, resolved operational problems, provided training and supervision, maintained training certification, coordinated resources, consulted with quality and engineering, interfaced with customers, administered software database, installed network systems, implemented production software, and coordinated product transition."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Business Administration",
+      "field": null,
+      "institution": "University of Phoenix",
+      "year": "2019"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

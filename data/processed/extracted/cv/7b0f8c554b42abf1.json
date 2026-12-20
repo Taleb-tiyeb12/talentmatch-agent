@@ -1,0 +1,117 @@
+{
+  "personal": {
+    "name": "Diego Lopez",
+    "email": "diego.lopez@example.com",
+    "phone": "(555) 564-6977",
+    "location": "Seattle, WA",
+    "birth_year": 1986
+  },
+  "headline": "Information Technology Manager",
+  "summary": "Diego Lopez has over fifteen years of experience in IT management and technical support, specializing in installation, configuration, migration and implementation of server platforms. He is skilled at strategic planning, budgeting, risk analysis and delivering cost‑effective solutions while leading IT teams. His expertise includes network, server and software troubleshooting and ensuring compliance with standards such as PCI DSS.",
+  "total_years_experience": 30.5,
+  "skills": [
+    "Active Directory",
+    "Adobe",
+    "Antivirus",
+    "Backup Exec",
+    "Backup",
+    "Budget",
+    "Business processes",
+    "Call center",
+    "Capacity planning",
+    "Cisco",
+    "Computer assembly",
+    "Hardware",
+    "Contracts",
+    "Direct Attached Storage",
+    "Database",
+    "Dell",
+    "Dell Servers",
+    "Desktops",
+    "Documentation",
+    "Firewall",
+    "HP",
+    "Hiring",
+    "Information systems",
+    "ISO 9000",
+    "Leadership",
+    "Linux",
+    "Logistics",
+    "Mac OS",
+    "Microsoft Certified Professional",
+    "Microsoft Exchange",
+    "Microsoft Office Professional",
+    "Microsoft Project",
+    "Microsoft SQL Server",
+    "Microsoft Visio Professional",
+    "Windows",
+    "NAS",
+    "Network Printers",
+    "Networking",
+    "New product development",
+    "Operating Systems",
+    "PBX",
+    "PCI",
+    "Phone System",
+    "Policies",
+    "Project Management",
+    "Quality assurance",
+    "Quality improvement",
+    "QuickBooks Pro",
+    "Research",
+    "Robotic",
+    "Safety",
+    "Storage Area Network",
+    "Scheduling",
+    "Servers",
+    "Symantec",
+    "Teamwork",
+    "Technical analysis",
+    "Phones",
+    "Troubleshooting",
+    "Upgrade",
+    "Web Portal",
+    "WAN"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Manager",
+      "company": null,
+      "start": "July 2000",
+      "end": "Current",
+      "summary": "Provide leadership, vision and management to the IT department, develop and monitor the capital budget, oversee network infrastructure and phone systems, and manage hardware/software configuration, installation and maintenance while supervising IT staff and ensuring PCI DSS compliance."
+    },
+    {
+      "title": "Computer Manufacturing Supervisor",
+      "company": null,
+      "start": "September 1998",
+      "end": "September 1999",
+      "summary": "Supervised a team of computer assemblers, testers and technicians, organized daily production, implemented safety and performance procedures, and managed documentation control for hardware and software."
+    },
+    {
+      "title": "Quality Assurance Supervisor",
+      "company": null,
+      "start": "April 1995",
+      "end": "March 1998",
+      "summary": "Led a team of quality inspectors and software evaluators, coordinated quality assurance for new product development, ensured ISO 9000 compliance, and managed documentation, training and vendor evaluations."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field": "Information System",
+      "institution": "University of Phoenix",
+      "year": "December 2000"
+    },
+    {
+      "degree": "Associate of Science",
+      "field": "Computer Technology",
+      "institution": "American River College",
+      "year": "June 1993"
+    }
+  ],
+  "certifications": [
+    "Microsoft Certified Professional"
+  ],
+  "languages": []
+}

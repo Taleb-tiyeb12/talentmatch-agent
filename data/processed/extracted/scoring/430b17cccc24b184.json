@@ -1,0 +1,111 @@
+{
+  "score": 59.3,
+  "label": "possible match",
+  "missing_must_haves": [
+    "Associate Degree"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree mentioned in the resume."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "IT Support Technician 12/2014 - Current  |  Company Name, City, State",
+        "Provide technical assistance and support for incoming queries and issues related to computer systems, software, and hardware."
+      ],
+      "justification": "Resume shows over ten years of IT support work exceeding the two‑year requirement."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Vast troubleshooting capabilities with IOS.",
+        "Managed/deployed hardware and software to student body as well as faculty."
+      ],
+      "justification": "Clear evidence of diagnosing and fixing hardware issues."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Active Directory",
+        "Assisted University network administrator with daily tasks including wireless, VDI, patchwork"
+      ],
+      "justification": "Resume mentions Active Directory and network‑admin assistance but lacks explicit domain management details."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Provide technical assistance and support for incoming queries and issues related to computer systems, software, and hardware.",
+        "Process an average of 15-20 inbound and outbound technical support calls daily"
+      ],
+      "justification": "Demonstrates broad troubleshooting of both software and hardware."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Created documentation manual for business clients",
+        "Train computer users"
+      ],
+      "justification": "Shows written documentation and user training, indicating communication ability."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of VB6 or MS Access experience."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑year helpdesk experience",
+    "Strong hardware troubleshooting skills",
+    "Familiarity with Active Directory and network infrastructure",
+    "Experience creating documentation and training users"
+  ],
+  "gaps": [
+    "No associate degree listed",
+    "Limited explicit Windows domain administration experience",
+    "No VB6 or MS Access programming experience",
+    "Communication evidence limited to documentation/training"
+  ],
+  "summary": "The candidate has solid, long‑standing helpdesk and hardware troubleshooting experience, but lacks the required associate degree and clear Windows domain administration background, and does not possess VB6/MS Access skills.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 2.97,
+    "llm_calls": 1,
+    "input_tokens": 1544,
+    "output_tokens": 2099,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

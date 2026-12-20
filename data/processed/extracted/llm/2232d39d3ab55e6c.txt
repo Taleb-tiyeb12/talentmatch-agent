@@ -1,0 +1,16 @@
+{candidate_name}  
+{company}  
+
+Dear Hiring Team,
+
+I am writing to express my interest in the .NET Developer position advertised for Stockholm. With over 15 years of experience delivering ASP.NET MVC solutions, I have repeatedly migrated legacy systems to modern .NET platforms, most recently leading the migration of the IU Print website from ColdFusion to ASP.NET MVC and creating a Highcharts‑driven analytics dashboard. My daily work involves C#, ASP.NET, SQL Server, and front‑end technologies such as HTML, CSS, JavaScript, jQuery, and Bootstrap—exactly the stack outlined in your requirements.
+
+In my current role I manage the full development lifecycle, including code reviews, automated builds, and deployments using Team Foundation Server and GitHub. This aligns with your need for maintenance, refactoring, and third‑level support within a TFS‑based environment. My extensive experience with T‑SQL and MS SQL Server ensures I can efficiently handle database‑centric tasks and performance tuning.
+
+While my profile does not list direct experience with SOAP‑based web services or WCF, I have a solid foundation in web service concepts from previous integration projects and am confident in my ability to acquire the specific skills quickly. I am eager to apply my proven full‑stack expertise and strong English communication skills to collaborate closely with your client’s IT team and contribute to the success of {company}.
+
+Thank you for considering my application. I look forward to the opportunity to discuss how my background matches your needs.  
+
+Sincerely,  
+
+{candidate_name}

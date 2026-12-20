@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF042",
+      "relevant": true,
+      "reason": "Candidate has 15 years of ASP.NET MVC experience, strong C# and front‑end skills (HTML/CSS/JavaScript/jQuery) matching the core requirements of the Full‑Stack .NET MVC role."
+    },
+    {
+      "offer_id": "OF050",
+      "relevant": false,
+      "reason": "While the candidate meets the .NET experience level, the role specifically requires MV* JavaScript frameworks (e.g., Angular, Backbone) and NoSQL experience, which are not present in the candidate’s skill set."
+    },
+    {
+      "offer_id": "OF034",
+      "relevant": true,
+      "reason": "Candidate’s extensive background in C#, ASP.NET, IIS, and Team Foundation Server aligns directly with the .NET developer position’s required technologies and experience."
+    },
+    {
+      "offer_id": "OF019",
+      "relevant": true,
+      "reason": "Candidate’s full‑stack ASP.NET MVC expertise, database knowledge, and experience with scalable web applications make them a realistic applicant for the Senior Software Engineer role."
+    },
+    {
+      "offer_id": "OF020",
+      "relevant": true,
+      "reason": "Candidate exceeds the 5‑year .NET web development requirement and possesses the necessary C#, ASP.NET, and SQL skills; lack of specific CMS experience is a gap but does not preclude a realistic application."
+    }
+  ]
+}

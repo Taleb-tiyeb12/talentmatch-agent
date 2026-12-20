@@ -1,0 +1,64 @@
+{
+  "title": "Digital Project Manager",
+  "summary": "The role involves managing digital projects using Prince II methodology, coordinating multi‑disciplinary teams and third‑party vendors while providing clients with regular updates and reports. The position requires on‑site client visits and close collaboration with the Operations Manager in Hastings.",
+  "min_years_experience": null,
+  "education_level": null,
+  "criteria": [
+    {
+      "name": "Project Management Certification",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Certified in Prince II, PMI, or Practical Project Management training"
+    },
+    {
+      "name": "Digital Marketing Experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Significant experience working in the digital marketing sector"
+    },
+    {
+      "name": "MS Project Proficiency",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Skilled user of Microsoft Project for planning and tracking"
+    },
+    {
+      "name": "Third‑Party Vendor Management",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Strong ability to manage external partners and suppliers"
+    },
+    {
+      "name": "Client Interaction Skills",
+      "category": "soft_skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Enjoys working with clients and can communicate project status effectively"
+    },
+    {
+      "name": "MS Office Proficiency",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 1,
+      "description": "Proficient in Microsoft Office applications"
+    },
+    {
+      "name": "Writing and Attention to Detail",
+      "category": "soft_skill",
+      "importance": "must_have",
+      "weight": 1,
+      "description": "Excellent written communication and meticulous attention to detail"
+    },
+    {
+      "name": "Full Clean Driving Licence",
+      "category": "other",
+      "importance": "must_have",
+      "weight": 1,
+      "description": "Possession of a valid, clean driving licence"
+    }
+  ]
+}

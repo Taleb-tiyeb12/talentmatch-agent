@@ -1,0 +1,64 @@
+{
+  "title": "Senior .NET Web Developer",
+  "summary": "The Senior .NET Web Developer will lead the development of large‑scale websites and bespoke applications for diverse clients in New Zealand and Australia. The role requires deep .NET expertise, CMS experience, and the ability to work independently while collaborating with a team.",
+  "min_years_experience": 5.0,
+  "education_level": null,
+  "criteria": [
+    {
+      "name": "5+ years web/enterprise development on Windows",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Minimum five years of comprehensive experience developing web or enterprise applications on the Microsoft Windows platform"
+    },
+    {
+      "name": ".NET platform expertise",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "In‑depth experience with the .NET platform and related technologies"
+    },
+    {
+      "name": "Two .NET CMS platforms",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Proven experience with at least two of the following .NET CMS: Umbraco, Kentico, Ektron, Sitecore"
+    },
+    {
+      "name": "OOP, DB & SQL proficiency",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Solid understanding of object‑oriented programming, relational databases, and SQL for database‑driven web applications"
+    },
+    {
+      "name": "Usability, accessibility, security standards",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Understanding of usability, accessibility, security and privacy standards in web development"
+    },
+    {
+      "name": "Front‑end development skills",
+      "category": "skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Front‑end web development experience (e.g., HTML, CSS, JavaScript) – a plus but not required"
+    },
+    {
+      "name": "Problem‑solving ability",
+      "category": "soft_skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Excellent problem solver who enjoys technical challenges"
+    },
+    {
+      "name": "NZ residency or work visa",
+      "category": "other",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Applicant must have New Zealand residency or a valid NZ work visa"
+    }
+  ]
+}

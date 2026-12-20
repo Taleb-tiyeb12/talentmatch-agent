@@ -1,0 +1,119 @@
+{
+  "personal": {
+    "name": "James Miller",
+    "email": "james.miller@example.com",
+    "phone": "(555) 804-4598",
+    "location": "Atlanta, GA",
+    "birth_year": 1999
+  },
+  "headline": "Engineering Supervisor",
+  "summary": "James Miller is an experienced engineering professional with over two decades of progressive responsibility in electrical and control system design, project management, and team leadership. He has a strong background in developing VFD and PLC-based products, creating detailed engineering documentation, and overseeing budgeting and staffing for complex engineering projects.",
+  "total_years_experience": 21.9,
+  "skills": [
+    "PLC",
+    "Java",
+    "C",
+    "Visual Basic",
+    "VHDL",
+    "PSpice",
+    "Assembly",
+    "LabVIEW",
+    "AutoCAD",
+    "Inventor",
+    "Matlab",
+    "Microsoft Office",
+    "PSIM",
+    "Easy Power",
+    "Xilinx ISE",
+    "Protel",
+    "Siemens Step 7",
+    "Wago CoDeSys",
+    "Allen Bradley RSLogix",
+    "ERP",
+    "SAP",
+    "API",
+    "Automation",
+    "Budgeting",
+    "Cabling",
+    "CAD",
+    "Conversion",
+    "DC",
+    "Hardware design",
+    "HP",
+    "HVAC",
+    "Instruction",
+    "Intel",
+    "Laser",
+    "Lighting",
+    "Logic",
+    "Materials",
+    "Microprocessor",
+    "Modeling",
+    "Motorola",
+    "Power distribution",
+    "Power generation",
+    "Processes",
+    "Programming",
+    "Proposals",
+    "Renovation",
+    "Safety",
+    "Scheduling",
+    "Schematics",
+    "Simulation",
+    "Staff management",
+    "Structured Text",
+    "Supervising",
+    "Switchgear",
+    "Tender",
+    "Troubleshoot",
+    "Validation",
+    "XA"
+  ],
+  "experiences": [
+    {
+      "title": "Engineering Supervisor",
+      "company": null,
+      "start": "December 2014",
+      "end": "Current",
+      "summary": "Led and supervised engineering staff, overseeing budgeting, scheduling, and staff management while establishing design standards and resource management for products and projects, and collaborating with product line management to address aftermarket client needs and improve engineering processes."
+    },
+    {
+      "title": "Electrical Design Engineer",
+      "company": null,
+      "start": "May 2011",
+      "end": "December 2014",
+      "summary": "Developed and improved variable frequency drive and control cabinet products, creating design documentation, simulations, hardware and software integration, BOMs, schematics, and test procedures in compliance with API standards."
+    },
+    {
+      "title": "Project Engineer",
+      "company": null,
+      "start": "October 2008",
+      "end": "May 2011",
+      "summary": "Designed generator control and VFD systems, produced detailed engineering documentation, supervised production, performed technical studies and field commissioning, and managed project teams and subcontractors."
+    },
+    {
+      "title": "Facility Engineer",
+      "company": null,
+      "start": "August 2006",
+      "end": "October 2008",
+      "summary": "Prepared proposals and construction drawings for power distribution and lighting, managed campus renovation projects including HVAC upgrades, voltage conversion, and solar-powered charging stations."
+    },
+    {
+      "title": "Automation engineer, Intern",
+      "company": null,
+      "start": "January 2005",
+      "end": "August 2006",
+      "summary": "Designed and implemented microprocessor-based monitoring systems for laser spectrometers."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field": "Electrical and Computer Engineering",
+      "institution": "University of Oklahoma",
+      "year": "2006"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

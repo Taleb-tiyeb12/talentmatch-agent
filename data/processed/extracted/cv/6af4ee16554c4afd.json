@@ -1,0 +1,117 @@
+{
+  "personal": {
+    "name": "Mohamed Ould Ahmed",
+    "email": "mohamed.ouldahmed@example.com",
+    "phone": "(555) 821-2139",
+    "location": "Austin, TX",
+    "birth_year": 1996
+  },
+  "headline": "Information Technology Specialist (Web), GS-11",
+  "summary": "Mohamed Ould Ahmed is an experienced IT specialist and systems analyst with over three decades of experience across government, maritime, forestry, and education sectors. He has expertise in SharePoint, Drupal, Linux, and database development, and has led system administration, web development, and user training initiatives. His background includes disaster recovery planning, content management, and providing multi‑level technical support.",
+  "total_years_experience": 32.0,
+  "skills": [
+    "SharePoint",
+    "Access",
+    "Office",
+    "Adobe Suite",
+    "Windows",
+    "Linux",
+    "macOS",
+    "Skype",
+    "WebEx",
+    "Adobe Connect",
+    "Lync",
+    "Customer support",
+    "System administration",
+    "Drupal",
+    "Content Management",
+    "eBooks",
+    "Citrix",
+    "MySQL",
+    "PHP",
+    "HTML",
+    "CSS",
+    "Apache",
+    "Ubuntu",
+    "Network hardware",
+    "Virus removal",
+    "Hardware upgrade",
+    "IT asset inventory"
+  ],
+  "experiences": [
+    {
+      "title": "Information Technology Specialist (Web), GS-11",
+      "company": null,
+      "start": "08/2013",
+      "end": "02/2016",
+      "summary": "Planned, coordinated, and implemented web services for the Forest Service Climate Change Resource Center, including migration to Drupal on Linux and training staff on SharePoint and eBooks, while ensuring compliance with federal web policies and accessibility standards."
+    },
+    {
+      "title": "Computer Assistant, GS-5",
+      "company": null,
+      "start": "03/2010",
+      "end": "08/2013",
+      "summary": "Managed internet and intranet sites, administered SharePoint, created and modified publication database entries in the Research Information Tracking System, and provided group and one‑on‑one training while converting print publications to eBook format."
+    },
+    {
+      "title": "Computer Department Intern",
+      "company": null,
+      "start": "09/2008",
+      "end": "06/2009",
+      "summary": "Designed a web‑based IT asset inventory system using Linux, Apache, MySQL, PHP, HTML, and CSS; assisted school district technical staff with deployments and established a fleet of refurbished Linux laptops, saving $250,000."
+    },
+    {
+      "title": "Database Intern",
+      "company": null,
+      "start": "06/2008",
+      "end": "08/2009",
+      "summary": "Developed a patient tracking system using Microsoft Access to support a naturopathic clinic's operations."
+    },
+    {
+      "title": "Office/Building Manager",
+      "company": null,
+      "start": "01/2005",
+      "end": "10/2005",
+      "summary": "Managed a church office, created newsletters, coordinated satellite seminars, and oversaw building use and events for a charter school."
+    },
+    {
+      "title": "Geek Squad Tech",
+      "company": null,
+      "start": "10/2004",
+      "end": "12/2004",
+      "summary": "Provided customer troubleshooting, hardware/software upgrades, virus removal, and set up new computers to BestBuy specifications."
+    },
+    {
+      "title": "Marine Science Technician, E-6",
+      "company": null,
+      "start": "11/1984",
+      "end": "05/2004",
+      "summary": "Delivered Level I‑III IT support as Regional System Manager for 400 workstations across Coast Guard campuses and ships, performed training, system backups, and created Access databases to track business needs."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science",
+      "field": "Management and Organizational Leadership",
+      "institution": "Warner Pacific University",
+      "year": "2015"
+    },
+    {
+      "degree": "Certification",
+      "field": "ITIL Foundation",
+      "institution": "New Horizons",
+      "year": "2016"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Technology",
+      "institution": "Eastern Washington University",
+      "year": "2009"
+    }
+  ],
+  "certifications": [
+    "ITIL Foundation",
+    "Site Builder and Theming (Drupal, Content Management)"
+  ],
+  "languages": []
+}

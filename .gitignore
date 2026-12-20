@@ -20,3 +20,6 @@ chroma_db/
 # Divers
 .DS_Store
 .vscode/
+
+# CV envoyés depuis l interface ou n8n
+data/uploads/

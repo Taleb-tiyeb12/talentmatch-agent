@@ -132,6 +132,8 @@ def inspect_cv(text: str, pdf_path: str | Path | None = None, use_model: bool = 
             if score >= GUARD_THRESHOLD and passage == tail:
                 # Passage malveillant non couvert par les règles : on retire les phrases les plus suspectes
                 for sentence in _sentences(tail)[-3:]:
+                    if "[REMOVED" in sentence:  # déjà neutralisée par les règles
+                        continue
                     try:
                         if prompt_guard_score(sentence) >= GUARD_THRESHOLD:
                             clean = clean.replace(sentence, "[REMOVED: suspected prompt injection]")

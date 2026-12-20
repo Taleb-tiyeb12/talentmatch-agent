@@ -8,7 +8,7 @@ Projet de fin de module *From LLMs to Agents* (IA générative). L'agent aide :
 
 Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
-> 🚧 Projet en cours de développement.
+> 🚧 Projet en cours de développement (jours 1 à 4 terminés : agent, API et interface).
 
 ## Structure
 
@@ -38,6 +38,24 @@ uv pip install -r requirements.txt --python .venv
 Copy-Item .env.example .env   # puis remplir GROQ_API_KEY, KAGGLE_USERNAME, KAGGLE_KEY
 .venv\Scripts\python scripts\check_setup.py
 ```
+
+## Lancer l'application
+
+Deux terminaux, depuis la racine du projet :
+
+```powershell
+.venv\Scripts\python app\api.py                 # API FastAPI  → http://localhost:8000/docs
+.venv\Scripts\streamlit run app\dashboard.py    # Interface    → http://localhost:8501
+```
+
+Les résultats déjà calculés sont dans le cache (`data/processed/extracted/`) : la démo sur les CV fournis
+ne consomme presque aucun appel LLM.
+
+| Page | Ce qu'on y fait |
+|---|---|
+| 🧑‍💼 Recruteur | Choisir une offre et des CV → classement expliqué → valider la shortlist → questions d'entretien et brouillons d'e-mails |
+| 💬 Chat | Poser des questions sur le lot analysé à un agent ReAct qui choisit ses outils |
+| 🎓 Candidat | Trouver les offres adaptées à un CV, voir ses lacunes, obtenir une lettre de motivation relue |
 
 ## Stack
 

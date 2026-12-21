@@ -1,0 +1,80 @@
+{
+  "personal": {
+    "name": "Youssef Benali",
+    "email": "youssef.benali@example.com",
+    "phone": "(555) 894-1916",
+    "location": "Boston, MA",
+    "birth_year": 1976
+  },
+  "headline": "Engineering Technician",
+  "summary": "Engineering Technician with over 22 years of experience in manufacturing environments, specializing in production documentation, training certification management, safety audits, and material tracking using Oracle. Proven ability to collaborate with engineering, vendors, and cross‑functional teams to resolve production issues, improve processes, and support high‑volume manufacturing initiatives.",
+  "total_years_experience": 22.5,
+  "skills": [
+    "Budget",
+    "Hardware",
+    "Network systems",
+    "Database",
+    "Documentation",
+    "Inspection",
+    "Logistics",
+    "Meetings",
+    "Excel",
+    "Microsoft Office",
+    "Outlook",
+    "PowerPoint",
+    "Network",
+    "Networking",
+    "Operating Systems",
+    "Oracle",
+    "Personnel",
+    "Presentations",
+    "Progress",
+    "Quality",
+    "Routers",
+    "Safety",
+    "Scheduling",
+    "Shipping",
+    "Spreadsheets",
+    "Supervision"
+  ],
+  "experiences": [
+    {
+      "title": "Engineering Technician",
+      "company": null,
+      "start": "01/2014",
+      "end": "Current",
+      "summary": "Analyzed documentation to ensure production accuracy, created presentations and spreadsheets using MS Excel and PowerPoint, engaged engineering to resolve production issues, maintained training certifications and matrix, conducted weekly safety audits, used Oracle to track material transactions, acted as point of contact for vendors and internal stakeholders, managed weekly MRB meetings and DMR disposition metrics, coordinated stock purges and material inspection, supported material shipment to Japan."
+    },
+    {
+      "title": "Consultant",
+      "company": null,
+      "start": "12/2012",
+      "end": null,
+      "summary": "Analyzed networking needs, set up dual network infrastructure with wired and wireless routers, and assisted in designing a deployment server for software updates distribution."
+    },
+    {
+      "title": "Engineering Technician",
+      "company": null,
+      "start": "01/2011",
+      "end": "12/2013",
+      "summary": "Maintained documentation and records, ensured production accuracy, managed incoming product and shipping processes, assisted manufacturing engineering on new product production and quality procedures, and reviewed production orders to provide updates."
+    },
+    {
+      "title": "Manufacturing Lead",
+      "company": null,
+      "start": "07/2004",
+      "end": "12/2010",
+      "summary": "Analyzed production orders and schedules, planned operations and prioritized tasks, used Microsoft Office for status reporting, resolved operational problems, provided training, supervision and logistics coordination, maintained certifications, aligned resources to meet performance objectives, interfaced with customers, assisted software database administration, installed network systems, and supported production software implementation."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Business Administration",
+      "field": null,
+      "institution": "University of Phoenix",
+      "year": "2019"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

@@ -1,0 +1,105 @@
+{
+  "score": 3.7,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "2+ years hardware/helpdesk experience",
+    "Hardware troubleshooting",
+    "Windows network administration (domain)",
+    "General software & hardware troubleshooting"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree mentioned."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "Resume contains only HR roles, no hardware/help‑desk work."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No hardware troubleshooting activities are described."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No experience with Windows domain administration is provided."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "Resume lists programming languages but no troubleshooting responsibilities."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Good Communication Skill",
+        "Interpersonal Skills"
+      ],
+      "justification": "Candidate explicitly mentions communication skills, indicating ability to convey information verbally and in writing."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Visual Basic 6.0"
+      ],
+      "justification": "VB6 is listed, but there is no mention of MS Access, so the requirement is only partially met."
+    }
+  ],
+  "strengths": [
+    "Good Communication Skill",
+    "Visual Basic 6.0 programming knowledge",
+    "Proficiency with Microsoft Office",
+    "Experience with C, C++, Java"
+  ],
+  "gaps": [
+    "No associate degree listed",
+    "No hardware or help‑desk experience",
+    "No Windows domain administration experience",
+    "No evidence of hardware troubleshooting"
+  ],
+  "summary": "The candidate shows strong communication abilities and some VB6 programming experience, but lacks the core technical background required for a hardware/software technician role. Significant gaps in education, hardware support experience, and Windows network administration make this a poor fit for the position.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 29.05,
+    "llm_calls": 1,
+    "input_tokens": 2009,
+    "output_tokens": 1143,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

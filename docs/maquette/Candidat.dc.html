@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TalentMatch — Trouver des offres</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F9}
+a{color:#2445D6}a:hover{color:#1A33A3}
+.nav a{color:#C9D3E0;text-decoration:none}.nav a:hover{color:#FFFFFF;background:#1A2638}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:13px}
+.t th{text-align:left;font-weight:600;color:#556274;font-size:12px;padding:10px 14px;border-bottom:1px solid #E3E8EF;background:#F8FAFC}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0E1726;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#0E1726;background:#F4F6F9">
+<nav class="nav" aria-label="Navigation principale" style="flex:1 1 232px;max-width:100%;background:#0E1726;color:#C9D3E0;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#2445D6"/><path d="M9 10h12M15 10v11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#FFFFFF">TalentMatch</span><span style="font-size:11px;color:#8FA0B6">Agent de recrutement</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA0B6;padding:0 10px 8px">Espace recruteur</span>
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Vue d'ensemble</a>
+<a href="Recruteur.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>Présélection</a>
+<a href="Comparateur.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Comparateur</a>
+<a href="Assistant.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Assistant</a>
+<span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA0B6;padding:18px 10px 8px">Espace candidat</span>
+<a href="Candidat.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px;background:#1E2A3D;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Trouver des offres</a>
+<span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA0B6;padding:18px 10px 8px">Qualité</span>
+<a href="Evaluation.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;min-height:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Évaluation</a>
+</div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding:32px 40px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#556274">Espace candidat</span>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em">Trouver les offres qui me correspondent</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #D5DCE6;background:#FFFFFF;font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556274" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>{{cvId}}.pdf</span>
+<button style="min-height:44px;padding:0 18px;border-radius:10px;border:none;background:#2445D6;color:#FFFFFF;font:600 14px Inter,sans-serif;cursor:pointer">Analyser un autre CV</button>
+</div>
+</header>
+
+<section aria-label="Étapes de l'agent" style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;color:#556274;text-transform:uppercase;letter-spacing:.06em">Chemin suivi par l'agent</span>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+<li style="display:flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#F3F6FE;color:#1A33A3;font-size:12px;font-weight:600"><span style="font-variant-numeric:tabular-nums;color:#556274">{{s.n}}</span>{{s.label}}</span><sc-if value="{{s.more}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A9B6CC" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></sc-if></li>
+</sc-for>
+</ol>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section aria-label="Profil" style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;color:#556274">Profil extrait du CV</span>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600">{{headline}}</h2>
+<span style="font-size:13px;color:#3A4656">{{years}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{skills}}" as="k" hint-placeholder-count="12"><span style="padding:4px 10px;border-radius:6px;background:#EEF1F5;color:#22303F;font-size:12px">{{k}}</span></sc-for></div>
+<details style="font-size:13px"><summary style="cursor:pointer;font-weight:600;color:#1A33A3;min-height:32px;display:flex;align-items:center">Requête de recherche générée (HyDE)</summary><p style="margin:8px 0 0;white-space:pre-line;color:#3A4656;line-height:1.5">{{query}}</p></details>
+</section>
+
+<section aria-label="Offres trouvées" style="flex:2 1 520px;min-width:0;background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;display:flex;flex-direction:column">
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600">Offres trouvées</h2><span style="font-size:12px;color:#556274">Recherche hybride BM25 + embeddings, fusion RRF puis reranking. Le LLM vérifie ensuite la pertinence.</span></div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:11%">Offre</th><th scope="col" style="width:35%">Poste</th><th scope="col" style="width:14%">Pertinence</th><th scope="col" style="width:40%">Pourquoi</th></tr></thead>
+<tbody>
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="5">
+<tr><td style="font-weight:600">{{o.id}}</td><td>{{o.title}}<br><span style="font-size:12px;color:#556274">{{o.function}}</span></td><td><span style="display:inline-flex;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{o.bg}};color:{{o.fg}}">{{o.verdict}}</span></td><td style="font-size:12px;color:#3A4656;line-height:1.5">{{o.reason}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section aria-label="Analyse des écarts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+<sc-for list="{{gaps}}" as="g" hint-placeholder-count="3">
+<div style="background:#FFFFFF;border:1px solid {{g.border}};border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:#556274">{{g.offer_id}}{{g.tag}}</span><h3 style="margin:0;font-size:15px;font-weight:600">{{g.title}}</h3></div>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;line-height:1">{{g.match_score}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;color:#1A33A3">Déjà acquis</span><sc-for list="{{g.matched}}" as="m" hint-placeholder-count="3"><span style="font-size:13px;line-height:1.45">{{m}}</span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;color:#93370D">À renforcer</span><sc-for list="{{g.missing}}" as="m" hint-placeholder-count="2"><span style="font-size:13px;line-height:1.45">{{m}}</span></sc-for></div>
+<p style="margin:0;padding:10px 12px;border-radius:8px;background:#F8FAFC;font-size:12px;line-height:1.5;color:#22303F">{{g.advice}}</p>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Lettre de motivation" style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600">Brouillon de lettre de motivation</h2><span style="font-size:12px;color:#556274">Pour l'offre {{target}} · {{review}}</span></div>
+<div style="display:flex;gap:10px"><button style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D5DCE6;background:#FFFFFF;font:600 13px Inter,sans-serif;color:#0E1726;cursor:pointer">Copier</button><button style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D5DCE6;background:#FFFFFF;font:600 13px Inter,sans-serif;color:#0E1726;cursor:pointer">Régénérer</button></div>
+</div>
+<label for="letter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Lettre</label>
+<textarea id="letter" rows="16" defaultValue="{{letter}}" style="padding:14px 16px;border-radius:10px;border:1px solid #D5DCE6;font:14px/1.6 Inter,sans-serif;color:#0E1726;resize:vertical"></textarea>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1860}}'>
+class Component extends DCLogic {
+renderVals() {
+const D = {"cvId": "CV013", "trace": ["read_cv", "make_query (HyDE)", "retrieve", "grade (4/5 pertinentes)", "gap_analysis", "write_letter (v1)", "review_letter (ok)"], "profile": {"headline": "Asp.Net Web Developer", "total_years_experience": 15.0, "skills": ["C#", "ASP.NET", "MVC", "SharePoint", "Visual Studio", "SQL Server", "MySQL", "Oracle", "HTML", "CSS", "JavaScript", "jQuery", "Bootstrap", "JIRA", "Team Foundation Server", "GitHub", "Visual Source Safe", "Highcharts", "SFTP"]}, "query": "**Senior ASP.NET MVC Web Developer – Full‑Stack & SharePoint Specialist**\n\n- 10+ years of professional experience with ASP.NET MVC, C#, and full‑stack web development.  \n- Proven track record migrating legacy applications (e.g., ColdFusion, legacy .NET) to modern ASP.NET architectures.  \n- Strong expertise in SQL Server, MySQL, Oracle, and designing data‑driven dashboards using Highcharts or similar visualization libraries.  \n- Hands‑on experience with SharePoint development, customization, and integration within enterprise environments.  \n- Proficient in front‑end technologies: HTML5, CSS3, JavaScript, jQuery, Bootstrap, and responsive UI design.  \n- Familiarity with CI/CD pipelines, TFS/Azure DevOps, Git, and automated build/deployment processes.", "retrieved": [{"id": "OF042", "title": "Full-Stack Developer (.NET MVC)", "function": "Information Technology", "score": 1.255}, {"id": "OF050", "title": "Senior Software Developer", "function": "Information Technology", "score": 0.616}, {"id": "OF034", "title": ".NET developer (C#, Asp.Net, IIS7)", "function": "Information Technology", "score": -0.23}, {"id": "OF019", "title": "Senior Software Engineer", "function": "Information Technology", "score": -0.742}, {"id": "OF020", "title": "Senior .NET Web Developer", "function": "Information Technology", "score": -0.777}], "grades": [{"offer_id": "OF042", "relevant": true, "reason": "Candidate has 15 years of ASP.NET MVC experience, strong C# and front‑end skills (HTML/CSS/JavaScript/jQuery) matching the core requirements of the Full‑Stack .NET MVC role."}, {"offer_id": "OF050", "relevant": false, "reason": "While the candidate meets the .NET experience level, the role specifically requires MV* JavaScript frameworks (e.g., Angular, Backbone) and NoSQL experience, which are not present in the candidate’s skill set."}, {"offer_id": "OF034", "relevant": true, "reason": "Candidate’s extensive background in C#, ASP.NET, IIS, and Team Foundation Server aligns directly with the .NET developer position’s required technologies and experience."}, {"offer_id": "OF019", "relevant": true, "reason": "Candidate’s full‑stack ASP.NET MVC expertise, database knowledge, and experience with scalable web applications make them a realistic applicant for the Senior Software Engineer role."}, {"offer_id": "OF020", "relevant": true, "reason": "Candidate exceeds the 5‑year .NET web development requirement and possesses the necessary C#, ASP.NET, and SQL skills; lack of specific CMS experience is a gap but does not preclude a realistic application."}], "gaps": [{"offer_id": "OF034", "match_score": 85, "matched": ["Bachelor and Master degrees in Computer Science", ">3 years professional IT experience (15 years)", ">2 years .NET development, maintenance and refactoring", "Extensive C# experience", "Experience with Team Foundation Server (TFS)"], "missing": ["Explicit experience with IIS 7 or higher"], "advice": "Include any IIS deployment work you have done (even if informal) or obtain a short certification/project that demonstrates IIS 7+ administration to satisfy the remaining requirement.", "title": ".NET developer (C#, Asp.Net, IIS7)"}, {"offer_id": "OF042", "match_score": 60, "matched": ["Demonstrated ability to solve technical problems (led projects, code reviews)", "Object‑oriented programming experience (C#)", "Front‑end development experience (HTML, CSS, JavaScript)", "MVC/C# experience", "JavaScript/jQuery experience", "Automation of build/deployment tasks"], "missing": ["Explicit statement of passion for craft/continuous learning", "Demonstrated strong written and verbal communication skills", "Experience with Service‑Oriented Architecture (NServiceBus)", "Experience with Domain‑Driven Design/CQRS", "Experience with SASS or LESS"], "advice": "Add a brief section to your résumé or cover letter that highlights your communication strengths and any recent learning initiatives, and consider gaining hands‑on exposure to SOA/NServiceBus or DDD to cover the missing technical gaps.", "title": "Full-Stack Developer (.NET MVC)"}, {"offer_id": "OF019", "match_score": 50, "matched": ["15 years of full‑stack web development", "Strong MVC pattern experience (ASP.NET MVC)", "Building and migrating large web applications"], "missing": ["Proven architecting of highly scalable web systems", "Experience with large‑scale data storage, caching, and API design", "Hands‑on infrastructure or cloud operations experience", "Explicit senior‑level leadership of product architecture"], "advice": "When applying, emphasize any projects where you handled performance tuning, data migration at scale, or API creation, and consider adding a portfolio item that showcases your ability to design and scale web applications.", "title": "Senior Software Engineer"}], "target": "OF034", "letter": "Dear Hiring Team,\n\nI am writing to express my interest in the .NET Developer position at {company}. With 15 years of professional experience as an ASP.NET Web Developer, I have a proven track record of migrating legacy systems, building full‑stack web applications, and delivering robust dashboards—experience that aligns directly with your need for development, maintenance, and refactoring of .NET solutions.\n\nMy recent role (April 2015 – present) involved migrating a large ColdFusion site to ASP.NET MVC, designing a Highcharts analytics dashboard, and managing the complete build‑integration‑deployment pipeline using Team Foundation Server. Earlier, as a Software Engineer (2011‑2014), I led a legacy data‑migration project to ASP.NET, performed code reviews, pair programming, and oversaw deployment automation—demonstrating the depth of expertise you require in C#, .NET 4, and Visual Studio.\n\nI am proficient in front‑end technologies (HTML, CSS, JavaScript, jQuery, Bootstrap) and have extensive experience with T‑SQL and Microsoft SQL Server, ensuring seamless data‑layer integration. My daily use of TFS, GitHub, and Visual SourceSafe reflects a strong command of source‑control and version‑management practices.\n\nWhile my background does not include formal work with IIS 7, SOAP/WCF, or Active Directory, I have consistently adapted to new platform components during migration projects and am confident in quickly mastering these technologies to meet your project’s needs.\n\nI am eager to contribute to {company}’s innovative solutions and collaborate closely with the client’s IT team in Stockholm. Thank you for considering my application.\n\nSincerely,  \n{candidate_name}", "letter_reviews": [{"approved": true, "issues": [], "words": 254}]};
+const STEP = { read_cv: 'Lecture et sécurité du CV', 'make_query (HyDE)': 'Requête HyDE', retrieve: 'Recherche hybride', gap_analysis: 'Analyse des écarts', broaden_query: 'Requête élargie', 'web_search (Tavily)': 'Recherche web' };
+const label = (t) => { if (STEP[t]) return STEP[t]; if (t.startsWith('grade')) return 'Vérification de pertinence ' + t.replace(/^grade \(|\)$/g, '').replace(' pertinentes', ' pertinentes'); if (t.startsWith('write_letter')) return 'Rédaction de la lettre'; if (t.startsWith('review_letter')) return 'Relecture : ' + t.replace(/^review_letter \(|\)$/g, ''); return t; };
+const steps = D.trace.map((t, i) => ({ n: String(i + 1), label: label(t), more: i < D.trace.length - 1 }));
+const grades = {}; D.grades.forEach((g) => { grades[g.offer_id] = g; });
+const offers = D.retrieved.map((o) => { const g = grades[o.id] || {}; return { ...o, verdict: g.relevant ? 'pertinente' : 'écartée', bg: g.relevant ? '#E8EDFD' : '#EEF1F5', fg: g.relevant ? '#1A33A3' : '#3A4656', reason: g.reason || '' }; });
+const gaps = D.gaps.map((g, i) => ({ ...g, match_score: String(g.match_score), tag: i === 0 ? ' · meilleure correspondance' : '', border: i === 0 ? '#2445D6' : '#E3E8EF' }));
+const last = D.letter_reviews[D.letter_reviews.length - 1];
+const review = 'relue ' + D.letter_reviews.length + ' fois par l\'agent, ' + (last && last.approved ? 'validée' : 'points restants');
+const p = D.profile;
+return { cvId: D.cvId, steps, headline: p.headline, years: p.total_years_experience == null ? '' : p.total_years_experience + ' ans d\'expérience', skills: p.skills.slice(0, 18), query: D.query, offers, gaps, target: D.target, review, letter: D.letter };
+}
+}
+</script>
+</body>
+</html>

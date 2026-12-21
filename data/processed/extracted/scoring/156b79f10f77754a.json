@@ -1,0 +1,101 @@
+{
+  "score": 1.9,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "2+ years hardware/helpdesk experience",
+    "Hardware troubleshooting",
+    "Windows network administration (domain)",
+    "General software & hardware troubleshooting"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "Resume does not list an associate degree."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No hardware support or helpdesk roles are described."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of diagnosing or repairing hardware."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "Resume lacks any reference to Windows network or domain management."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No explicit troubleshooting activities are cited."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Communication leader between faculty, staff, and central IT",
+        "Regularly worked by phone or email to complete projects."
+      ],
+      "justification": "Shows communication leadership and regular phone/email coordination."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No programming experience with VB6 or MS Access is mentioned."
+    }
+  ],
+  "strengths": [
+    "Extensive IT management and leadership experience",
+    "Proven project management and team coordination skills"
+  ],
+  "gaps": [
+    "No associate degree mentioned",
+    "No hardware/helpdesk experience documented",
+    "No evidence of hardware troubleshooting or Windows domain administration",
+    "No VB6 or MS Access programming experience"
+  ],
+  "summary": "The candidate has strong managerial and communication abilities but lacks the core technical qualifications required for the hardware technician role, such as an associate degree, hands‑on hardware support, and Windows domain experience.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 1.84,
+    "llm_calls": 1,
+    "input_tokens": 1702,
+    "output_tokens": 973,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

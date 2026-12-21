@@ -1,0 +1,105 @@
+{
+  "score": 40.7,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "Windows network administration (domain)"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No degree information matching an associate degree is present."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference.",
+        "Installation of network systems."
+      ],
+      "justification": "The resume shows multiple years of hardware‑related roles, clearly exceeding two years."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Analyzed and determined factors affecting networking needs including hardware and attenuation/interference."
+      ],
+      "justification": "Explicit mention of analyzing and diagnosing hardware issues demonstrates strong troubleshooting ability."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No evidence of Windows domain administration is provided."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Analyzed production reports and resolved operational and manufacturing problems to ensure scheduling needs."
+      ],
+      "justification": "Shows ability to troubleshoot both software‑related (production software) and hardware‑related problems, though details are limited."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Use MS Excel and PowerPoint to create presentations and spreadsheets.",
+        "Engage engineering to resolve production issues."
+      ],
+      "justification": "Resume includes creation of presentations and collaboration with engineering, indicating competent written and verbal communication."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of VB6 or MS Access programming experience."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑year experience as an engineering technician handling hardware and network systems",
+    "Demonstrated ability to analyze issues and create documentation/training materials"
+  ],
+  "gaps": [
+    "Missing associate degree qualification",
+    "No Windows domain administration experience",
+    "Lacks VB6/MS Access programming skills",
+    "Helpdesk‑specific experience not explicitly described"
+  ],
+  "summary": "The candidate brings solid hardware and networking experience with strong troubleshooting and documentation skills, but does not meet key educational and Windows domain requirements. Significant gaps in required programming and specific helpdesk experience may limit fit for this role.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 42.64,
+    "llm_calls": 1,
+    "input_tokens": 1557,
+    "output_tokens": 1402,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

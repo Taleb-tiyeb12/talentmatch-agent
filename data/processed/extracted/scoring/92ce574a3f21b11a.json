@@ -1,0 +1,112 @@
+{
+  "score": 18.9,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "Hardware troubleshooting",
+    "Windows network administration (domain)",
+    "General software & hardware troubleshooting"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree is listed in the education section."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Governed computer hardware, software, computer peripheral equipment procurement and ensured set up of employee hardware."
+      ],
+      "justification": "The candidate has several years in IT roles that include hardware provisioning, clearly exceeding two years."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "The resume does not mention diagnosing or fixing hardware issues."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No evidence of Windows domain or network administration experience."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "The resume lacks any statement about troubleshooting software or hardware problems."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 8,
+      "evidence": [
+        "outstanding communication and presentation skills.",
+        "Strong Communication Skills"
+      ],
+      "justification": "Multiple statements highlight strong verbal and written communication abilities."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 3,
+      "evidence": [
+        "Word, Excel, PowerPoint, Access, Project"
+      ],
+      "justification": "Access is mentioned, but there is no evidence of VB6 experience."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑year IT coordination experience",
+    "Clear evidence of hardware provisioning and support",
+    "Strong communication and presentation skills",
+    "Relevant certifications in computer forensics and Cisco"
+  ],
+  "gaps": [
+    "No associate degree in a related field",
+    "No Windows domain/network administration experience",
+    "No explicit hardware/software troubleshooting statements",
+    "Missing VB6 programming experience"
+  ],
+  "summary": "The candidate brings solid IT coordination and hardware provisioning experience with strong communication skills, but lacks key qualifications such as an associate degree, Windows domain administration, and explicit troubleshooting experience. These gaps make the fit for a dedicated hardware/software technician role weak.",
+  "confidence": 0.95,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": [
+          "[Effective verbal and written communication] quote not found in the resume: \"Excellent communication and presentation skills.\""
+        ]
+      },
+      {
+        "attempt": 2,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 57.21,
+    "llm_calls": 2,
+    "input_tokens": 4502,
+    "output_tokens": 2185,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

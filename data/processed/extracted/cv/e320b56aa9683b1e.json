@@ -1,0 +1,75 @@
+{
+  "personal": {
+    "name": "Lucia Fernandez",
+    "email": "lucia.fernandez@example.com",
+    "phone": "(555) 369-8019",
+    "location": "Portland, OR",
+    "birth_year": 1987
+  },
+  "headline": "HR Executive",
+  "summary": "Forward-thinking HR Generalist highly effective at adapting to evolving market plans and the needs associated with company expansion.",
+  "total_years_experience": 1.9,
+  "skills": [
+    "New employee orientations",
+    "Compensation and benefits",
+    "Termination procedures",
+    "HR Compliance",
+    "Project management",
+    "MS Office",
+    "HR Systems",
+    "Team building",
+    "Employee recruitment",
+    "Interpersonal skills",
+    "Communication",
+    "Fast learner",
+    "Flexibility",
+    "C",
+    "C++",
+    "Java",
+    "SQL",
+    "Visual Basic 6.0"
+  ],
+  "experiences": [
+    {
+      "title": "HR Executive",
+      "company": null,
+      "start": "11/2012",
+      "end": "09/2014",
+      "summary": "Developed personnel policies, SOPs, and employee handbooks; facilitated new‑hire orientations; built recruitment strategy; managed leave administration, compensation, job analysis, HR metrics and HRMS reporting."
+    },
+    {
+      "title": "HR Executive",
+      "company": "Dr.Kamakshi Memorial Hospital Pvt Ltd",
+      "start": "Nov'12",
+      "end": "Sep'14",
+      "summary": "Worked in core quality team for NABH certification, revamped onboarding processes, managed payroll and statutory compliance, coordinated training, maintained leave and employee records, prepared SOPs, recruitment, offer letters, induction programs, KPI/KRA, employee grievance handling, and supported SAP implementation internship."
+    }
+  ],
+  "education": [
+    {
+      "degree": "MBA",
+      "field": "Human Resource",
+      "institution": "Crescent Business School",
+      "year": "2012"
+    },
+    {
+      "degree": "High School",
+      "field": "Computer Science",
+      "institution": "Lady Sivaswami girls Higher Secondary School",
+      "year": "2006"
+    },
+    {
+      "degree": "B.E",
+      "field": "Computer Science Engineering",
+      "institution": "Lord Venkateshwaraa Engineering College",
+      "year": "2010"
+    }
+  ],
+  "certifications": [
+    "CAPM"
+  ],
+  "languages": [
+    "English",
+    "Hindi"
+  ]
+}

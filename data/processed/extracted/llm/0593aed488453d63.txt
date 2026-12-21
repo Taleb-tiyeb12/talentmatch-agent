@@ -1,0 +1,9 @@
+**Title:** Senior Information Assurance & Systems Engineering Lead – Enterprise & High‑Performance Computing
+
+**Requirements:**
+1. 25+ years of experience in enterprise IT architecture, risk management, and accreditation (RMF, AC, and ATO processes).  
+2. Proven track record designing, deploying, and hardening Red Hat Enterprise Linux and Windows Server environments, including high‑performance compute clusters and large‑scale storage solutions (>200 TB).  
+3. Expertise in Active Directory design, deployment, and security, with strong skills in MS Visio, architectural diagramming, and documentation of system requirements.  
+4. Demonstrated ability to lead cross‑functional teams, manage vendor relationships, and deliver projects on time while maintaining rigorous security and compliance standards.  
+5. Hands‑on experience with network design, troubleshooting, and vulnerability management across complex, multi‑site infrastructures.  
+6. Strong communication and collaboration skills, with a history of producing clear accreditation packages and facilitating successful Authorization To Operate decisions.

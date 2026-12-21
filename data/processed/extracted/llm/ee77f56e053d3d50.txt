@@ -1,0 +1,13 @@
+Dear Hiring Team,
+
+I am writing to express my interest in the Lead Network Engineer position at {company}. With 27.8 years of progressive experience in enterprise‑level IT, I have consistently delivered secure, high‑performance network solutions that align with the rigorous standards required for large‑scale GIS operations.
+
+My recent role in Information Technology involved managing accreditation efforts for a department‑wide modernization project, securing multiple Authorization‑to‑Operate decisions and establishing a robust vulnerability‑management program. This directly reflects the security‑focused responsibilities of the Lead Network Engineer, including SSL/VPN implementation and network services monitoring.
+
+As a Systems Engineer, I designed and deployed a 200 TB local storage architecture and built a Red Hat Linux high‑compute cluster that cut big‑data processing time from 30 hours to 30 minutes. These achievements demonstrate my ability to lead complex network infrastructure projects, configure routers and switches, and troubleshoot performance issues—core duties outlined in your posting.
+
+My background also includes extensive work with Active Directory design and deployment, network design and troubleshooting, and vendor coordination, all of which prepare me to guide a team of network administrators and manage WAN diagnostics effectively.
+
+While my formal education is an Associate of Science in Electronic Engineering, my 37 years of hands‑on enterprise design, coupled with continuous self‑directed learning, have equipped me with the practical expertise equivalent to a bachelor’s degree in computer science. I am eager to bring this depth of knowledge to {company} and contribute to your mission of improving quality of life through geography.
+
+Thank you for considering my application. I look forward to the opportunity to discuss how my experience can support your network engineering initiatives.

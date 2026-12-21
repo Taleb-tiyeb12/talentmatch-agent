@@ -1,0 +1,109 @@
+{
+  "score": 77.0,
+  "label": "possible match",
+  "missing_must_haves": [
+    "Associate Degree"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree is listed in the resume."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "Responsible for onsite installation of industry specific hardware and software",
+        "Final point of resolution for customer software and hardware issues",
+        "Initiated use of remote control programs to train and help trouble shoot customer issues"
+      ],
+      "justification": "The candidate has over two decades of hardware support and helpdesk responsibilities, clearly exceeding the requirement."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "Final point of resolution for customer software and hardware issues",
+        "Responsible for onsite installation of industry specific hardware and software"
+      ],
+      "justification": "Demonstrated ability to diagnose and resolve hardware problems throughout the career."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "Microsoft Active Directory",
+        "Responsible for maintaining and securing a Microsoft Windows 2003 environment"
+      ],
+      "justification": "Experience managing Windows domains and Active Directory meets the requirement fully."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "Final point of resolution for customer software and hardware issues",
+        "Initiated use of remote control programs to train and help trouble shoot customer issues"
+      ],
+      "justification": "Shows broad troubleshooting skills across both software and hardware."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 8,
+      "evidence": [
+        "Strengths - excellent communication skills",
+        "Communicating between Management & Employees"
+      ],
+      "justification": "The resume highlights strong communication abilities, satisfying the nice‑to‑have criterion."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No VB6 experience is mentioned; only Access proficiency is noted."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑year hardware troubleshooting experience",
+    "Proven Windows network and Active Directory administration",
+    "Strong communication and documentation skills"
+  ],
+  "gaps": [
+    "Lacks an associate degree",
+    "No evidence of VB6 programming experience"
+  ],
+  "summary": "The candidate brings deep, hands‑on experience in hardware support, Windows network administration, and overall troubleshooting, making them a strong technical fit. However, the lack of an associate degree and any VB6 programming experience are notable gaps for this specific role.",
+  "confidence": 0.95,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 2.61,
+    "llm_calls": 1,
+    "input_tokens": 2068,
+    "output_tokens": 1364,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "personal": {
+    "name": "Michael Brown",
+    "email": "michael.brown@example.com",
+    "phone": "(555) 579-9669",
+    "location": "Denver, CO",
+    "birth_year": 1992
+  },
+  "headline": "Sales Associate",
+  "summary": "Highly effective professional with a strong record of promoting positive, productive environments and delivering high‑quality service to clients. Recognized for strong interpersonal and communication skills, detail‑oriented planning, and the ability to lead and develop staff under demanding conditions.",
+  "total_years_experience": 10.3,
+  "skills": [
+    "Adobe",
+    "Adobe Cloud",
+    "Photoshop",
+    "Illustrator",
+    "Microsoft Office",
+    "Microsoft Word",
+    "Excel",
+    "PowerPoint",
+    "Data Entry",
+    "Merchandising",
+    "Design",
+    "Flash",
+    "HTML",
+    "C",
+    "Customer Service",
+    "Cash handling",
+    "Shipping",
+    "Receiving",
+    "POS",
+    "Team leadership",
+    "Planning",
+    "Project management"
+  ],
+  "experiences": [
+    {
+      "title": "Sales Associate",
+      "company": null,
+      "start": "October 2016",
+      "end": "Current",
+      "summary": "Provided client consulting on computing and network needs, improved supply‑chain software reliability, and managed project plans with status updates. Handled point‑of‑sale transactions, mail and shipping operations, and operated office equipment while maintaining merchandising standards."
+    },
+    {
+      "title": "Front Counter Clerk",
+      "company": null,
+      "start": "September 2014",
+      "end": "November 2014",
+      "summary": "Managed cash handling and paperwork accuracy during shifts, performed multitasking duties, and ensured correct monetary transactions."
+    },
+    {
+      "title": "Clerk II",
+      "company": null,
+      "start": null,
+      "end": null,
+      "summary": "Created and maintained files and electronic databases, organized office schedules, facilitated group programs, and performed routine clerical and mailroom functions."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Medical Assistant",
+      "field": "Communication",
+      "institution": "The College Of Health Care Professions",
+      "year": "2017"
+    },
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "Floresville High School",
+      "year": "2014"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

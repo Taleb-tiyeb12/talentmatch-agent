@@ -1,0 +1,114 @@
+{
+  "score": 61.1,
+  "label": "possible match",
+  "missing_must_haves": [
+    "Associate Degree"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No degree information is provided in the resume."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "07/2008 - Current",
+        "06/2001 - 07/2008",
+        "Help Desk"
+      ],
+      "justification": "Resume shows over a decade of relevant roles and explicit Help Desk involvement."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Troubleshooting server and client issues",
+        "install components such as network interface cards, ram, video cards, hard drives, Raid controllers"
+      ],
+      "justification": "Demonstrates hands‑on hardware diagnosis and component installation."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "2 Windows 2003 domain controllers",
+        "Active Directory 2012 including user accounts & group policy"
+      ],
+      "justification": "Experience managing Windows domain controllers and Active Directory."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "installed and supported a variety of software including anti virus, Office, Fortress desktop security, Rosetta Stone",
+        "Troubleshooting server and client issues"
+      ],
+      "justification": "Shows ability to resolve both software and hardware problems."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "communicated with teachers, managers and students"
+      ],
+      "justification": "Provides evidence of verbal communication with diverse stakeholders."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of VB6 or MS Access experience."
+    }
+  ],
+  "strengths": [
+    "Extensive Windows Server and Active Directory administration",
+    "Strong hardware troubleshooting and SAN management experience",
+    "Long tenure in IT support roles exceeding required experience"
+  ],
+  "gaps": [
+    "No associate degree documented",
+    "Lacks VB6/MS Access programming experience"
+  ],
+  "summary": "The candidate has deep experience in Windows network and hardware support, comfortably meeting core technical requirements. Missing an associate degree and VB6/Access skills are the primary gaps.",
+  "confidence": 0.96,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": [
+          "[Windows network administration (domain)] quote not found in the resume: \"Installed and maintain 2 Windows 2003 domain controllers\""
+        ]
+      },
+      {
+        "attempt": 2,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 60.54,
+    "llm_calls": 2,
+    "input_tokens": 4433,
+    "output_tokens": 3635,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

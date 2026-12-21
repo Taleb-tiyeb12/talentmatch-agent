@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF032",
+      "relevant": true,
+      "reason": "Candidate has extensive enterprise architecture, systems engineering, and security/accreditation experience, which aligns with the strategic and technical guidance aspects of an Enterprise Architect role, though lacks specific health‑care domain experience."
+    },
+    {
+      "offer_id": "OF047",
+      "relevant": true,
+      "reason": "Strong background in network design, LAN/WAN, security infrastructure, and leading large‑scale enterprise projects makes the candidate a realistic fit for a Lead Network Engineer position."
+    },
+    {
+      "offer_id": "OF078",
+      "relevant": false,
+      "reason": "While experienced in enterprise platforms and product lifecycle, the candidate lacks demonstrated software product development and BI/analytics expertise required for a Director of Product Development role."
+    },
+    {
+      "offer_id": "OF025",
+      "relevant": false,
+      "reason": "The role demands hands‑on JavaScript/.NET development experience, which is not present in the candidate's profile."
+    },
+    {
+      "offer_id": "OF019",
+      "relevant": false,
+      "reason": "Senior Software Engineer requires extensive software architecture and development experience, which the candidate does not have."
+    }
+  ]
+}

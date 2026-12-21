@@ -1,0 +1,28 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF032",
+      "match_score": 10,
+      "matched": [],
+      "missing": [
+        "Experience in the health care / health insurance industry"
+      ],
+      "advice": "Add any relevant healthcare or health‑insurance projects to your résumé or obtain a short certification to demonstrate domain familiarity."
+    },
+    {
+      "offer_id": "OF047",
+      "match_score": 40,
+      "matched": [
+        "Network Design & Troubleshooting",
+        "Security infrastructure knowledge (Active Directory design, vulnerability management)",
+        "Leadership of accreditation efforts (project coordination)"
+      ],
+      "missing": [
+        "Specific LAN/WAN and wireless networking experience",
+        "Direct team‑leadership of network administrators",
+        "Experience with GIS or related industry technologies"
+      ],
+      "advice": "Highlight your network design and security work, and seek a project or certification that covers LAN/WAN and wireless technologies to close the gap."
+    }
+  ]
+}

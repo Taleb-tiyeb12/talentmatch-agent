@@ -1,0 +1,74 @@
+{
+  "packs": [
+    {
+      "candidate_id": "CV002",
+      "questions": [
+        "Can you describe a recent project where you led a hardware/software support initiative, detailing your role and outcomes?",
+        "Walk me through your experience managing Windows Active Directory and domain services, including any challenges you overcame.",
+        "Provide an example of a complex network troubleshooting scenario you resolved.",
+        "Have you ever developed or maintained applications using VB6 or MS Access? If not, how would you approach learning them for this role?",
+        "Can you share an instance where you had to communicate technical information to non‑technical stakeholders, both verbally and in writing?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation for Hardware & Software Technician Position",
+        "body": "Dear {candidate_name},\n\nWe are pleased to invite you to interview for the Hardware & Software Technician position. Please let us know your availability for a slot on [DATE/TIME].\n\nWe look forward to speaking with you.\n\nBest regards,\nRecruitment Team"
+      }
+    },
+    {
+      "candidate_id": "CV006",
+      "questions": [
+        "Describe a situation where you diagnosed and resolved a difficult hardware issue on-site.",
+        "Explain your experience with Windows domain and Active Directory administration, including any scripts or tools you used.",
+        "How have you ensured clear documentation and communication of support tickets and resolutions?",
+        "This role requires an associate degree; can you discuss any equivalent training or certifications you have completed?",
+        "Do you have any experience with VB6 or MS Access programming? If not, how would you acquire those skills?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation for Hardware & Software Technician Position",
+        "body": "Dear {candidate_name},\n\nWe are pleased to invite you to interview for the Hardware & Software Technician position. Please let us know your availability for a slot on [DATE/TIME].\n\nWe look forward to speaking with you.\n\nBest regards,\nRecruitment Team"
+      }
+    },
+    {
+      "candidate_id": "CV010",
+      "questions": [
+        "Tell us about your experience managing Windows Server and Active Directory in a production environment.",
+        "Provide an example of a hardware troubleshooting case you handled that required coordination with other teams.",
+        "Describe your work with SAN management and how it supported end users.",
+        "Without an associate degree, what formal education or certifications do you hold that prepare you for this role?",
+        "Have you ever written or maintained code in VB6 or built databases in MS Access? If not, how would you get up to speed?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation for Hardware & Software Technician Position",
+        "body": "Dear {candidate_name},\n\nWe are pleased to invite you to interview for the Hardware & Software Technician position. Please let us know your availability for a slot on [DATE/TIME].\n\nWe look forward to speaking with you.\n\nBest regards,\nRecruitment Team"
+      }
+    },
+    {
+      "candidate_id": "CV005",
+      "questions": [
+        "Can you give an example of a helpdesk ticket where you resolved a complex hardware problem?",
+        "How have you used Active Directory in your previous roles, and what level of administration were you responsible for?",
+        "Describe a time you created documentation or training material for users; how was it received?",
+        "Since the position requires an associate degree, can you discuss any equivalent qualifications you possess?",
+        "Do you have experience with VB6 or MS Access programming? If not, how would you address this requirement?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation for Hardware & Software Technician Position",
+        "body": "Dear {candidate_name},\n\nWe are pleased to invite you to interview for the Hardware & Software Technician position. Please let us know your availability for a slot on [DATE/TIME].\n\nWe look forward to speaking with you.\n\nBest regards,\nRecruitment Team"
+      }
+    },
+    {
+      "candidate_id": "CV009",
+      "questions": [
+        "Share a detailed example of a hardware troubleshooting project you led, including the outcome.",
+        "Discuss your experience with Windows domain administration; what tasks have you performed?",
+        "You have developed MS Access databases; can you describe a recent project and its impact?",
+        "As the role requires an associate degree, what alternative education or certifications do you have?",
+        "VB6 is listed as a requirement; have you worked with it before, and if not, how would you learn it?"
+      ],
+      "invitation_email": {
+        "subject": "Interview Invitation for Hardware & Software Technician Position",
+        "body": "Dear {candidate_name},\n\nWe are pleased to invite you to interview for the Hardware & Software Technician position. Please let us know your availability for a slot on [DATE/TIME].\n\nWe look forward to speaking with you.\n\nBest regards,\nRecruitment Team"
+      }
+    }
+  ]
+}

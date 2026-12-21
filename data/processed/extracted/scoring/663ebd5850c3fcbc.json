@@ -1,0 +1,114 @@
+{
+  "score": 53.7,
+  "label": "possible match",
+  "missing_must_haves": [
+    "Associate Degree"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No associate degree is mentioned in the resume."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Provided level I, II, and III IT support as a Regional System Manager for other 400 workstations, across multiple Coast Guard campus, at remote field stations, and for facilities on ships.",
+        "Geek Squad Tech Assist customers with troubleshooting their computer problems, and technical questions."
+      ],
+      "justification": "Multiple roles show well over two years of hardware and helpdesk support."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Installed, maintained and repaired network hardware/software on multiple-campuses.",
+        "Assist customers with troubleshooting their computer problems, and technical questions."
+      ],
+      "justification": "Clear evidence of diagnosing and fixing hardware issues."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 3,
+      "evidence": [
+        "OS(s) Windows, Linux, Mac",
+        "System Admin"
+      ],
+      "justification": "Only generic Windows experience is listed; no specific domain administration is described."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Installed, maintained and repaired network hardware/software on multiple-campuses.",
+        "Assist customers with troubleshooting their computer problems, and technical questions.",
+        "Upgrade hardware and software, removed viruses-spyware,"
+      ],
+      "justification": "Demonstrates ability to resolve a wide range of software and hardware problems."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Excellent communicator",
+        "Excellent interpersonal skills"
+      ],
+      "justification": "Resume highlights strong communication skills, though no concrete examples are provided."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Create a patient tracking system using MS Access relationship database to help market a naturopathic clinic.",
+        "Created and supported multiple MS Access databases to track business needs."
+      ],
+      "justification": "MS Access experience is evident, but VB6 is not mentioned."
+    }
+  ],
+  "strengths": [
+    "Extensive hands‑on hardware troubleshooting experience",
+    "Over 20 years of IT support across multiple environments",
+    "Proficiency with MS Access database development",
+    "Strong communication and training skills"
+  ],
+  "gaps": [
+    "No associate degree listed",
+    "Limited evidence of Windows domain administration",
+    "No mention of VB6 programming"
+  ],
+  "summary": "The candidate demonstrates strong hardware troubleshooting and long‑standing IT support experience, but lacks the required associate degree and clear Windows domain admin background. VB6 experience is also missing, limiting fit for the nice‑to‑have programming requirement.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 25.98,
+    "llm_calls": 1,
+    "input_tokens": 2282,
+    "output_tokens": 1926,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

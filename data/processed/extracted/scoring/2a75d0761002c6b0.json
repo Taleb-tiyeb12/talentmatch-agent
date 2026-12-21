@@ -1,0 +1,108 @@
+{
+  "score": 78.9,
+  "label": "strong match",
+  "missing_must_haves": [],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Associate of Science : Electronic Engineering"
+      ],
+      "justification": "The resume lists an Associate of Science in Electronic Engineering, satisfying the degree requirement."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 10,
+      "evidence": [
+        "Hardware and software upgrade planning",
+        "Workstation build and deployment"
+      ],
+      "justification": "The candidate has over two decades of IT roles involving hardware support and helpdesk‑type responsibilities."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Hardware and software upgrade planning",
+        "Workstation build and deployment"
+      ],
+      "justification": "Evidence shows the candidate plans and performs hardware upgrades and builds, indicating strong troubleshooting ability."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Domain Active Directory Layout",
+        "Active Directory design and deployment"
+      ],
+      "justification": "Resume mentions domain Active Directory layout and design/deployment, confirming Windows domain administration experience."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Network Design & Troubleshooting",
+        "Hardware and software upgrade planning"
+      ],
+      "justification": "Multiple entries demonstrate broad troubleshooting of both software and hardware systems."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 3,
+      "evidence": [
+        "improve corporate and client communications"
+      ],
+      "justification": "Only a single indirect statement about improving communications is present, indicating limited explicit evidence."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of VB6 or Microsoft Access programming in the resume."
+    }
+  ],
+  "strengths": [
+    "Extensive multi‑decade experience in hardware and software support",
+    "Strong Windows Active Directory and domain administration expertise",
+    "Proven network design and troubleshooting capabilities",
+    "Leadership in accreditation and large‑scale IT projects"
+  ],
+  "gaps": [
+    "No evidence of VB6 or MS Access programming",
+    "Limited explicit proof of strong written/verbal communication skills"
+  ],
+  "summary": "The candidate exceeds the core technical requirements for the hardware technician role, especially in experience and Windows domain management, but lacks the specific programming skills and clear communication evidence sought. Overall, a strong technical fit with minor gaps.",
+  "confidence": 0.95,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 3.24,
+    "llm_calls": 1,
+    "input_tokens": 1778,
+    "output_tokens": 1595,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

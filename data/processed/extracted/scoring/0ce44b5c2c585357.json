@@ -1,0 +1,108 @@
+{
+  "score": 25.9,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Associate Degree",
+    "Windows network administration (domain)"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "Resume does not list any associate degree."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Worked with clients to analyze computing and network needs and installed appropriate solutions within each organization's budget.",
+        "Designed, documented and executed maintenance procedures, including system upgrades, patch management and system backups."
+      ],
+      "justification": "Candidate has several years in a role involving client technical support and maintenance tasks, indicating partial fulfillment."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 3,
+      "evidence": [
+        "Help customers operate those machines they have access to as Required.",
+        "Designed, documented and executed maintenance procedures, including system upgrades, patch management and system backups."
+      ],
+      "justification": "Evidence of assisting with hardware operation and maintenance, but no clear examples of diagnosing and fixing hardware faults."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of Windows domain or network administration experience."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Worked with clients to analyze computing and network needs and installed appropriate solutions within each organization's budget.",
+        "troubleshooting"
+      ],
+      "justification": "Candidate shows ability to address both software and hardware issues, though details are limited."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Strong interpersonal and communication skills."
+      ],
+      "justification": "Candidate claims strong communication skills, supporting the nice‑to‑have criterion."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No evidence of VB6 or MS Access experience."
+    }
+  ],
+  "strengths": [
+    "Designed, documented and executed maintenance procedures, including system upgrades, patch management and system backups.",
+    "Strong interpersonal and communication skills.",
+    "Experience analyzing computing and network needs for clients.",
+    "Multi-year experience in a customer‑facing technical role."
+  ],
+  "gaps": [
+    "No associate degree listed.",
+    "No explicit Windows domain administration experience.",
+    "No evidence of VB6 or MS Access programming.",
+    "Limited direct hardware troubleshooting details."
+  ],
+  "summary": "The candidate brings several years of technical support and maintenance experience with solid communication abilities, but lacks key qualifications such as an associate degree, Windows domain administration, and VB6/Access programming. These gaps reduce fit for the core hardware technician requirements.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 25.06,
+    "llm_calls": 1,
+    "input_tokens": 2149,
+    "output_tokens": 1775,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

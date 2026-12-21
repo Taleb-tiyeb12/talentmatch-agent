@@ -1,0 +1,100 @@
+{
+  "personal": {
+    "name": "Fatou Ndiaye",
+    "email": "fatou.ndiaye@example.com",
+    "phone": "(555) 605-2489",
+    "location": "Austin, TX",
+    "birth_year": 1978
+  },
+  "headline": "Hr Assistant",
+  "summary": "Seasoned HR professional with over two decades of experience in employee relations, recruitment, and HR operations. Proven track record in developing policies, managing confidential records, and leading teams across automotive and retail sectors. Adept at coaching, event management, and driving compliance with employment regulations.",
+  "total_years_experience": 21.0,
+  "skills": [
+    "Academic",
+    "AI",
+    "Attention to detail",
+    "Backup",
+    "Benefits administration",
+    "Budget",
+    "Cash receipts",
+    "Coaching",
+    "Contracts",
+    "Critical thinking",
+    "Customer service",
+    "Employee relations",
+    "Event management",
+    "Hiring",
+    "HR",
+    "Inventory",
+    "Layout",
+    "Leadership",
+    "Meetings",
+    "Excel",
+    "Organizational skills",
+    "Payroll",
+    "Personnel",
+    "Policies",
+    "Problem solving",
+    "Reconciling",
+    "Recruiting",
+    "Research",
+    "Retail",
+    "Sales",
+    "Staffing",
+    "Store manager",
+    "Employee handbook development"
+  ],
+  "experiences": [
+    {
+      "title": "HR Assistant",
+      "company": null,
+      "start": "September 2015",
+      "end": "Current",
+      "summary": "Advise managers on policy matters, conduct new employee orientation, recruit and interview applicants, manage employee relations, implement exit interview program, create job descriptions, develop HR policies, maintain confidential personnel records, facilitate monthly strategy meetings, and support 77 employees."
+    },
+    {
+      "title": "Experience Specialist",
+      "company": null,
+      "start": "November 2011",
+      "end": "September 2015",
+      "summary": "Prevented store losses, cross-trained staff, generated inventory reports in Excel, sold merchandise, resolved product issues, interacted with customers and buyers, compiled monetary reports, and managed cash and inventory balances."
+    },
+    {
+      "title": "Clerk/Store Manager",
+      "company": null,
+      "start": "June 2002",
+      "end": "January 2012",
+      "summary": "Promoted to store manager, managed a team of 7, controlled expenses, delivered customer service, managed inventory, handled staff promotions and terminations, scheduled payroll, maintained transaction records, and trained staff."
+    },
+    {
+      "title": "Student worker/Multiple departments",
+      "company": null,
+      "start": "May 2004",
+      "end": "May 2011",
+      "summary": "Inspired students, led classroom discussions, emphasized academic honesty, maintained athletics budget, counseled undergraduates, proctored exams, and fostered alumni ties."
+    },
+    {
+      "title": "HR Generalist",
+      "company": null,
+      "start": "January 2004",
+      "end": "May 2007",
+      "summary": "Conducted benefits administration, designed performance evaluation and merit programs, implemented exit interview process, created job descriptions, developed HR policies, authored employee handbooks, and guided HR operations for a new location."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Arts",
+      "field": "Organizational Leadership Management and Human Resource Management",
+      "institution": "Lourdes College",
+      "year": "2011"
+    },
+    {
+      "degree": "Associate of Arts",
+      "field": "Organizational Leadership Management and Human Resource Management",
+      "institution": "Lourdes College",
+      "year": "2006"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

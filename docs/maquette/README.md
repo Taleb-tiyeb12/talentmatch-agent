@@ -1,7 +1,7 @@
 # Maquette du tableau de bord (validée le 21/12/2026)
 
 Maquette interactive des 6 écrans, construite avec les vraies données du projet (11 CV notés pour l'offre OF010,
-mode candidat sur CV013). Elle sert de référence pour refaire l'interface de l'application.
+mode candidat sur CV013). Elle a servi de référence pour l'interface de l'application (`app/web/`).
 
 | Fichier | Écran |
 |---|---|

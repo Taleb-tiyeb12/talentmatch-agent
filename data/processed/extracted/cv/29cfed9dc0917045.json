@@ -1,0 +1,118 @@
+{
+  "personal": {
+    "name": "Laura Wilson",
+    "email": "laura.wilson@example.com",
+    "phone": "(555) 242-5040",
+    "location": "Phoenix, AZ",
+    "birth_year": 1992
+  },
+  "headline": "Cad Designer",
+  "summary": "Personable CAD Designer/Drafter who communicates openly and effectively with all involved, from construction site workers to company CEOs. Successfully sees projects through from initial planning stages to completion, anticipating future issues and implementing creative solutions.",
+  "total_years_experience": 13.5,
+  "skills": [
+    "Civil 3D",
+    "AutoCAD",
+    "Civil Engineering",
+    "Drafting",
+    "Office Skills",
+    "Coaching",
+    "Customer Service",
+    "Documentation",
+    "Leadership",
+    "Marketing",
+    "Problem Solving",
+    "Relationship Building",
+    "Self-Starter",
+    "Sorting",
+    "Troubleshooting"
+  ],
+  "experiences": [
+    {
+      "title": "CAD DESIGNER",
+      "company": null,
+      "start": "01/2002",
+      "end": "01/2003",
+      "summary": "Prepared engineering computations, surveys and designs; produced technical specifications and data sheets; controlled budget and established efficiency policies; surveyed sites and monitored construction progress."
+    },
+    {
+      "title": "CAD DESIGNER",
+      "company": null,
+      "start": "01/2003",
+      "end": "01/2004",
+      "summary": "Prepared engineering computations, surveys and designs; produced technical specifications and data sheets; controlled budget and established efficiency policies; surveyed sites and monitored construction progress."
+    },
+    {
+      "title": "SURVEY TECH",
+      "company": null,
+      "start": "01/2004",
+      "end": "01/2007",
+      "summary": "Prepared engineering computations, surveys and designs; produced technical specifications and data sheets; controlled budget and established efficiency policies; surveyed sites and monitored construction progress."
+    },
+    {
+      "title": "CAD DESIGNER",
+      "company": null,
+      "start": "01/2007",
+      "end": "02/2008",
+      "summary": "Prepared engineering computations, surveys and designs; produced technical specifications and data sheets; advised project manager on material costs; implemented complex design software for transportation and hydraulic systems."
+    },
+    {
+      "title": "CAD DRAFTER",
+      "company": null,
+      "start": "05/2008",
+      "end": "06/2008",
+      "summary": "Drafted detailed structural drawings, specified dimensions and materials, reported design status and cost analysis, and collaborated with builders to ensure construction alignment."
+    },
+    {
+      "title": "MARKETING REP",
+      "company": null,
+      "start": "07/2008",
+      "end": "02/2009",
+      "summary": "Interviewed prospective clients to assess financial needs, processed insurance applications and related paperwork, generated leads through calls, and promoted agency products."
+    },
+    {
+      "title": "MARKETING REP",
+      "company": null,
+      "start": "02/2009",
+      "end": "04/2009",
+      "summary": "Interviewed prospective clients to assess financial needs, processed insurance applications and related paperwork, generated leads through calls, and promoted agency products."
+    },
+    {
+      "title": "MARKETING REP",
+      "company": null,
+      "start": "04/2009",
+      "end": "06/2011",
+      "summary": "Interviewed prospective clients to assess financial needs, processed insurance applications and related paperwork, generated leads through calls, and promoted agency products."
+    },
+    {
+      "title": "MARKETING REP",
+      "company": null,
+      "start": "01/2011",
+      "end": "02/2012",
+      "summary": "Interviewed prospective clients to assess financial needs, processed insurance applications and related paperwork, generated leads through calls, and promoted agency products."
+    },
+    {
+      "title": "DEPARTMENT SUPERVISOR",
+      "company": null,
+      "start": "03/2012",
+      "end": "05/2014",
+      "summary": "Delivered customer service, addressed inquiries, managed inventory, reorganized sales floor, supervised staff, handled promotions and terminations, oversaw shipping and payroll scheduling, and contributed to merchandising."
+    },
+    {
+      "title": "CAD DESIGNER",
+      "company": null,
+      "start": "05/2014",
+      "end": "06/2015",
+      "summary": "Prepared engineering computations, surveys and designs; produced technical specifications and data sheets; controlled budget and established efficiency policies; surveyed sites and monitored construction progress."
+    }
+  ],
+  "education": [
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "CANYON SPRINGS HIGH SCHOOL",
+      "year": "1995"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

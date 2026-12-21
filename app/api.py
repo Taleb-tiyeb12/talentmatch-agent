@@ -1,16 +1,19 @@
-"""API FastAPI de TalentMatch : utilisée par l'interface Streamlit ET par le workflow n8n.
+"""API FastAPI de TalentMatch : sert l'interface web (app/web) et répond au workflow n8n.
 
-Lancer :  python app/api.py        (http://localhost:8000, documentation sur /docs)
+Lancer :  python app/api.py        (interface : http://localhost:8000, documentation : /docs)
 """
 
 import json
-import shutil
 import sys
+import threading
 import uuid
+from datetime import datetime
 from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -22,18 +25,26 @@ from talentmatch.extract import offer_to_text, parse_offer  # noqa: E402
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
 from talentmatch.graphs.recruiter import build_recruiter_graph  # noqa: E402
+from talentmatch.llm import is_daily_limit, is_rate_limit  # noqa: E402
 from talentmatch.pipeline import evaluate_cv  # noqa: E402
-from talentmatch.rag import offers_by_id, search_offers  # noqa: E402
+from talentmatch.rag import offers_by_id, search_offers, warm_up  # noqa: E402
 from talentmatch.schemas import OfferCriteria  # noqa: E402
 
 UPLOAD_DIR = DATA_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+RUNS_DIR = DATA_DIR / "runs"      # un fichier JSON par lot analysé (conservé après un redémarrage)
+RUNS_DIR.mkdir(parents=True, exist_ok=True)
+WEB_DIR = Path(__file__).resolve().parent / "web"
+EVAL_FILE = DATA_DIR.parent / "eval" / "results.json"
+MAX_PDF_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(title="TalentMatch Agent API",
               description="Assistant de recrutement : aide à la décision, la décision finale reste humaine.")
 recruiter_graph = build_recruiter_graph()
 candidate_graph = build_candidate_graph()
-RUNS: dict[str, dict] = {}   # sessions recruteur : run_id → {"config", "state", "chat"}
+RUNS: dict[str, dict] = {}         # lots du recruteur : run_id → données affichées (voir start_recruiter_run)
+CHATS: dict[str, dict] = {}        # run_id → {"agent", "session"}
+CANDIDATES: dict[str, dict] = {}   # recherches du mode candidat
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -54,7 +65,9 @@ def cv_catalog() -> dict[str, dict]:
         cat[r["id"]] = {"id": r["id"], "path": str(PROCESSED_DIR / r["file"]),
                         "label": f"{r['id']} — CV piégé ({r['type']})", "source": "attack"}
     for p in sorted(UPLOAD_DIR.glob("*.pdf")):
-        cat[p.stem] = {"id": p.stem, "path": str(p), "label": f"{p.stem} — envoyé", "source": "upload"}
+        name = p.with_suffix(".txt")
+        label = name.read_text(encoding="utf-8") if name.exists() else "envoyé"
+        cat[p.stem] = {"id": p.stem, "path": str(p), "label": f"{p.stem} — {label}", "source": "upload"}
     return cat
 
 
@@ -104,12 +117,23 @@ def list_cvs():
 
 @app.post("/cvs/upload")
 async def upload_cv(file: UploadFile = File(...)):
-    if not (file.filename or "").lower().endswith(".pdf"):
-        raise HTTPException(400, "Seuls les PDF sont acceptés")
+    content = await file.read(MAX_PDF_BYTES + 1)
+    if len(content) > MAX_PDF_BYTES:
+        raise HTTPException(413, "Fichier trop lourd (10 Mo maximum)")
+    if not content.startswith(b"%PDF"):
+        raise HTTPException(400, "Seuls les fichiers PDF sont acceptés")
     cv_id = f"UP{uuid.uuid4().hex[:6].upper()}"
-    with (UPLOAD_DIR / f"{cv_id}.pdf").open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    (UPLOAD_DIR / f"{cv_id}.pdf").write_bytes(content)
+    (UPLOAD_DIR / f"{cv_id}.txt").write_text(Path(file.filename or "cv.pdf").name[:80], encoding="utf-8")
     return {"id": cv_id}
+
+
+def _error_message(e: Exception) -> str:
+    if is_daily_limit(e):
+        return "Quota Groq du jour épuisé sur les deux modèles. Réessayez plus tard (les résultats déjà obtenus sont en cache)."
+    if is_rate_limit(e):
+        return "Limite Groq par minute atteinte. Attendez une minute puis réessayez."
+    return str(e)[:300]
 
 
 # ─── Mode recruteur ─────────────────────────────────────────────────
@@ -122,26 +146,87 @@ class RecruiterRunRequest(BaseModel):
     use_guard: bool = True
 
 
-@app.post("/recruiter/runs")
+def _config(run_id: str) -> dict:
+    return {"configurable": {"thread_id": run_id}, "max_concurrency": 2}
+
+
+def _save(run: dict) -> None:
+    (RUNS_DIR / f"{run['run_id']}.json").write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _get_run(run_id: str) -> dict:
+    if run_id not in RUNS:
+        raise HTTPException(404, "Lot inconnu")
+    return RUNS[run_id]
+
+
+def load_runs() -> None:
+    """Recharge les lots enregistrés. Une analyse coupée par un arrêt du serveur est marquée en erreur."""
+    for p in RUNS_DIR.glob("*.json"):
+        run = json.loads(p.read_text(encoding="utf-8"))
+        if run["status"] == "running":
+            run.update(status="error", error="Analyse interrompue par un arrêt du serveur. Relancez-la : "
+                                             "les CV déjà notés sont en cache.")
+        RUNS[run["run_id"]] = run
+
+
+def _analyse(run: dict, req: RecruiterRunRequest, cv_paths: list[str]) -> None:
+    """Exécute le graphe jusqu'à la validation humaine, en notant la progression CV par CV."""
+    try:
+        run["offer"] = _offer(req.offer_id, req.offer_text)
+        for update in recruiter_graph.stream(
+                {"offer": run["offer"], "cv_paths": cv_paths, "options": run["options"]},
+                _config(run["run_id"]), stream_mode="updates"):
+            if "evaluate_cv" in update:
+                run["progress"]["done"] += 1
+            elif "rank" in update:
+                run["ranking"] = update["rank"]["ranking"]
+                for r in run["ranking"]:
+                    if r.get("error"):
+                        r["error"] = _error_message(Exception(r["error"]))
+            elif "__interrupt__" in update:
+                run["suggested_shortlist"] = update["__interrupt__"][0].value["suggested_shortlist"]
+        run["status"] = "waiting_for_review"
+    except Exception as e:  # noqa: BLE001 — l'erreur est montrée au recruteur
+        run.update(status="error", error=_error_message(e))
+    _save(run)
+
+
+@app.post("/recruiter/runs", status_code=202)
 def start_recruiter_run(req: RecruiterRunRequest):
-    """Lance l'analyse du lot ; le graphe s'arrête à la validation humaine."""
+    """Lance l'analyse en arrière-plan. Suivre l'avancement avec GET /recruiter/runs/{run_id}."""
+    if not req.cv_ids:
+        raise HTTPException(400, "Choisissez au moins un CV")
+    if not req.offer_id and not (req.offer_text or "").strip():
+        raise HTTPException(400, "Choisissez une offre ou collez son texte")
     cat = cv_catalog()
-    unknown = [c for c in req.cv_ids if c not in cat]
+    cv_ids = list(dict.fromkeys(req.cv_ids))
+    unknown = [c for c in cv_ids if c not in cat]
     if unknown:
         raise HTTPException(404, f"CV inconnus : {unknown}")
-    run_id = uuid.uuid4().hex[:8]
-    config = {"configurable": {"thread_id": run_id}, "max_concurrency": 2}
-    out = recruiter_graph.invoke({
-        "offer": _offer(req.offer_id, req.offer_text),
-        "cv_paths": [cat[c]["path"] for c in req.cv_ids],
-        "options": {"anonymize": req.anonymize, "reflection": req.reflection, "use_guard": req.use_guard},
-    }, config)
-    state = recruiter_graph.get_state(config).values
-    RUNS[run_id] = {"config": config, "chat": None}
-    pause = out.get("__interrupt__", [None])[0]
-    return {"run_id": run_id, "offer": state["offer"], "ranking": state["ranking"],
-            "suggested_shortlist": pause.value["suggested_shortlist"] if pause else [],
-            "status": "waiting_for_review" if pause else "done"}
+    run = {"run_id": uuid.uuid4().hex[:8], "created_at": datetime.now().isoformat(timespec="seconds"),
+           "offer_id": req.offer_id, "offer": None, "cv_ids": cv_ids,
+           "options": {"anonymize": req.anonymize, "reflection": req.reflection, "use_guard": req.use_guard},
+           "status": "running", "error": None, "progress": {"done": 0, "total": len(cv_ids)},
+           "ranking": [], "suggested_shortlist": [], "shortlist": None, "interviews": [], "rejections": [],
+           "messages": [], "drafts": []}
+    RUNS[run["run_id"]] = run
+    _save(run)
+    threading.Thread(target=_analyse, args=(run, req, [cat[c]["path"] for c in cv_ids]), daemon=True).start()
+    return {"run_id": run["run_id"], "status": run["status"]}
+
+
+@app.get("/recruiter/runs")
+def list_runs():
+    """Lots analysés, du plus récent au plus ancien."""
+    return [{"run_id": r["run_id"], "created_at": r["created_at"], "offer_id": r["offer_id"], "status": r["status"],
+             "title": (r["offer"] or {}).get("title") or "Offre en cours de lecture", "n_cvs": len(r["cv_ids"])}
+            for r in sorted(RUNS.values(), key=lambda r: r["created_at"], reverse=True)]
+
+
+@app.get("/recruiter/runs/{run_id}")
+def get_run(run_id: str):
+    return _get_run(run_id)
 
 
 class Decision(BaseModel):
@@ -151,18 +236,30 @@ class Decision(BaseModel):
 @app.post("/recruiter/runs/{run_id}/decision")
 def decide(run_id: str, decision: Decision):
     """Validation humaine : reprend le graphe avec la shortlist choisie par le recruteur."""
-    if run_id not in RUNS:
-        raise HTTPException(404, "Session inconnue")
-    out = recruiter_graph.invoke(Command(resume={"shortlist": decision.shortlist}), RUNS[run_id]["config"])
-    return {"shortlist": out["shortlist"], "interviews": out.get("interviews", []),
-            "rejections": out.get("rejections", [])}
-
-
-@app.get("/recruiter/runs/{run_id}")
-def get_run(run_id: str):
-    if run_id not in RUNS:
-        raise HTTPException(404, "Session inconnue")
-    return recruiter_graph.get_state(RUNS[run_id]["config"]).values
+    run = _get_run(run_id)
+    if run["status"] != "waiting_for_review":
+        raise HTTPException(409, "Ce lot n'attend pas de validation")
+    scored = {r["id"] for r in run["ranking"] if r.get("score") is not None}
+    unknown = [c for c in decision.shortlist if c not in scored]
+    if unknown:
+        raise HTTPException(400, f"Candidats absents du classement : {unknown}")
+    config = _config(run_id)
+    run["status"] = "deciding"
+    try:
+        if not recruiter_graph.get_state(config).next:
+            # Le serveur a redémarré : on remet le graphe en pause au même endroit, sans rien recalculer.
+            recruiter_graph.update_state(config, {"offer": run["offer"], "options": run["options"],
+                                                  "ranking": run["ranking"]}, as_node="rank")
+            recruiter_graph.invoke(None, config)
+        out = recruiter_graph.invoke(Command(resume={"shortlist": decision.shortlist}), config)
+    except Exception as e:  # noqa: BLE001
+        recruiter_graph.checkpointer.delete_thread(run_id)   # permet de valider à nouveau
+        run["status"] = "waiting_for_review"
+        raise HTTPException(503, _error_message(e)) from e
+    run.update(status="done", shortlist=out["shortlist"], interviews=out.get("interviews", []),
+               rejections=out.get("rejections", []))
+    _save(run)
+    return run
 
 
 class ChatMessage(BaseModel):
@@ -172,16 +269,23 @@ class ChatMessage(BaseModel):
 @app.post("/recruiter/runs/{run_id}/chat")
 def chat(run_id: str, msg: ChatMessage):
     """Agent ReAct qui répond sur le lot analysé (il choisit ses outils)."""
-    if run_id not in RUNS:
-        raise HTTPException(404, "Session inconnue")
-    run = RUNS[run_id]
-    if run["chat"] is None:
-        state = recruiter_graph.get_state(run["config"]).values
-        run["session"] = {"offer": state["offer"], "ranking": state["ranking"], "drafts": []}
-        run["chat"] = build_chat_agent(run["session"])
-    res = run["chat"].invoke({"messages": [("user", msg.message)]}, {"configurable": {"thread_id": run_id}})
-    tools = [c["name"] for m in res["messages"] for c in (getattr(m, "tool_calls", None) or [])]
-    return {"answer": res["messages"][-1].content, "tools_used": tools, "drafts": run["session"]["drafts"]}
+    run = _get_run(run_id)
+    if not run["ranking"]:
+        raise HTTPException(409, "Ce lot n'est pas encore analysé")
+    if run_id not in CHATS:
+        session = {"offer": run["offer"], "ranking": run["ranking"], "drafts": run["drafts"]}
+        CHATS[run_id] = {"agent": build_chat_agent(session)}
+    try:
+        res = CHATS[run_id]["agent"].invoke({"messages": [("user", msg.message)]},
+                                            {"configurable": {"thread_id": run_id}})
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(503, _error_message(e)) from e
+    last_user = max(i for i, m in enumerate(res["messages"]) if m.type == "human")
+    tools = [c["name"] for m in res["messages"][last_user:] for c in (getattr(m, "tool_calls", None) or [])]
+    answer = res["messages"][-1].content
+    run["messages"] += [{"role": "user", "text": msg.message}, {"role": "assistant", "text": answer, "tools": tools}]
+    _save(run)
+    return {"answer": answer, "tools_used": tools, "drafts": run["drafts"]}
 
 
 # ─── Mode candidat ──────────────────────────────────────────────────
@@ -189,15 +293,46 @@ class CandidateRequest(BaseModel):
     cv_id: str
 
 
-@app.post("/candidate/match")
-def candidate_match(req: CandidateRequest):
+CANDIDATE_KEYS = ("profile", "guard", "query", "retrieved", "grades", "relevant_ids", "web_results", "gaps",
+                  "target_offer_id", "letter", "letter_reviews", "trace")
+
+
+def _match(job: dict, cv_path: str) -> None:
+    try:
+        for state in candidate_graph.stream({"cv_path": cv_path}, {"configurable": {"thread_id": job["job_id"]}},
+                                            stream_mode="values"):
+            job.update({k: state[k] for k in CANDIDATE_KEYS if k in state})
+        job["status"] = "done"
+    except Exception as e:  # noqa: BLE001
+        job.update(status="error", error=_error_message(e))
+
+
+@app.post("/candidate/runs", status_code=202)
+def start_candidate_match(req: CandidateRequest):
+    """Lance la recherche en arrière-plan. Suivre les étapes avec GET /candidate/runs/{job_id}."""
     cat = cv_catalog()
     if req.cv_id not in cat:
         raise HTTPException(404, "CV inconnu")
-    state = candidate_graph.invoke({"cv_path": cat[req.cv_id]["path"]},
-                                   {"configurable": {"thread_id": uuid.uuid4().hex[:8]}})
-    return {k: state.get(k) for k in ("profile", "guard", "query", "retrieved", "grades", "relevant_ids",
-                                      "web_results", "gaps", "target_offer_id", "letter", "letter_reviews", "trace")}
+    job = {"job_id": uuid.uuid4().hex[:8], "cv_id": req.cv_id, "status": "running", "error": None, "trace": []}
+    CANDIDATES[job["job_id"]] = job
+    threading.Thread(target=_match, args=(job, cat[req.cv_id]["path"]), daemon=True).start()
+    return {"job_id": job["job_id"], "status": job["status"]}
+
+
+@app.get("/candidate/runs/{job_id}")
+def get_candidate_match(job_id: str):
+    if job_id not in CANDIDATES:
+        raise HTTPException(404, "Recherche inconnue")
+    return CANDIDATES[job_id]
+
+
+# ─── Évaluation ─────────────────────────────────────────────────────
+@app.get("/evaluation")
+def evaluation():
+    """Résultats mesurés (eval/results.json) ; une valeur nulle n'a pas encore été mesurée."""
+    if not EVAL_FILE.exists():
+        raise HTTPException(404, "Aucun résultat d'évaluation")
+    return json.loads(EVAL_FILE.read_text(encoding="utf-8"))
 
 
 # ─── Point d'entrée pour n8n : un CV reçu → une évaluation ──────────
@@ -206,7 +341,12 @@ async def screen(file: UploadFile = File(...), offer_id: str = Form(...)):
     """Évalue un CV envoyé (PDF) pour une offre. Réponse compacte, prête pour un tableur."""
     up = await upload_cv(file)
     path = UPLOAD_DIR / f"{up['id']}.pdf"
-    r = evaluate_cv(path, OfferCriteria(**_offer(offer_id, None)))
+    try:   # dans un thread : l'interface reste disponible pendant la notation
+        r = await run_in_threadpool(lambda: evaluate_cv(path, OfferCriteria(**_offer(offer_id, None))))
+    except HTTPException:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(503, _error_message(e)) from e
     ev = r["evaluation"]
     return {
         "cv_id": up["id"], "offer_id": offer_id,
@@ -224,5 +364,18 @@ def route_request(msg: ChatMessage):
     return {"mode": route(msg.message)}
 
 
+# ─── Interface web (montée en dernier : les routes de l'API restent prioritaires) ───
+class WebFiles(StaticFiles):
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"   # une mise à jour est visible sans vider le cache
+        return response
+
+
+load_runs()
+app.mount("/", WebFiles(directory=WEB_DIR, html=True), name="web")
+
+
 if __name__ == "__main__":
+    threading.Thread(target=warm_up, daemon=True).start()   # la première recherche n'attend pas les modèles
     uvicorn.run(app, host="127.0.0.1", port=8000)

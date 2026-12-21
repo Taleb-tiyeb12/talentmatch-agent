@@ -17,7 +17,7 @@ def check(label: str, ok: bool, detail: str = "") -> bool:
 def main() -> None:
     check("Python 3.11", sys.version_info[:2] == (3, 11), sys.version.split()[0])
     for mod in ["langchain", "langgraph", "langchain_groq", "chromadb",
-                "sentence_transformers", "rank_bm25", "fitz", "fastapi", "streamlit", "fpdf"]:
+                "sentence_transformers", "rank_bm25", "fitz", "fastapi", "uvicorn", "fpdf"]:
         try:
             __import__(mod)
             check(f"import {mod}", True)

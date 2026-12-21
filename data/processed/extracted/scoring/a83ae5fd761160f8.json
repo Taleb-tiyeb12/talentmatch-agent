@@ -1,0 +1,86 @@
+{
+  "score": 23.5,
+  "label": "weak match",
+  "missing_must_haves": [
+    "Helpdesk Experience"
+  ],
+  "criteria": [
+    {
+      "criterion": "Windows Server & AD Administration",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 5,
+      "evidence": [
+        "Domain Active Directory Layout",
+        "Active Directory design and deployment",
+        "MS Windows Servers"
+      ],
+      "justification": "Resume shows AD design and Windows Server knowledge, indicating partial fulfillment of the 2+ years requirement."
+    },
+    {
+      "criterion": "TCP/IP Networking & Cisco Switches",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 3,
+      "evidence": [
+        "Network Design & Troubleshooting",
+        "Enterprise network solutions"
+      ],
+      "justification": "Resume mentions general networking skills but lacks specific Cisco switch experience."
+    },
+    {
+      "criterion": "Helpdesk Experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No evidence of first‑line helpdesk support is present."
+    },
+    {
+      "criterion": "ITIL Certification",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "ITIL certification is not mentioned."
+    },
+    {
+      "criterion": "PowerShell Scripting",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No PowerShell scripting experience is cited."
+    }
+  ],
+  "strengths": [
+    "Extensive experience with Active Directory and Windows Server environments",
+    "Strong background in network design and troubleshooting",
+    "Long tenure in IT roles spanning over a decade"
+  ],
+  "gaps": [
+    "Missing explicit Cisco switch configuration experience",
+    "No documented first‑line helpdesk support experience",
+    "ITIL certification not listed",
+    "PowerShell scripting skills not demonstrated"
+  ],
+  "summary": "The candidate demonstrates solid AD and Windows Server knowledge and solid networking fundamentals, but lacks key requirements such as Cisco switch expertise, helpdesk experience, and the nice‑to‑have ITIL/PowerShell credentials. Overall fit is moderate with notable gaps for this junior role.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 1.69,
+    "llm_calls": 1,
+    "input_tokens": 1710,
+    "output_tokens": 947,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

@@ -23,3 +23,9 @@ chroma_db/
 
 # CV envoyés depuis l interface ou n8n
 data/uploads/
+
+# Lots analysés depuis l interface
+data/runs/
+
+# Réglages locaux
+.claude/

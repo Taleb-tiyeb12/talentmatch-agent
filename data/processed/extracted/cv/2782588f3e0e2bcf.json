@@ -1,0 +1,117 @@
+{
+  "personal": {
+    "name": "Mamadou Sow",
+    "email": "mamadou.sow@example.com",
+    "phone": "(555) 470-4593",
+    "location": "Seattle, WA",
+    "birth_year": 1991
+  },
+  "headline": "Hr Administrator/Marketing Associate",
+  "summary": "Dedicated Customer Service Manager with 15+ years of experience in Hospitality and Customer Service Management. Respected builder and leader of customer‑focused teams; strives to instill a shared, enthusiastic commitment to customer service.",
+  "total_years_experience": 23.0,
+  "skills": [
+    "Accounting",
+    "Advertising",
+    "Analysis",
+    "Benefits",
+    "Billing",
+    "Budgeting",
+    "Client relations",
+    "Customer Service",
+    "Data analysis",
+    "Documentation",
+    "Employee relations",
+    "Financial management",
+    "Government relations",
+    "Human Resources",
+    "Insurance",
+    "Labor relations",
+    "Marketing",
+    "Marketing collateral",
+    "Medical billing",
+    "Medical terminology",
+    "Office administration",
+    "Organizational skills",
+    "Payroll",
+    "Performance reviews",
+    "Personnel management",
+    "Policies",
+    "Presentations",
+    "Public relations",
+    "Purchasing",
+    "Reporting",
+    "Statistics",
+    "Website development"
+  ],
+  "experiences": [
+    {
+      "title": "HR Administrator/Marketing Associate",
+      "company": null,
+      "start": "Dec 2013",
+      "end": "Current",
+      "summary": "Developed policies and coordinated activities such as employment, compensation, labor relations, benefits, training, and employee services. Prepared employee separation notices, maintained benefits participation records, and managed employee statistics for reporting. Advised management on employee relations issues and administered benefits programs. Designed and created marketing collateral, managed in‑house advertising, assisted in website launch, and created a company Facebook page."
+    },
+    {
+      "title": "Advanced Medical Claims Analyst",
+      "company": null,
+      "start": "Mar 2012",
+      "end": "Dec 2013",
+      "summary": "Reviewed medical bills for accuracy of treatments, tests, and hospital stays before claim sanctioning. Interpreted ICD‑9 and CPT codes and medical terminology to validate provider submissions. Applied organizational, analytical, and data‑analysis skills while adhering to billing standards and regulations."
+    },
+    {
+      "title": "Assistant General Manager",
+      "company": null,
+      "start": "Jun 2010",
+      "end": "Dec 2010",
+      "summary": "Handled budgeting, financial management, accounting, human resources, payroll, and purchasing. Coordinated with all hotel departments to maximize operations, productivity, morale, and guest service. Managed daily operations, reported to corporate office, hired and trained staff, and led marketing, advertising, and public‑relations initiatives."
+    },
+    {
+      "title": "Executive Support / Marketing Assistant",
+      "company": null,
+      "start": "Jul 2007",
+      "end": "Jun 2010",
+      "summary": "Provided assistance to executive, marketing, customer service, and HR department heads. Managed front‑end operations to ensure efficient transactions and swift resolution of customer issues, preserving loyalty while complying with policies."
+    },
+    {
+      "title": "Reservation & Front Office Manager",
+      "company": null,
+      "start": "Jun 2004",
+      "end": "Jul 2007",
+      "summary": ""
+    },
+    {
+      "title": "Owner/Partner",
+      "company": null,
+      "start": "Dec 2001",
+      "end": "May 2004",
+      "summary": ""
+    },
+    {
+      "title": "Price Integrity Coordinator",
+      "company": null,
+      "start": "Aug 1999",
+      "end": "Dec 2001",
+      "summary": ""
+    }
+  ],
+  "education": [
+    {
+      "degree": "Business Administration",
+      "field": null,
+      "institution": "Jefferson College",
+      "year": "1999"
+    },
+    {
+      "degree": "High School Diploma",
+      "field": "College Prep. studies",
+      "institution": "Sainte Genevieve Senior High",
+      "year": "1998"
+    }
+  ],
+  "certifications": [
+    "Missouri DOT Supervisor Training Certification",
+    "Certified by IHG in Customer Loyalty and Marketing by Segment",
+    "Hilton Worldwide General Manager Training Certification"
+  ],
+  "languages": []
+}

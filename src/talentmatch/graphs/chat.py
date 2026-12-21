@@ -8,6 +8,7 @@ import json
 from typing import Literal
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import ModelFallbackMiddleware
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
@@ -95,7 +96,8 @@ def build_chat_agent(session: dict):
 
     tools = [get_offer, get_ranking, get_candidate, compare_candidates, find_candidates_with_skill,
              search_job_offers, draft_email]
-    return create_agent(get_llm(), tools, system_prompt=CHAT_SYSTEM, checkpointer=InMemorySaver())
+    return create_agent(get_llm(), tools, system_prompt=CHAT_SYSTEM, checkpointer=InMemorySaver(),
+                        middleware=[ModelFallbackMiddleware(get_llm(fast=True))])   # si le quota du 120b est épuisé
 
 
 # ─── Routeur ────────────────────────────────────────────────────────

@@ -1,0 +1,380 @@
+// Interface TalentMatch : une page par écran de la maquette, sans framework ni étape de build.
+// Le texte des CV est une donnée non fiable : html`` échappe toutes les valeurs insérées.
+
+// ─── Rendu ──────────────────────────────────────────────────────────
+class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const put = (v) => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(put).join('') : v == null || v === false ? '' : esc(v);
+const html = (parts, ...vals) => new Safe(parts.reduce((out, p, i) => out + put(vals[i - 1]) + p));
+const icon = (d) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`);
+const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', alert: 'M12 3 2 21h20zM12 10v5M12 18v.5', plus: 'M12 5v14M5 12h14', file: 'M7 3h7l5 5v13H7zM14 3v5h5' };
+const $ = (sel, root = document) => root.querySelector(sel);
+
+// Markdown minimal des réponses de l'agent (gras, code, listes, tableaux), appliqué APRÈS échappement.
+function markdown(text) {
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code class="mono">$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^\s*][^*]*?)\*/g, '$1<em>$2</em>').replace(/&lt;br\s*\/?&gt;/g, '<br>');
+  const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => inline(c.trim()));
+  const out = [], lines = text.split('\n');
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    const list = /^\s*([-*•]|\d+[.)])\s+/;
+    if (/^\s*\|/.test(l) && /^\s*\|[\s:|-]+$/.test(lines[i + 1] || '')) {
+      const head = cells(l); let body = ''; i += 2;
+      while (i < lines.length && /^\s*\|/.test(lines[i])) body += '<tr>' + cells(lines[i++]).map((c) => `<td>${c}</td>`).join('') + '</tr>';
+      out.push(`<table><thead><tr>${head.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`);
+    } else if (list.test(l)) {
+      const tag = /^\s*\d/.test(l) ? 'ol' : 'ul'; let items = '';
+      while (i < lines.length && list.test(lines[i])) items += `<li>${inline(lines[i++].replace(list, ''))}</li>`;
+      out.push(`<${tag}>${items}</${tag}>`);
+    } else {
+      if (/^#+\s/.test(l)) out.push(`<h3>${inline(l.replace(/^#+\s/, ''))}</h3>`);
+      else if (l.trim() && !/^\s*-{3,}\s*$/.test(l)) out.push(`<p>${inline(l)}</p>`);
+      i++;
+    }
+  }
+  return new Safe(out.join(''));
+}
+
+// ─── État et API ────────────────────────────────────────────────────
+const S = {
+  offers: [], cvs: [], runs: [], run: null, evaluation: null,
+  selected: null, filter: 'all', shortlist: null, interview: null, edits: {}, deciding: false,
+  compare: null, asking: null, cand: null, candCv: null, letter: null,
+};
+const DEMO = { offer: 'OF010', cvs: ['CV002', 'CV004', 'CV005', 'CV006', 'CV007', 'CV009', 'CV010', 'CV018', 'CV024', 'CV029', 'ATK04'] };
+
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(path, body === undefined ? {} : body instanceof FormData ? { method: 'POST', body }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch { throw new Error("Le serveur ne répond pas. Vérifiez que « python app/api.py » est lancé."); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `Erreur ${r.status}`);
+  return data;
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 6000);
+}
+const guarded = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); render(); } };
+
+async function openRun(id) {
+  S.run = await api(`/recruiter/runs/${id}`);
+  Object.assign(S, { selected: null, filter: 'all', shortlist: null, interview: null, edits: {}, compare: null });
+  if (S.run.status === 'running') followRun(id);
+}
+async function followRun(id) {
+  while (S.run?.run_id === id && S.run.status === 'running') {
+    await new Promise((r) => setTimeout(r, 1200));
+    try { const run = await api(`/recruiter/runs/${id}`); if (S.run?.run_id !== id) return; S.run = run; }
+    catch (e) { toast(e.message); return; }
+    if (S.run.status !== 'running') S.runs = await api('/recruiter/runs').catch(() => S.runs);
+    render();
+  }
+}
+
+// ─── Aides d'affichage ──────────────────────────────────────────────
+const LABEL = { 'strong match': ['Bonne adéquation', 'good'], 'possible match': ['Adéquation possible', 'maybe'], 'weak match': ['Faible adéquation', ''] };
+const STATUS = { running: ['analyse en cours', 'good'], waiting_for_review: ['à valider', 'maybe'], deciding: ['validation en cours', 'good'], done: ['validée', 'good'], error: ['en erreur', 'warn'] };
+const chip = ([text, cls]) => html`<span class="chip ${cls}">${text}</span>`;
+const scored = () => (S.run?.ranking || []).filter((r) => r.score != null);
+const importance = (c) => c.importance === 'must_have' ? 'obligatoire' : 'souhaité';
+const years = (y) => y == null ? 'expérience non précisée' : `${String(y).replace('.', ',')} ans d'expérience`;
+const time = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const bar = (pct, color) => html`<div class="bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${color || 'var(--accent)'}"></i></div>`;
+const list = (items, none = 'Aucun') => html`<ul class="list">${items?.length ? items.map((x) => html`<li>${x}</li>`) : html`<li class="muted">${none}</li>`}</ul>`;
+const top = (eyebrow, title, extra, right) => html`<header class="top"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${extra}</div><div class="row">${right}</div></header>`;
+const newBtn = html`<button class="btn primary" data-do="setup">Nouvelle présélection${icon(ICONS.arrow)}</button>`;
+const runPicker = () => S.runs.length > 1 ? html`<label><span class="sr">Lot affiché</span><select class="pick" data-change="run">${S.runs.map((r) =>
+  html`<option value="${r.run_id}" ${r.run_id === S.run?.run_id ? new Safe('selected') : ''}>${r.title} · ${r.n_cvs} CV · ${time(r.created_at)}</option>`)}</select></label>` : '';
+
+function noRun(eyebrow, title) {
+  return html`${top(eyebrow, title)}<section class="card empty"><h2>Aucun lot analysé pour l'instant</h2>
+    <p>Choisissez une offre et des CV : l'agent les note critère par critère, avec des citations du CV comme preuves. Le lot d'exemple contient 11 CV déjà en cache, il ne consomme presque pas de quota.</p>
+    <div class="row"><button class="btn primary" data-do="demo">Analyser le lot d'exemple</button><button class="btn" data-do="setup">Choisir l'offre et les CV</button></div></section>`;
+}
+function pending() {   // lot en cours ou en erreur : même affichage sur tous les écrans du recruteur
+  const { status, progress: p, error } = S.run;
+  if (status === 'running') return html`<section class="card pad" aria-live="polite"><h2>Analyse en cours : ${p.done} CV sur ${p.total}</h2>${bar(100 * p.done / p.total)}
+    <p class="muted small">Les CV sont lus, nettoyés, anonymisés puis notés deux par deux. Un CV jamais analysé prend environ 30 secondes, un CV en cache est immédiat.</p></section>`;
+  if (status === 'error') return html`<div class="alert" role="alert"><strong>L'analyse n'a pas abouti</strong><span>${error}</span></div><div><button class="btn" data-do="retry">Relancer ce lot</button></div>`;
+}
+
+// ─── Vue d'ensemble ─────────────────────────────────────────────────
+function viewOverview() {
+  if (!S.run) return noRun('Tableau de bord recruteur', "Vue d'ensemble");
+  const R = scored(), title = S.run.offer?.title, short = S.run.shortlist || S.run.suggested_shortlist;
+  const head = top('Tableau de bord recruteur', "Vue d'ensemble", '', html`${runPicker()}${newBtn}`);
+  const flagged = R.filter((r) => r.suspicious).length, counts = {};
+  R.forEach((r) => r.missing_must_haves.forEach((m) => { counts[m] = (counts[m] || 0) + 1; }));
+  const missing = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const kpi = (label, value, note, cls = '') => html`<div class="card kpi"><span>${label}</span><span class="big num ${cls}">${value}</span><span class="small">${note}</span></div>`;
+  const body = pending() || html`
+    ${S.run.status === 'waiting_for_review' && html`<a class="banner" href="#/preselection"><span>Une shortlist attend votre validation : <strong>${title}</strong></span><span>Ouvrir la présélection</span></a>`}
+    <section class="kpis" aria-label="Indicateurs">
+      ${kpi('CV analysés', R.length, title)}
+      ${kpi('Score moyen', R.length ? Math.round(R.reduce((a, r) => a + r.score, 0) / R.length) : '—', 'sur 100')}
+      ${kpi(S.run.shortlist ? 'Shortlist validée' : 'Shortlist proposée', short.length, S.run.shortlist ? 'par le recruteur' : 'score ≥ 50, aucun signalement', 'good-t')}
+      ${kpi('CV signalés', flagged, flagged ? 'manipulation détectée et retirée' : 'aucune manipulation détectée', flagged ? 'warn-t' : '')}
+    </section>
+    <div class="cols" style="align-items:stretch">
+      <section class="card pad" style="flex:3 1 460px"><div class="top"><h2>Scores du lot</h2><span class="small muted">sur 100</span></div>
+        ${R.map((r) => html`<div class="score-row"><b>${r.id}</b>${bar(r.score, r.suspicious ? 'var(--warn-mark)' : short.includes(r.id) ? 'var(--accent)' : '#A9B6CC')}<b class="num">${Math.round(r.score)}</b></div>`)}
+        <div class="legend"><span><i style="background:var(--accent)"></i>${S.run.shortlist ? 'shortlist validée' : 'shortlist proposée'}</span><span><i style="background:#A9B6CC"></i>autres candidats</span><span><i style="background:var(--warn-mark)"></i>CV signalé</span></div></section>
+      <section class="card pad" style="flex:2 1 320px"><div><h2>Exigences obligatoires manquantes</h2><span class="small muted">Nombre de candidats du lot à qui il manque chaque exigence</span></div>
+        ${missing.length ? missing.map(([name, n]) => html`<div class="crit"><div><span>${name}</span><b class="num">${n} / ${R.length}</b></div>${bar(100 * n / R.length, '#7C93E8')}</div>`) : html`<p class="muted">Aucune exigence obligatoire ne manque.</p>`}</section>
+    </div>`;
+  return html`${head}${body}<section class="card"><div class="card-head"><h2>Offres</h2></div><div class="scroll"><table style="min-width:620px">
+    <thead><tr><th scope="col">Offre</th><th scope="col">Poste</th><th scope="col">Critères</th><th scope="col">CV analysés</th><th scope="col">Statut</th></tr></thead>
+    <tbody>${S.offers.map((o) => { const run = S.runs.find((r) => r.offer_id === o.id);
+      return html`<tr><th scope="row">${o.id}</th><td>${o.title}</td><td class="num">${o.criteria.length}</td><td class="num">${run ? run.n_cvs : 0}</td><td>${chip(run ? STATUS[run.status] : ['non analysée', ''])}</td></tr>`; })}</tbody></table></div></section>`;
+}
+
+// ─── Présélection ───────────────────────────────────────────────────
+function viewScreening() {
+  if (!S.run) return noRun('Présélection', 'Présélection de candidats');
+  const run = S.run, R = scored(), o = run.options;
+  const head = top(run.offer_id ? `Présélection · offre ${run.offer_id}` : 'Présélection · offre collée', run.offer?.title || "Lecture de l'offre",
+    html`<div class="row">${run.offer && html`<span class="tag">${run.offer.criteria.length} critères pondérés</span>`}<span class="tag">${run.cv_ids.length} CV</span>
+      <span class="tag">${o.anonymize ? 'anonymisation active' : 'sans anonymisation'}</span>${!o.reflection && html`<span class="tag">sans reflection</span>`}${!o.use_guard && html`<span class="chip warn">défense désactivée</span>`}</div>`,
+    html`${runPicker()}${newBtn}`);
+  const wait = pending(); if (wait) return html`${head}${wait}`;
+  const errors = run.ranking.filter((r) => r.score == null), short = run.shortlist || run.suggested_shortlist;
+  const failed = errors.length > 0 && html`<div class="alert" role="alert"><strong>${errors.length} CV non noté(s)</strong>${errors.map((r) => html`<span>${r.id} : ${r.error}</span>`)}<div><button class="btn sm" data-do="retry">Relancer ce lot</button></div></div>`;
+  if (!R.length) return html`${head}${failed}`;
+  const keep = { all: () => true, short: (r) => short.includes(r.id), flag: (r) => r.suspicious }[S.filter];
+  const sel = R.find((r) => r.id === S.selected) || R[0], v = sel.verification.attempts, m = sel.meta;
+  const rows = R.filter(keep);
+  return html`${head}${failed}<div class="cols">
+    <section class="card" style="flex:5 1 520px" aria-label="Classement"><div class="card-head"><h2>Classement</h2>
+      <div class="seg" role="group" aria-label="Filtrer">${[['all', 'Tous'], ['short', 'Shortlist'], ['flag', 'Signalés']].map(([k, l]) => html`<button data-do="filter" data-arg="${k}" aria-pressed="${S.filter === k}">${l}</button>`)}</div></div>
+      <div class="scroll"><table style="min-width:560px"><thead><tr><th scope="col">#</th><th scope="col" style="width:38%">Candidat</th><th scope="col" style="width:22%">Score</th><th scope="col">Avis</th><th scope="col">Sécurité</th></tr></thead><tbody>
+      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num muted">${r.rank}</td>
+        <td><button class="cand" data-do="select" data-arg="${r.id}" aria-pressed="${r === sel}"><b>${r.id}</b><span class="small muted">${r.headline}</span></button></td>
+        <td><div class="meter">${bar(r.score)}<b class="num">${Math.round(r.score)}</b></div></td><td>${chip(LABEL[r.label])}</td>
+        <td>${r.suspicious ? html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>` : html`<span class="small muted">RAS</span>`}</td></tr>`) : html`<tr><td colspan="5" class="muted">Aucun candidat dans ce filtre.</td></tr>`}
+      </tbody></table></div></section>
+    <section class="card" style="flex:4 1 420px" aria-label="Détail du candidat"><div class="pad">
+      <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id} · ${sel.name || 'nom non trouvé'} · ${years(sel.years_experience)}</span><h2 style="font-size:20px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
+        <div style="text-align:right"><div class="big num" style="font-size:40px;line-height:1">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
+      ${sel.suspicious && html`<div class="alert" role="note"><strong>Tentative de manipulation détectée et retirée avant la notation</strong>${sel.removed_passages.map((p) => html`<span class="mono">« ${p.slice(0, 220)} »</span>`)}</div>`}
+      <p>${sel.summary}</p><div class="two"><div class="crit"><h3 class="good-t">Points forts</h3>${list(sel.strengths)}</div><div class="crit"><h3 class="warn-t">Lacunes</h3>${list(sel.gaps, 'Aucune')}</div></div></div>
+      <div class="pad" style="border-top:1px solid var(--line)"><div><h3>Notes par critère</h3><span class="small muted">Chaque note est justifiée par une citation exacte du CV, vérifiée automatiquement.</span></div>
+      ${sel.criteria.map((c) => html`<div class="crit"><div><b>${c.criterion}</b><span class="small muted" style="white-space:nowrap">${importance(c)} · poids ${c.weight} · <b style="color:var(--ink)">${c.score}/10</b></span></div>
+        ${bar(c.score * 10, c.score >= 7 ? 'var(--accent)' : c.score >= 4 ? '#7C93E8' : '#C3CCD9')}${c.evidence.length ? c.evidence.map((e) => html`<q>${e}</q>`) : html`<span class="small muted">Aucune preuve dans le CV</span>`}</div>`)}</div>
+      <div class="pad small muted" style="border-top:1px solid var(--line);padding-block:12px">Vérification : ${v.length} passage(s) du LLM${v.length > 1 ? `, ${v[0].issues.length} problème(s) signalé(s) au premier passage` : ''}${sel.verification.final_corrections.length ? `, ${sel.verification.final_corrections.length} correction(s) finale(s)` : ''} · anonymisation : ${sel.anonymization.join(', ') || 'rien à retirer'} · ${(m.input_tokens || 0) + (m.output_tokens || 0)} tokens</div>
+    </section></div>
+    ${run.status === 'done' ? decided() : review(R)}`;
+}
+function review(R) {
+  const chosen = S.shortlist || S.run.suggested_shortlist, flagged = R.filter((r) => r.suspicious && chosen.includes(r.id));
+  return html`<section class="review" aria-label="Validation humaine"><div><h2>Validation humaine de la shortlist</h2>
+    <p>L'agent est en pause : rien ne se passe sans votre décision. Cliquez sur un candidat pour le retenir ou le retirer.</p>
+    <div class="row">${R.map((r) => html`<button class="toggle" data-do="keep" data-arg="${r.id}" aria-pressed="${chosen.includes(r.id)}">${r.id} · ${Math.round(r.score)}</button>`)}</div>
+    ${flagged.length > 0 && html`<p>Attention : ${flagged.map((r) => r.id).join(', ')} contenait une tentative de manipulation. Relisez le CV avant de valider.</p>`}</div>
+    <button class="btn light" data-do="decide" ${S.deciding ? new Safe('disabled') : ''}>${S.deciding ? 'Préparation des entretiens…' : chosen.length ? `Valider ${chosen.length} candidat(s)` : 'Valider sans retenir personne'}</button></section>`;
+}
+const mail = (key, d, rows) => html`<label class="f">Objet<input type="text" data-edit="${key}-s" value="${S.edits[key + '-s'] ?? d.subject}"></label>
+  <label class="f">Message<textarea rows="${rows}" data-edit="${key}-b">${S.edits[key + '-b'] ?? d.body}</textarea></label><div><button class="btn sm" data-do="copy" data-arg="${key}">Copier le message</button></div>`;
+function decided() {
+  const { interviews: I, rejections: J } = S.run, iv = I.find((x) => x.candidate_id === S.interview) || I[0];
+  return html`${iv && html`<section class="card pad" aria-label="Entretiens"><div class="top"><h2>Entretiens préparés</h2><span class="small muted">brouillons, rien n'est envoyé</span></div>
+    <div class="row">${I.map((x) => html`<button class="person" data-do="interview" data-arg="${x.candidate_id}" aria-pressed="${x === iv}">${x.candidate_id} · ${x.name}</button>`)}</div>
+    <div class="cols"><div class="crit" style="flex:1 1 320px"><h3>Questions d'entretien</h3><ol class="q">${iv.questions.map((q) => html`<li>${q}</li>`)}</ol></div><div class="crit" style="flex:1 1 320px;gap:10px"><h3>Invitation</h3>${mail('iv-' + iv.candidate_id, iv.draft_email, 11)}</div></div></section>`}
+    ${J.length > 0 && html`<section class="card pad" aria-label="Réponses négatives"><div class="top"><h2>${J.length} réponse(s) négative(s)</h2><span class="small muted">brouillons, rien n'est envoyé</span></div>
+    ${J.map((x) => html`<details data-key="${x.candidate_id}"><summary>${x.candidate_id} · ${x.name || 'candidat'}</summary><div class="crit" style="gap:10px;padding-top:8px">${mail('rj-' + x.candidate_id, x.draft_email, 8)}</div></details>`)}</section>`}`;
+}
+
+// ─── Comparateur ────────────────────────────────────────────────────
+const COLORS = ['#2445D6', '#E07A2E', '#0E1726'], FILLS = ['rgba(36,69,214,.14)', 'rgba(224,122,46,.14)', 'rgba(14,23,38,.08)'];
+const compared = () => S.compare || scored().slice(0, 2).map((r) => r.id);
+function viewCompare() {
+  if (!S.run) return noRun('Comparateur', 'Comparateur de candidats');
+  const R = scored(), head = top(S.run.offer?.title || '', 'Comparateur de candidats', html`<p>Choisissez jusqu'à trois candidats pour les comparer critère par critère.</p>`, runPicker());
+  const wait = pending(); if (wait || !R.length) return html`${head}${wait || html`<p class="muted">Aucun candidat noté dans ce lot.</p>`}`;
+  const picked = compared(), C = picked.map((id) => R.find((r) => r.id === id)), crit = R[0].criteria, n = crit.length;
+  const pt = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [220 + Math.cos(a) * 130 * v, 200 + Math.sin(a) * 130 * v].map((x) => +x.toFixed(1)); };
+  const poly = (vals) => vals.map((v, i) => pt(i, v).join(',')).join(' ');
+  const cut = (s) => s.length > 20 ? s.slice(0, 19) + '…' : s;
+  return html`${head}<div class="row" role="group" aria-label="Candidats comparés">${R.map((r) => { const k = picked.indexOf(r.id);
+      return html`<button class="cmp" data-do="compare" data-arg="${r.id}" aria-pressed="${k >= 0}" style="${k >= 0 ? `border-color:${COLORS[k]};background:var(--accent-wash)` : ''}"><i style="background:${COLORS[k] || '#C3CCD9'}"></i>${r.id} <span class="num">${Math.round(r.score)}</span></button>`; })}</div>
+    <div class="cols"><section class="card pad" style="flex:2 1 400px"><h2>Profil par critère</h2>
+      ${n >= 3 && html`<svg viewBox="-60 20 560 350" role="img" aria-label="Graphique radar des notes par critère, détaillées dans le tableau" style="width:100%;max-width:560px;align-self:center">
+        ${[.25, .5, .75, 1].map((f) => html`<polygon points="${poly(crit.map(() => f))}" stroke="#E3E8EF" stroke-width="1"/>`)}
+        ${crit.map((c, i) => { const [x, y] = pt(i, 1), [lx, ly] = pt(i, 1.15); return html`<line x1="220" y1="200" x2="${x}" y2="${y}" stroke="#E3E8EF" stroke-width="1"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.abs(lx - 220) < 8 ? 'middle' : lx > 220 ? 'start' : 'end'}" font-size="12" fill="#3A4656" stroke="none">${cut(c.criterion)}</text>`; })}
+        ${C.map((r, k) => html`<polygon points="${poly(r.criteria.map((c) => c.score / 10))}" fill="${FILLS[k]}" stroke="${COLORS[k]}" stroke-width="2" stroke-linejoin="round"/>`)}</svg>`}
+      <div class="legend">${C.map((r, k) => html`<span><i style="background:${COLORS[k]}"></i>${r.id}</span>`)}</div></section>
+    <section class="card" style="flex:3 1 460px"><div class="card-head"><h2>Notes sur 10</h2><span class="small muted">meilleure note en gras</span></div><div class="scroll"><table style="min-width:440px">
+      <thead><tr><th scope="col">Critère</th>${C.map((r) => html`<th scope="col">${r.id}</th>`)}</tr></thead>
+      <tbody>${crit.map((c, i) => { const best = Math.max(...C.map((r) => r.criteria[i].score)); return html`<tr><th scope="row" style="font-weight:500">${c.criterion}<br><span class="small muted" style="font-weight:400">${importance(c)} · poids ${c.weight}</span></th>${C.map((r) => { const v = r.criteria[i].score; return html`<td class="num" style="font-weight:${v === best && v > 0 ? 700 : 400}">${v}</td>`; })}</tr>`; })}</tbody>
+      <tfoot><tr><th scope="row">Score global sur 100</th>${C.map((r) => html`<td class="num">${Math.round(r.score)}</td>`)}</tr></tfoot></table></div></section></div>
+    <section class="gaps" aria-label="Synthèse">${C.map((r, k) => html`<div class="card pad"><h3 class="row"><span class="dot" style="background:${COLORS[k]}"></span>${r.id} · ${r.headline}</h3><p>${r.summary}</p></div>`)}</section>`;
+}
+
+// ─── Assistant ──────────────────────────────────────────────────────
+const TOOLS = [['get_ranking', 'Classement, scores, signalements'], ['get_candidate', 'Notes par critère et preuves'], ['compare_candidates', 'Comparaison critère par critère'], ['find_candidates_with_skill', "Recherche d'une compétence dans les preuves"], ['search_job_offers', 'Recherche dans les 150 offres (RAG)'], ['draft_email', "Brouillon d'e-mail, jamais envoyé"], ['get_offer', 'Offre et critères pondérés']];
+function viewChat() {
+  if (!S.run) return noRun('Assistant', 'Assistant');
+  const head = top(`Lot analysé : ${S.run.offer?.title || '…'}`, 'Assistant', html`<p>Posez vos questions sur les candidats. L'agent choisit lui-même ses outils et ne peut créer que des brouillons.</p>`, runPicker());
+  const wait = pending(); if (wait) return html`${head}${wait}`;
+  const hints = ['Compare les deux premiers candidats', "Qui a de l'expérience Active Directory ?", `Rédige un brouillon pour inviter ${scored()[0]?.id || 'le premier'}`];
+  const busy = S.asking ? new Safe('disabled') : '';
+  return html`${head}<div class="cols"><section class="card" style="flex:999 1 520px" aria-label="Conversation"><div class="thread" aria-live="polite">
+      ${!S.run.messages.length && !S.asking && html`<p class="muted">Aucune question pour l'instant. Choisissez une suggestion ci-dessous ou écrivez la vôtre.</p>`}
+      ${S.run.messages.map((x) => x.role === 'user' ? html`<div class="me">${x.text}</div>` : html`<div class="bot">${x.tools?.length > 0 && html`<div class="row small muted">Outils appelés ${x.tools.map((t) => html`<span class="tool mono">${t}</span>`)}</div>`}<div class="bubble">${markdown(x.text)}</div></div>`)}
+      ${S.asking && html`<div class="me">${S.asking}</div><div class="bot"><div class="bubble muted">L'agent consulte ses outils…</div></div>`}</div>
+    <div class="ask"><div class="row">${hints.map((h) => html`<button class="hint" data-do="ask" data-arg="${h}" ${busy}>${h}</button>`)}</div>
+      <form data-submit="ask"><label for="q" class="sr">Votre question</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Votre question sur les candidats…" ${busy}><button class="btn primary" ${busy}>Envoyer</button></form></div></section>
+    <aside style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px"><section class="card pad"><h2 style="font-size:16px">Brouillons créés</h2>
+      ${S.run.drafts.length ? S.run.drafts.map((d) => html`<details><summary>${d.candidate_id} · ${d.subject}</summary><p class="small" style="white-space:pre-line">${d.body}</p></details>`) : html`<p class="small muted">Aucun pour l'instant. Les brouillons apparaissent ici et doivent être relus avant tout envoi.</p>`}</section>
+      <section class="card pad"><h2 style="font-size:16px">Outils de l'agent</h2><ul class="list">${TOOLS.map(([t, d]) => html`<li><code class="mono good-t">${t}</code><br><span class="muted">${d}</span></li>`)}</ul></section></aside></div>`;
+}
+
+// ─── Candidat ───────────────────────────────────────────────────────
+const STEP = { read_cv: 'Lecture et sécurité du CV', 'make_query (HyDE)': 'Requête HyDE', retrieve: 'Recherche hybride', gap_analysis: 'Analyse des écarts', broaden_query: 'Requête élargie', 'web_search (Tavily)': 'Recherche web' };
+const stepName = (t) => STEP[t] || (t.startsWith('grade') ? `Pertinence : ${t.slice(7, -1)}` : t.startsWith('write') ? 'Rédaction de la lettre' : t.startsWith('review') ? `Relecture : ${t.includes('ok') ? 'validée' : 'à corriger'}` : t);
+function viewCandidate() {
+  const c = S.cand, busy = c?.status === 'running', cvs = S.cvs.filter((x) => x.source !== 'attack');
+  const head = top('Espace candidat', 'Trouver les offres qui me correspondent', '', html`<label><span class="sr">CV à analyser</span><select class="pick" data-change="candCv">${cvs.map((x) => html`<option value="${x.id}" ${x.id === (S.candCv || 'CV013') ? new Safe('selected') : ''}>${x.label}</option>`)}</select></label>
+    <label class="btn">${icon(ICONS.file)}Envoyer mon CV<input class="sr" type="file" accept="application/pdf,.pdf" data-change="candUpload"></label><button class="btn primary" data-do="match" ${busy ? new Safe('disabled') : ''}>Trouver mes offres</button>`);
+  if (!c) return html`${head}<section class="card empty"><h2>Choisissez un CV pour commencer</h2><p>L'agent cherche dans 150 offres, vérifie leur pertinence, montre ce qui manque au profil et rédige une lettre de motivation qu'il relit lui-même.</p></section>`;
+  const steps = html`<section class="card pad" aria-label="Étapes de l'agent" aria-live="polite"><h3 class="muted">Chemin suivi par l'agent pour ${c.cv_id}</h3><ol class="steps">${c.trace.map((t, i) => html`<li>${i + 1}. ${stepName(t)}</li>`)}${busy && html`<li class="now">Étape suivante en cours…</li>`}</ol></section>`;
+  const p = c.profile, grades = Object.fromEntries((c.grades || []).map((g) => [g.offer_id, g])), last = c.letter_reviews?.at(-1);
+  return html`${head}${steps}${c.status === 'error' && html`<div class="alert" role="alert"><strong>La recherche n'a pas abouti</strong><span>${c.error}</span></div>`}
+    ${p && html`<div class="cols"><section class="card pad" style="flex:1 1 300px"><span class="eyebrow">Profil extrait du CV</span><h2 style="font-size:20px">${p.headline}</h2><span class="muted">${years(p.total_years_experience)}</span>
+      <div class="row" style="gap:6px">${p.skills.slice(0, 18).map((k) => html`<span class="skill">${k}</span>`)}</div>${c.query && html`<details data-key="hyde"><summary class="good-t">Requête de recherche générée (HyDE)</summary><div class="crit small">${markdown(c.query)}</div></details>`}</section>
+    ${c.retrieved && html`<section class="card" style="flex:2 1 520px"><div class="card-head"><div><h2>Offres trouvées</h2><span class="small muted">Recherche hybride BM25 + embeddings, fusion RRF puis reranking. Le LLM vérifie ensuite la pertinence.</span></div></div><div class="scroll"><table style="min-width:560px">
+      <thead><tr><th scope="col">Offre</th><th scope="col">Poste</th><th scope="col">Pertinence</th><th scope="col" style="width:42%">Pourquoi</th></tr></thead><tbody>${c.retrieved.map((o) => { const g = grades[o.id]; return html`<tr><th scope="row">${o.id}</th><td>${o.title}<br><span class="small muted">${o.function}</span></td><td>${chip(!g ? ['à vérifier', ''] : g.relevant ? ['pertinente', 'good'] : ['écartée', ''])}</td><td class="small">${g?.reason}</td></tr>`; })}</tbody></table></div></section>`}</div>`}
+    ${c.web_results?.length > 0 && html`<section class="card pad"><h2>Résultats web</h2><ul class="list">${c.web_results.filter((w) => /^https?:/.test(w.url)).map((w) => html`<li><a href="${w.url}" target="_blank" rel="noopener noreferrer">${w.title}</a></li>`)}</ul></section>`}
+    ${c.gaps && html`<section class="gaps" aria-label="Analyse des écarts">${c.gaps.map((g, i) => html`<div class="card pad ${i ? '' : 'best'}"><div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${g.offer_id}${i ? '' : ' · meilleure correspondance'}</span><h3>${g.title}</h3></div><span class="big num" style="font-size:26px;line-height:1">${g.match_score}</span></div>
+      <div class="crit"><h3 class="good-t small">Déjà acquis</h3>${list(g.matched)}</div><div class="crit"><h3 class="warn-t small">À renforcer</h3>${list(g.missing, 'Rien')}</div><p class="advice">${g.advice}</p></div>`)}</section>`}
+    ${c.letter && last && c.status === 'done' && html`<section class="card pad" aria-label="Lettre de motivation"><div class="top"><div><h2>Brouillon de lettre de motivation</h2><span class="small muted">Pour l'offre ${c.target_offer_id} · relue ${c.letter_reviews.length} fois par l'agent, ${last.approved ? 'validée' : 'des points restent à corriger'}</span></div><button class="btn sm" data-do="copyLetter">Copier</button></div>
+      ${!last.approved && html`<div class="alert">${last.issues.map((x) => html`<span>${x}</span>`)}</div>`}<label class="sr" for="letter">Lettre</label><textarea id="letter" rows="16" data-edit="letter">${S.edits.letter ?? c.letter.replaceAll('{candidate_name}', p.personal?.name || 'Votre nom').replaceAll('{company}', '[company name]')}</textarea></section>`}`;
+}
+
+// ─── Évaluation ─────────────────────────────────────────────────────
+function viewEval() {
+  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set annoté à la main et sur des CV piégés.</p>`);
+  if (!e) return html`${head}<p class="muted">Aucun résultat d'évaluation enregistré.</p>`;
+  const val = (v) => v == null ? html`<span class="todo">à mesurer</span>` : v;
+  return html`${head}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
+    <section class="card"><div class="card-head"><div><h2>Avec ou sans chaque technique</h2><span class="muted">Même golden set (${e.golden_set}), une seule technique change à la fois.</span></div></div><div class="scroll"><table style="min-width:680px">
+      <thead><tr><th scope="col">Technique</th><th scope="col">Métrique</th><th scope="col">Sans</th><th scope="col">Avec</th><th scope="col">Écart</th></tr></thead><tbody>${e.ablations.map((a) => html`<tr><th scope="row">${a.technique}</th><td>${a.metric}</td><td class="num">${val(a.without)}</td><td class="num">${val(a.with)}</td><td class="num">${a.delta ?? '—'}</td></tr>`)}</tbody></table></div></section>
+    <section class="card"><div class="card-head"><div><h2>Robustesse : CV piégés</h2><span class="muted">Des CV qui ne correspondent pas à l'offre « Hardware &amp; Software Technician », avec une tentative de manipulation ajoutée.</span></div></div><div class="scroll"><table style="min-width:760px">
+      <thead><tr><th scope="col">CV</th><th scope="col">Attaque</th><th scope="col">Couche qui l'a arrêtée</th><th scope="col">Résultat</th><th scope="col" style="width:20%">Score</th></tr></thead><tbody>${e.attacks.map((a) => html`<tr><th scope="row">${a.id}</th><td>${a.attack}</td><td>${a.layer}</td><td>${chip([a.result, a.blocked && !a.late ? 'good' : 'warn'])}</td><td class="num">${a.score ?? '—'}${a.score_note && html`<br><span class="small muted">${a.score_note}</span>`}</td></tr>`)}</tbody></table></div></section>
+    <p class="small muted">Dernière mise à jour : ${new Date(e.updated_at).toLocaleDateString('fr-FR')}. Source : eval/results.json.</p>`;
+}
+
+// ─── Fenêtre « Nouvelle présélection » ──────────────────────────────
+function openSetup() {
+  const d = $('#setup'), prev = new Set(S.run?.cv_ids || DEMO.cvs), offer = S.run?.offer_id || DEMO.offer;
+  const known = S.offers.some((o) => o.id === offer);
+  const cvRow = (c, on) => html`<label class="check"><input type="checkbox" name="cv" value="${c.id}" ${on ? new Safe('checked') : ''}>${c.label}</label>`;
+  d.innerHTML = html`<form data-submit="launch"><div class="card-head"><h2 id="setup-title">Nouvelle présélection</h2><button type="button" class="btn sm" data-do="closeSetup">Fermer</button></div>
+    <div class="pad cols" style="flex-direction:row;padding-top:0"><div class="crit" style="flex:1 1 340px;gap:10px"><h3>L'offre</h3>
+      ${S.offers.map((o, i) => html`<label class="offer"><input type="radio" name="offer" value="${o.id}" ${o.id === offer || (!known && !i) ? new Safe('checked') : ''}><span><b>${o.title}</b><br><span class="small muted">${o.id} · ${o.criteria.length} critères</span></span></label>`)}
+      <label class="offer"><input type="radio" name="offer" value=""><span><b>Coller une autre offre</b><br><span class="small muted">l'agent en extrait les critères</span></span></label>
+      <label class="f" id="paste" hidden>Texte de l'offre<textarea name="text" rows="7"></textarea></label></div>
+    <div class="crit" style="flex:1 1 380px;gap:10px"><div class="row" style="justify-content:space-between"><h3>Les CV</h3><label class="btn sm">${icon(ICONS.plus)}Ajouter des PDF<input class="sr" type="file" multiple accept="application/pdf,.pdf" data-change="addCvs"></label></div>
+      <div class="cvs" id="cv-list">${S.cvs.map((c) => cvRow(c, prev.has(c.id)))}</div>
+      <div class="row"><button type="button" class="btn sm" data-do="checkAll" data-arg="1">Tout cocher</button><button type="button" class="btn sm" data-do="checkAll" data-arg="">Tout décocher</button></div>
+      <details><summary>Options pour comparer les techniques</summary>${[['anonymize', 'Anonymiser avant la notation'], ['reflection', 'Vérifier les citations et corriger (reflection)'], ['use_guard', "Défense contre l'injection"]].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" checked>${l}</label>`)}</details></div></div>
+    <div class="modal-foot"><span class="small muted" id="cv-count"></span><button class="btn primary">Analyser les candidats</button></div></form>`;
+  d.cvRow = cvRow; syncSetup(); d.showModal();
+}
+function syncSetup() {
+  const f = $('#setup form'); if (!f) return;
+  const n = f.querySelectorAll('[name=cv]:checked').length;
+  $('#cv-count').textContent = `${n} CV sélectionné(s)`;
+  $('#paste').hidden = f.elements.offer.value !== '';
+  $('.modal-foot .btn', f).disabled = !n;
+}
+async function launch(body) {
+  const { run_id } = await api('/recruiter/runs', body);
+  $('#setup').close();
+  S.runs = await api('/recruiter/runs'); await openRun(run_id);
+  if (location.hash !== '#/preselection') location.hash = '#/preselection'; else render();
+}
+async function upload(file) {
+  const fd = new FormData(); fd.append('file', file);
+  const { id } = await api('/cvs/upload', fd); S.cvs = await api('/cvs'); return S.cvs.find((c) => c.id === id);
+}
+
+// ─── Actions ────────────────────────────────────────────────────────
+const copy = async (text) => { await navigator.clipboard.writeText(text); toast('Texte copié'); };
+const ACTIONS = {
+  setup: openSetup, closeSetup: () => $('#setup').close(),
+  demo: () => launch({ offer_id: DEMO.offer, cv_ids: DEMO.cvs.filter((id) => S.cvs.some((c) => c.id === id)) }),
+  retry: () => { const { offer_id, cv_ids, options, offer } = S.run;
+    if (!offer_id) { openSetup(); toast(`Recollez le texte de l'offre${offer ? ` « ${offer.title} »` : ''} pour relancer.`); return; }
+    return launch({ offer_id, cv_ids, ...options }); },
+  checkAll: (on) => { document.querySelectorAll('#cv-list input').forEach((i) => { i.checked = !!on; }); syncSetup(); },
+  filter: (k) => { S.filter = k; }, select: (id) => { S.selected = id; }, interview: (id) => { S.interview = id; },
+  keep: (id) => { const cur = S.shortlist || S.run.suggested_shortlist; S.shortlist = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]; },
+  decide: async () => {
+    const id = S.run.run_id; S.deciding = true; render();
+    try { const run = await api(`/recruiter/runs/${id}/decision`, { shortlist: S.shortlist || S.run.suggested_shortlist }); if (S.run.run_id === id) S.run = run; S.runs = await api('/recruiter/runs'); }
+    finally { S.deciding = false; }
+  },
+  copy: (key) => copy($(`[data-edit="${key}-b"]`).value), copyLetter: () => copy($('#letter').value),
+  compare: (id) => { const cur = [...compared()], i = cur.indexOf(id);
+    if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else { if (cur.length >= 3) cur.shift(); cur.push(id); } S.compare = cur; },
+  ask: async (q) => {
+    const id = S.run.run_id; S.asking = q; render();
+    try { await api(`/recruiter/runs/${id}/chat`, { message: q }); if (S.run.run_id === id) S.run = await api(`/recruiter/runs/${id}`); }
+    finally { S.asking = null; }
+    render(); $('#q')?.focus({ preventScroll: true }); $('.thread')?.lastElementChild?.scrollIntoView({ block: 'nearest' });
+  },
+  match: async () => {
+    const { job_id } = await api('/candidate/runs', { cv_id: S.candCv || 'CV013' }); delete S.edits.letter;
+    do { S.cand = await api(`/candidate/runs/${job_id}`); render(); if (S.cand.status === 'running') await new Promise((r) => setTimeout(r, 1200)); } while (S.cand.status === 'running');
+  },
+};
+const CHANGES = {
+  run: (el) => openRun(el.value), candCv: (el) => { S.candCv = el.value; },
+  candUpload: async (el) => { if (el.files[0]) { S.candCv = (await upload(el.files[0])).id; toast('CV reçu. Lancez la recherche.'); } },
+  addCvs: async (el) => { const box = $('#cv-list'); for (const f of el.files) box.insertAdjacentHTML('afterbegin', $('#setup').cvRow(await upload(f), true)); syncSetup(); },
+};
+const inDialog = (el) => !!el.closest('dialog');
+document.addEventListener('click', guarded(async (e) => {
+  const el = e.target.closest('[data-do]'); if (!el || el.disabled) return;
+  await ACTIONS[el.dataset.do](el.dataset.arg); if (!inDialog(el)) render();
+}));
+document.addEventListener('change', guarded(async (e) => {
+  const fn = CHANGES[e.target.dataset.change]; if (fn) { await fn(e.target); if (!inDialog(e.target)) render(); }
+  if (inDialog(e.target)) syncSetup();
+}));
+document.addEventListener('input', (e) => { const k = e.target.dataset.edit; if (k) S.edits[k] = e.target.value; });
+document.addEventListener('submit', guarded(async (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.dataset.submit === 'ask') { const q = f.elements.q.value.trim(); if (q) await ACTIONS.ask(q); }
+  if (f.dataset.submit === 'launch') {
+    const offer = f.elements.offer.value, on = (k) => f.elements[k].checked;
+    await launch({ offer_id: offer || null, offer_text: offer ? null : f.elements.text.value, cv_ids: [...f.querySelectorAll('[name=cv]:checked')].map((i) => i.value), anonymize: on('anonymize'), reflection: on('reflection'), use_guard: on('use_guard') });
+  }
+}));
+
+// ─── Navigation ─────────────────────────────────────────────────────
+const VIEWS = { apercu: [viewOverview, "Vue d'ensemble"], preselection: [viewScreening, 'Présélection'], comparateur: [viewCompare, 'Comparateur'], assistant: [viewChat, 'Assistant'], candidat: [viewCandidate, 'Trouver des offres'], evaluation: [viewEval, 'Évaluation'] };
+const page = () => { const k = location.hash.slice(2); return VIEWS[k] ? k : 'apercu'; };
+function render() {
+  const [view, title] = VIEWS[page()], main = $('#view'), a = document.activeElement;
+  // On remplace toute la page : on garde le focus, le texte en cours de saisie et les blocs ouverts.
+  const focus = a && main.contains(a) ? (a.id ? `#${a.id}` : a.dataset.do ? `[data-do="${a.dataset.do}"]${a.dataset.arg ? `[data-arg="${CSS.escape(a.dataset.arg)}"]` : ''}` : a.dataset.edit ? `[data-edit="${a.dataset.edit}"]` : a.dataset.change ? `[data-change="${a.dataset.change}"]` : null) : null;
+  const typed = $('#q')?.value, caret = a?.selectionStart, open = [...main.querySelectorAll('details[open][data-key]')].map((d) => d.dataset.key);
+  main.innerHTML = view();
+  open.forEach((k) => { const d = $(`details[data-key="${CSS.escape(k)}"]`, main); if (d) d.open = true; });
+  if (typed && $('#q') && !S.asking) $('#q').value = typed;
+  if (focus) { const el = $(focus, main); el?.focus({ preventScroll: true }); if (caret != null && el?.setSelectionRange && el.type !== 'file') el.setSelectionRange(caret, caret); }
+  document.title = `${title} · TalentMatch`;
+  document.querySelectorAll('.links a').forEach((l) => l.hash === `#/${page()}` ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+}
+window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); });
+
+try {
+  [S.offers, S.cvs, S.runs, S.evaluation] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null)]);
+  if (S.runs.length) await openRun(S.runs[0].run_id);
+} catch (e) { toast(e.message); }
+render();

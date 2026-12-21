@@ -1,0 +1,79 @@
+{
+  "personal": {
+    "name": "Ananya Iyer",
+    "email": "ananya.iyer@example.com",
+    "phone": "(555) 981-1188",
+    "location": "Chicago, IL",
+    "birth_year": 1996
+  },
+  "headline": "Sales",
+  "summary": "Account Manager with a strong focus on maximizing sales through systematic account management and building loyal customer relationships. Demonstrates consistent dedication, superior communication, and effective team collaboration to achieve both short‑term and long‑term sales goals.",
+  "total_years_experience": null,
+  "skills": [
+    "Attention to detail",
+    "Interpersonal communication",
+    "Oral communication",
+    "Creative problem solving",
+    "Customer relations",
+    "Customer service",
+    "Government",
+    "Innovation",
+    "Inspection",
+    "Leadership",
+    "Materials",
+    "Problem solving",
+    "Public safety",
+    "Public speaking",
+    "Quality",
+    "Safety",
+    "Sales",
+    "Supervision",
+    "Technician"
+  ],
+  "experiences": [
+    {
+      "title": "Sales",
+      "company": null,
+      "start": "September 2008",
+      "end": null,
+      "summary": "Implemented business‑building and relationship‑building strategies for assigned accounts, consistently meeting and exceeding productivity and accuracy expectations while recommending merchandise and informing customers about sales and promotions."
+    },
+    {
+      "title": "City Manager",
+      "company": null,
+      "start": "April 2008",
+      "end": "September 2008",
+      "summary": "Managed a team of 12 members, developing and monitoring programs to maximize customer satisfaction, handling hiring, training, and immediate resolution of negative feedback and complaints."
+    },
+    {
+      "title": "Senior Corporate Travel Consultant",
+      "company": null,
+      "start": "September 2017",
+      "end": "April 2008",
+      "summary": "Planned travel arrangements for 200 executives and staff, processed high volumes of communications, collected feedback to improve processes, and provided accurate information to address customer inquiries and build loyalty."
+    },
+    {
+      "title": "Passenger Service Agent",
+      "company": null,
+      "start": "January 1995",
+      "end": "September 2007",
+      "summary": "Delivered superior customer service, handled communications and emergency situations, managed time‑sensitive freight and hazardous materials, and completed FAA civil aviation security and de‑icing certifications."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Communications",
+      "field": null,
+      "institution": "West Virginia State University",
+      "year": "2002"
+    },
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "George Washington High School",
+      "year": null
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

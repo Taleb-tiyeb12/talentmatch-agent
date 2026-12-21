@@ -1,0 +1,96 @@
+{
+  "personal": {
+    "name": "Carlos Martinez",
+    "email": "carlos.martinez@example.com",
+    "phone": "(555) 256-3621",
+    "location": "San Diego, CA",
+    "birth_year": 1994
+  },
+  "headline": "Student Finance Consultant",
+  "summary": "Customer service oriented professional with over four years of experience in student finance, specializing in financial aid analysis, compliance, and account reconciliation. Skilled in communication, auditing, and regulatory compliance, with a strong focus on data accuracy and customer support.",
+  "total_years_experience": 19.0,
+  "skills": [
+    "academic",
+    "accounting",
+    "auditing",
+    "balance",
+    "billing",
+    "cash handling",
+    "credit",
+    "customer service",
+    "data entry",
+    "faxing",
+    "filing",
+    "financial",
+    "funds",
+    "home office",
+    "managing",
+    "Microsoft Office Suite",
+    "payroll",
+    "processes",
+    "progress",
+    "research",
+    "sales",
+    "scanning",
+    "scheduling",
+    "switchboard",
+    "teamwork",
+    "compliance",
+    "reconciliation"
+  ],
+  "experiences": [
+    {
+      "title": "Student Finance Consultant",
+      "company": null,
+      "start": "07/2014",
+      "end": "Current",
+      "summary": "Provided financial aid counseling, eligibility analysis, and compliance oversight for students, managing billing, reconciliation, and audit processes."
+    },
+    {
+      "title": "Financial Aid Reporting Analyst",
+      "company": null,
+      "start": "06/2013",
+      "end": "06/2014",
+      "summary": "Conducted research and analysis of student financial data, forecasting needs and refunding overpayments to ensure accurate financial aid distribution."
+    },
+    {
+      "title": "Financial Aid Officer/Student Accounts",
+      "company": null,
+      "start": "09/2009",
+      "end": "11/2012",
+      "summary": "Managed student financial aid files, performed eligibility analysis, and coordinated billing and audit activities to maintain accurate account balances."
+    },
+    {
+      "title": "Assistant Store Manager",
+      "company": null,
+      "start": "08/2007",
+      "end": "09/2009",
+      "summary": "Assisted in daily store operations, managed staff, handled cash, and ensured high-quality customer service."
+    },
+    {
+      "title": "Front Desk Receptionist",
+      "company": null,
+      "start": "01/2007",
+      "end": "08/2007",
+      "summary": "Managed front desk operations, including guest check-ins, switchboard duties, and cash reconciliation."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Arts",
+      "field": "Communications",
+      "institution": "Clark Atlanta University",
+      "year": "2006"
+    },
+    {
+      "degree": "Certificate",
+      "field": "Microsoft Office Suite",
+      "institution": "Atlanta Metropolitan College",
+      "year": "2015"
+    }
+  ],
+  "certifications": [
+    "Microsoft Office Suite Course Completion Certificate"
+  ],
+  "languages": []
+}

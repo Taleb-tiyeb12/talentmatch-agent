@@ -1,0 +1,81 @@
+{
+  "personal": {
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "phone": "(555) 924-6168",
+    "location": "San Diego, CA",
+    "birth_year": 1983
+  },
+  "headline": "Engineering Associate",
+  "summary": "Engineering Associate with over 8 years of experience designing, developing, maintaining, and testing electro‑mechanical systems. Experienced in product reliability, improvement, and new product development, leading cross‑functional projects and providing technical support to customers and suppliers.",
+  "total_years_experience": 19.0,
+  "skills": [
+    "Electro‑mechanical design",
+    "JMP",
+    "Visual Basic",
+    "Excel",
+    "Vision system programming",
+    "PowerPoint",
+    "Electronic computer systems",
+    "Visio",
+    "Engineering software",
+    "Six Sigma",
+    "Presentation",
+    "Process improvement",
+    "Electrical troubleshooting",
+    "Mechanical design",
+    "Wiring diagrams",
+    "CAD",
+    "Hardware",
+    "DC circuits",
+    "Drafting",
+    "Electronics",
+    "Engineering design",
+    "Inspection",
+    "PLC",
+    "Product improvement",
+    "Programming",
+    "Project management",
+    "Purchasing",
+    "Quality",
+    "Radiography",
+    "Reporting",
+    "Scheduling",
+    "Software testing",
+    "System integration",
+    "Triage",
+    "Validation"
+  ],
+  "experiences": [
+    {
+      "title": "Engineering Associate",
+      "company": null,
+      "start": "05/2008",
+      "end": "Current",
+      "summary": "Started as an instrument technician on the manufacturing floor, progressed to technical lead, and later took responsibility for product reliability, improvement, and new product development in the Digital Radiography department, including test protocol creation, execution, and reporting, as well as ESD implementation and supplier/customer collaboration."
+    },
+    {
+      "title": "Electrical Technician and Mechanist",
+      "company": null,
+      "start": "02/2007",
+      "end": "03/2008",
+      "summary": "Resolved part and assembly discrepancies, designed brackets and custom frameworks for automated machines, prepared specifications for material purchases, and debugged complex analog, digital, and RF circuits, including PLC troubleshooting on automated machinery at customer sites."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Associate of Applied Science",
+      "field": "electronics",
+      "institution": "SMCC",
+      "year": null
+    },
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "Sanford High School",
+      "year": "2007"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

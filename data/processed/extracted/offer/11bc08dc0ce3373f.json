@@ -1,0 +1,43 @@
+{
+  "title": "Junior Network Administrator",
+  "summary": "The Junior Network Administrator will manage Windows Server and Active Directory environments, handle TCP/IP networking and Cisco switch configuration, and provide first-line helpdesk support. The role also values ITIL certification and PowerShell scripting skills.",
+  "min_years_experience": 2.0,
+  "education_level": null,
+  "criteria": [
+    {
+      "name": "Windows Server & AD Administration",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "2+ years experience administering Windows Server and Active Directory."
+    },
+    {
+      "name": "TCP/IP Networking & Cisco Switches",
+      "category": "skill",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Proficiency with TCP/IP networking concepts and configuring Cisco switches."
+    },
+    {
+      "name": "Helpdesk Experience",
+      "category": "experience",
+      "importance": "must_have",
+      "weight": 5,
+      "description": "Experience providing first-line technical support in a helpdesk setting."
+    },
+    {
+      "name": "ITIL Certification",
+      "category": "education",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Holding an ITIL certification."
+    },
+    {
+      "name": "PowerShell Scripting",
+      "category": "skill",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "description": "Ability to write and maintain PowerShell scripts."
+    }
+  ]
+}

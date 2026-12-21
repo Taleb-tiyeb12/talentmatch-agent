@@ -7,6 +7,7 @@ Les modes `dense`, `hybrid` et `hybrid_rerank` sont comparés dans l'évaluation
 
 import json
 import re
+import threading
 from functools import lru_cache
 
 from .config import CHROMA_DIR, EMBEDDING_MODEL, PROCESSED_DIR, RERANKER_MODEL
@@ -14,6 +15,7 @@ from .extract import offer_to_text
 
 COLLECTION = "offers"
 RRF_K = 60
+_LOAD_LOCK = threading.Lock()
 
 
 def load_offers() -> list[dict]:
@@ -64,6 +66,14 @@ def offers_by_id() -> dict[str, dict]:
     return {o["id"]: o for o in load_offers()}
 
 
+def warm_up() -> None:
+    """Charge les modèles et l'index une seule fois (~40 s), même si plusieurs recherches arrivent ensemble."""
+    with _LOAD_LOCK:
+        _store()
+        _reranker()
+        _bm25()
+
+
 def dense_search(query: str, k: int = 20) -> list[str]:
     return [d.metadata["id"] for d in _store().similarity_search(query, k=k)]
 
@@ -92,6 +102,7 @@ def rerank(query: str, ids: list[str], top: int) -> list[tuple[str, float]]:
 
 def search_offers(query: str, top: int = 5, mode: str = "hybrid_rerank", candidates: int = 20) -> list[dict]:
     """Renvoie les `top` offres : [{id, title, function, score}]."""
+    warm_up()
     if mode == "dense":
         ranked = [(i, None) for i in dense_search(query, top)]
     elif mode == "bm25":

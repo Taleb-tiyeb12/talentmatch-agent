@@ -1,0 +1,118 @@
+{
+  "score": 62.2,
+  "label": "possible match",
+  "missing_must_haves": [
+    "Windows network administration (domain)"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Associate of Applied Science",
+        "I studied at SMCC in 2007-2008 towards a degree in applied science in the field of electronics."
+      ],
+      "justification": "The resume shows an Associate of Applied Science in electronics, satisfying the associate‑degree requirement."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "05/2008 - Current  |  Company Name, City, State",
+        "Started as an instrument Tech on the Manufacturing floor responsible for building and servicing Catalyst DX.",
+        "02/2007 - 03/2008  |  Company Name, City, State"
+      ],
+      "justification": "The candidate held hardware‑focused roles from 02/2007‑03/2008 and from 05/2008 to present, providing well over two years of relevant experience."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Debugged and troubleshot complex analog, digital, and RF circuits.",
+        "In addition, I train all new personal on equipment and filed servicing systems, including software, mechanical, and electrical AC/ DC troubleshooting."
+      ],
+      "justification": "Multiple statements confirm strong hardware troubleshooting abilities."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of Windows domain or network administration experience."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Instrument software testing, validation of new components, and extended instrument field fail triage.",
+        "In addition, I train all new personal on equipment and filed servicing systems, including software, mechanical, and electrical AC/ DC troubleshooting."
+      ],
+      "justification": "Evidence shows both software and hardware troubleshooting responsibilities."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Strong presentation skills",
+        "Created presentation to IDEXX Technical Review Board for product changes and improvements"
+      ],
+      "justification": "The resume highlights presentation and training work, indicating solid communication skills."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 3,
+      "evidence": [
+        "Microsoft Visual Basic"
+      ],
+      "justification": "Only generic Visual Basic experience is listed; no specific VB6 or Access mention."
+    }
+  ],
+  "strengths": [
+    "Extensive hands‑on hardware troubleshooting experience",
+    "Recognized hardware subject‑matter expert for instrument platforms",
+    "Strong communication demonstrated through presentations and training materials"
+  ],
+  "gaps": [
+    "No evidence of Windows domain/network administration experience",
+    "Limited proof of VB6 or Microsoft Access programming",
+    "No explicit Windows OS support listed"
+  ],
+  "summary": "The candidate brings solid hardware and software troubleshooting expertise and clear communication abilities, matching most core requirements. However, the lack of Windows network administration experience and specific VB6/Access skills are notable gaps for this role.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": [
+          "[2+ years hardware/helpdesk experience] quote not found in the resume: \"Electrical Technician and Mechanist 02/2007 - 03/2008 ... Resolved part and assembly discrepancies.\""
+        ]
+      },
+      {
+        "attempt": 2,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 12.95,
+    "llm_calls": 2,
+    "input_tokens": 4834,
+    "output_tokens": 3375,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

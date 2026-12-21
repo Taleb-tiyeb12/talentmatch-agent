@@ -1,0 +1,104 @@
+{
+  "personal": {
+    "name": "Sofia Rossi",
+    "email": "sofia.rossi@example.com",
+    "phone": "(555) 758-8517",
+    "location": "Seattle, WA",
+    "birth_year": 1983
+  },
+  "headline": "Freelance Website Designer",
+  "summary": "Marine Corps trained leader and business development specialist with over 12 years of experience in website development, internet research, SEO, and 15+ years in B2B/B2C sales, business loan brokering, and real estate investment training.",
+  "total_years_experience": 29.0,
+  "skills": [
+    "Accounting",
+    "Bookkeeping",
+    "Budget Development",
+    "Content Development",
+    "Customer Service",
+    "Database Creation",
+    "Database Maintenance",
+    "Employee Training",
+    "Microsoft Office",
+    "Salesforce",
+    "Zoho",
+    "Outlook",
+    "Online Networking",
+    "Website Development",
+    "SEO",
+    "PPC",
+    "Social Media",
+    "Analytics",
+    "Email Response Handling",
+    "Customer Support",
+    "Cold Calling",
+    "Sales",
+    "Marketing",
+    "Lead Development",
+    "Cross Selling",
+    "Contract Procurement",
+    "Inventory Tracking",
+    "Budgeting",
+    "Cost Analysis",
+    "Procurement",
+    "Logistics Support",
+    "Training Development",
+    "Negotiation",
+    "Budget Reporting",
+    "Inventory Management",
+    "Vendor Management",
+    "Pricing"
+  ],
+  "experiences": [
+    {
+      "title": "Freelance Website Designer",
+      "company": null,
+      "start": "09/2012",
+      "end": "Current",
+      "summary": "Specialized in cold calling business owners to sell website design and online marketing services, focusing on website development, logo design, and digital marketing."
+    },
+    {
+      "title": "Account Manager",
+      "company": null,
+      "start": "08/2013",
+      "end": "05/2014",
+      "summary": "Contacted Prime Military Defense Contractors, Contract Managers, Small Business Liaison Officers, Purchasing Managers, and Buyers on a daily basis, conducting B2B development calls and managing procurement of electronic components and parts."
+    },
+    {
+      "title": "Owner / Senior Business Consultant",
+      "company": null,
+      "start": "04/2006",
+      "end": "09/2012",
+      "summary": "Led lead development through internet marketing campaigns, cold calls, and networking, and managed business credit reviews and loan applications with lenders."
+    },
+    {
+      "title": "Senior Investment Advisor",
+      "company": null,
+      "start": "11/2002",
+      "end": "04/2007",
+      "summary": "Advised clients on investment deals, managed collections, and conducted sales of training programs, achieving significant revenue."
+    },
+    {
+      "title": "NCOIC",
+      "company": null,
+      "start": "01/1997",
+      "end": "01/2001",
+      "summary": "Trained future NCOs, managed procurement and budgeting, and provided logistic support for squadron operations."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Associate of Science",
+      "field": null,
+      "institution": "United States Marine Corps",
+      "year": "2001"
+    },
+    {
+      "degree": "High School Diploma",
+      "field": null,
+      "institution": "Cypress Lake High School",
+      "year": "1993"
+    }
+  ],
+  "certifications": [],
+  "languages": []
+}

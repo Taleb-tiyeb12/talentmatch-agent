@@ -25,7 +25,6 @@ pymupdf>=1.24.0
 fastapi>=0.115.0
 uvicorn>=0.30.0
 python-multipart>=0.0.9
-streamlit>=1.38.0
 fpdf2>=2.7.9
 
 # ─── Données & outils optionnels ─────────────────────────────────

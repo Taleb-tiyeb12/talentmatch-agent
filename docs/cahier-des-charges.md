@@ -147,7 +147,7 @@ flowchart LR
         LG --> WEB[Tavily]
     end
     G --> T
-    U --> UI[Streamlit] --> API
+    U --> UI[Interface web] --> API
     H --> API
     LG -.traces.-> LS[LangSmith]
 ```
@@ -204,8 +204,8 @@ flowchart TD
 | Vector store | **Chroma** + **BM25** (`rank_bm25`) + RRF + cross-encoder | Pipeline vu au TP 3 |
 | Lecture PDF | `pymupdf` / `pypdf` | Vu au TP 3 |
 | Base de données | **SQLite** | Simple, sans serveur |
-| API | **FastAPI** | Appelée par Streamlit **et** par n8n |
-| Interface | **Streamlit** | Comme l'app de référence du TP 3 |
+| API | **FastAPI** | Sert l'interface web et répond à n8n |
+| Interface | **HTML/CSS/JS** servi par FastAPI | Remplace le premier essai en Streamlit : respecte la maquette validée (`docs/maquette/`), sans étape de build |
 | Automatisation | **n8n** (Docker) + Gmail / Drive / Sheets / Slack ou Telegram | Comme le TP 4.b |
 | Recherche web | **Tavily** (optionnel) | Comme le TP 4.a |
 | Observabilité & évaluation | **LangSmith**, **RAGas** | Vu au TP 3 |
@@ -251,7 +251,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 
 ## 12. Livrables
 
-1. **Code source** (dépôt Git) : backend LangGraph + FastAPI, interface Streamlit, scripts d'évaluation.
+1. **Code source** (dépôt Git) : backend LangGraph + FastAPI, interface web, scripts d'évaluation.
 2. **Workflow n8n** exporté (`.json`) + `docker-compose.yml` + guide de configuration.
 3. **Notebook d'expérimentation** (prototypage des prompts, comparaisons de techniques).
 4. **Jeux de données** fictifs + golden set annoté.
@@ -267,7 +267,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 | **J1** | Dépôt + environnement ; téléchargement Kaggle ; sélection ; CV en PDF ; extraction JSON des CV et des offres (Pydantic) | Données prêtes, `parse_cv()` et `parse_offer()` fonctionnent |
 | **J2** | Anonymisation, notation avec citations, vérification (reflection), défense contre l'injection | Un CV est noté pour une offre, avec preuves vérifiées |
 | **J3** | Graphe LangGraph recruteur (routeur, parallélisation, agrégation, validation humaine) + index Chroma des offres + graphe candidat (hybride + rerank + écarts) | Les deux modes marchent en Python |
-| **J4** | FastAPI + Streamlit (Recruteur, Candidat, Chat) ; questions d'entretien et brouillons d'e-mails | Démo utilisable dans le navigateur |
+| **J4** | FastAPI + interface web (Recruteur, Candidat, Chat) ; questions d'entretien et brouillons d'e-mails | Démo utilisable dans le navigateur |
 | **J5** | Workflow n8n (Drive ou Gmail → API → Google Sheets → notification) | Une candidature est traitée automatiquement |
 | **J6** | Golden set + scripts d'évaluation (avec/sans reflection, avec/sans anonymisation, dense/hybride/rerank) | Tableau de résultats chiffrés |
 | **J7** | README, rapport court, vidéo de démo, nettoyage du dépôt | Dépôt prêt à rendre |

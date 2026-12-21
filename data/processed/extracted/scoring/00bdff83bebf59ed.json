@@ -1,0 +1,105 @@
+{
+  "score": 16.7,
+  "label": "weak match",
+  "missing_must_haves": [
+    "2+ years hardware/helpdesk experience",
+    "Hardware troubleshooting",
+    "Windows network administration (domain)",
+    "General software & hardware troubleshooting"
+  ],
+  "criteria": [
+    {
+      "criterion": "Associate Degree",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 8,
+      "evidence": [
+        "Associate of Science",
+        "Associates Degree with 2yrs credit towards Bachelors Degree"
+      ],
+      "justification": "The resume lists an Associate of Science degree, satisfying the associate‑degree requirement."
+    },
+    {
+      "criterion": "2+ years hardware/helpdesk experience",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No hardware support or help‑desk roles are mentioned."
+    },
+    {
+      "criterion": "Hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "The candidate provides no evidence of diagnosing or repairing hardware."
+    },
+    {
+      "criterion": "Windows network administration (domain)",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "No experience with Windows domains or network administration is described."
+    },
+    {
+      "criterion": "General software & hardware troubleshooting",
+      "importance": "must_have",
+      "weight": 5,
+      "score": 0,
+      "evidence": [],
+      "justification": "The resume lacks any reference to troubleshooting software or hardware problems."
+    },
+    {
+      "criterion": "Effective verbal and written communication",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 5,
+      "evidence": [
+        "Created and sent out mass marketing campaigns via email, social media, LinkedIn, and newsletter distribution.",
+        "Contacted Prime Military Defense Contractors, Contract Managers, Small Business Liaison Officers, Purchasing Managers, and Buyers on a daily basis."
+      ],
+      "justification": "Multiple examples show written and verbal communication with clients and partners, indicating solid but not specialized communication skills."
+    },
+    {
+      "criterion": "VB6 and MS Access programming",
+      "importance": "nice_to_have",
+      "weight": 1,
+      "score": 0,
+      "evidence": [],
+      "justification": "No mention of Visual Basic 6 or Microsoft Access programming."
+    }
+  ],
+  "strengths": [
+    "Associate degree in Science",
+    "Extensive sales and business‑development experience",
+    "Demonstrated strong written communication through marketing campaigns",
+    "Leadership and training experience from Marine Corps service"
+  ],
+  "gaps": [
+    "No hardware or help‑desk experience",
+    "No evidence of hardware troubleshooting",
+    "No Windows domain administration experience",
+    "No VB6 or MS Access programming experience"
+  ],
+  "summary": "The candidate meets the educational requirement but lacks the core technical experience needed for a hardware/help‑desk technician role. While communication and leadership strengths are evident, the resume does not demonstrate the required hardware, networking, or programming skills.",
+  "confidence": 0.9,
+  "verification": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "issues": []
+      }
+    ],
+    "final_corrections": []
+  },
+  "meta": {
+    "seconds": 3.16,
+    "llm_calls": 1,
+    "input_tokens": 2134,
+    "output_tokens": 1472,
+    "prompt_version": "scoring/v2",
+    "reflection": true
+  }
+}

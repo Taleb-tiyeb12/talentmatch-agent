@@ -8,7 +8,7 @@ Projet de fin de module *From LLMs to Agents* (IA générative). L'agent aide :
 
 Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
-> Projet en cours : l'agent, l'API et l'interface sont terminés. Restent l'automatisation n8n, l'évaluation et le rapport.
+> Projet en cours : l'agent, l'API, l'interface et l'automatisation n8n sont terminés. Restent l'évaluation et le rapport.
 
 ## Structure
 
@@ -63,6 +63,11 @@ et restent disponibles après un redémarrage.
 | Assistant | Poser des questions sur le lot à un agent ReAct qui choisit ses outils |
 | Trouver des offres | Mode candidat : offres adaptées à un CV, écarts, lettre de motivation relue par l'agent |
 | Évaluation | Résultats mesurés (`eval/results.json`) ; ce qui n'est pas encore mesuré est indiqué comme tel |
+
+## Automatisation n8n
+
+Un formulaire reçoit les candidatures, l'agent les note, n8n les trie et les inscrit dans un tableau de suivi.
+Installation et utilisation : [`n8n/README.md`](n8n/README.md).
 
 ## Stack
 

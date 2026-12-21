@@ -1,0 +1,571 @@
+{
+  "id": "talentmatchCandid",
+  "name": "TalentMatch - Réception des candidatures",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Déposer une candidature",
+        "formDescription": "Votre CV est analysé par un assistant automatique qui aide le recruteur. La décision est toujours prise par une personne.",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "offre",
+              "fieldLabel": "Poste",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "OF010 - Hardware & Software Technician"
+                  },
+                  {
+                    "option": "OF020 - Senior .NET Web Developer"
+                  },
+                  {
+                    "option": "OF003 - Digital Project Manager"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldName": "cv",
+              "fieldLabel": "CV (PDF)",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            },
+            {
+              "fieldName": "accord",
+              "fieldLabel": "Accord",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "J'accepte que mon CV soit analysé pour cette candidature"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "path": "candidature",
+          "buttonLabel": "Envoyer ma candidature",
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Merci, votre candidature est bien reçue. Le recruteur l'examinera et vous répondra."
+            }
+          }
+        }
+      },
+      "id": "89a02586-eb37-5fb6-b05b-d3d93b2190ea",
+      "name": "Formulaire de candidature",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "86976382-441a-5009-9c6e-8d044dc654f3"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Candidatures",
+        "columns": {
+          "column": [
+            {
+              "name": "recu_le",
+              "type": "string"
+            },
+            {
+              "name": "classement",
+              "type": "string"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            },
+            {
+              "name": "nom",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "profil",
+              "type": "string"
+            },
+            {
+              "name": "offre",
+              "type": "string"
+            },
+            {
+              "name": "cv_id",
+              "type": "string"
+            },
+            {
+              "name": "exigences_manquantes",
+              "type": "string"
+            },
+            {
+              "name": "points_forts",
+              "type": "string"
+            },
+            {
+              "name": "lacunes",
+              "type": "string"
+            },
+            {
+              "name": "resume",
+              "type": "string"
+            },
+            {
+              "name": "brouillon_accuse",
+              "type": "string"
+            },
+            {
+              "name": "decision",
+              "type": "string"
+            },
+            {
+              "name": "erreur",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "133a6267-4f90-579c-b866-b86567b85010",
+      "name": "Tableau de suivi (créé si absent)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const form = $('Formulaire de candidature').first();\nconst file = Object.values(form.binary ?? {})[0];\nif (!file) throw new Error('Aucun CV reçu');\nreturn [{ json: { offer_id: form.json.offre.split(' - ')[0], offre: form.json.offre }, binary: { cv: file } }];"
+      },
+      "id": "1961791a-c138-50bd-be1a-8b71e8753ae7",
+      "name": "Préparer la demande",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/screen",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "cv"
+            },
+            {
+              "parameterType": "formData",
+              "name": "offer_id",
+              "value": "={{ $json.offer_id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "f3436b5f-7025-556f-bbcc-4ebbb7404551",
+      "name": "Noter le CV (agent TalentMatch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d31b7ad7-777e-5121-96be-944a8edd1116",
+                    "leftValue": "={{ $json.suspicious }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "suspect"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "da3fd8d4-6d60-591c-8f46-f7eb0d3d131a",
+                    "leftValue": "={{ $json.score >= 50 }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "score >= 50"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "autres"
+        }
+      },
+      "id": "1f67146a-5b6f-50ba-9cee-2d910ba5c291",
+      "name": "Trier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        900,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8e0de5a4-b507-5cae-9dfe-3bbb716a5e0c",
+              "name": "classement",
+              "value": "CV suspect, à relire en entier",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "b4553e1a-9310-5ec0-a0ee-bd4c67dc03d6",
+      "name": "CV suspect",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2d17ebe-5196-5b32-99d6-37a5846fd5c4",
+              "name": "classement",
+              "value": "À examiner en priorité",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "94a62925-8d1a-5473-941c-4a5e53101533",
+      "name": "Prioritaire",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a27d0175-37b2-52aa-aad5-351d9b6f1aee",
+              "name": "classement",
+              "value": "À examiner",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "9e0b907f-862f-5047-bdf7-1c192033261a",
+      "name": "À examiner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0e91226-7766-5fa8-8bb8-c0976882ae04",
+              "name": "classement",
+              "value": "À retraiter (l'agent n'a pas répondu)",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0188e329-4246-512e-83b4-08a1fd7a95cd",
+      "name": "À retraiter",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Même texte pour tous : aucun refus ni score n'est communiqué au candidat.\nconst offre = $('Préparer la demande').first().json.offre;\nconst poste = offre.split(' - ').slice(1).join(' - ');\nreturn $input.all().map(({ json: r }) => ({ json: {\n  recu_le: $now.toFormat('yyyy-MM-dd HH:mm'),\n  classement: r.classement,\n  score: r.score ?? null,\n  nom: r.name ?? null,\n  email: r.email ?? null,\n  profil: r.headline ?? null,\n  offre,\n  cv_id: r.cv_id ?? null,\n  exigences_manquantes: r.missing_must_haves ?? null,\n  points_forts: r.strengths ?? null,\n  lacunes: r.gaps ?? null,\n  resume: r.summary ?? null,\n  brouillon_accuse: `Dear ${r.name || 'candidate'},\\n\\nThank you for applying for the ${poste} position. We have received your resume and a recruiter will review it.\\n\\nKind regards,\\nThe Recruitment Team`,\n  decision: 'à valider par le recruteur',\n  erreur: r.cv_id ? null : String(r.error?.message ?? r.error ?? 'erreur inconnue').slice(0, 300),\n} }));"
+      },
+      "id": "1b7976fa-f3e5-5582-a976-7724c010185d",
+      "name": "Préparer la ligne et l'accusé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Candidatures"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "437df1bf-8c20-5029-96bd-c523cc0be39f",
+      "name": "Inscrire dans le tableau",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1620,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "width": 600,
+        "height": 220,
+        "content": "## TalentMatch : réception des candidatures\n1. Le candidat dépose son CV dans le formulaire.\n2. L'agent le note (API FastAPI, `python app/api.py` doit tourner).\n3. La candidature est triée puis inscrite dans le tableau **Candidatures**.\n\nAucun e-mail n'est envoyé et aucun candidat n'est refusé : le recruteur décide."
+      },
+      "id": "925c3b90-7a4d-559c-a238-d7396e7871c4",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Formulaire de candidature": {
+      "main": [
+        [
+          {
+            "node": "Tableau de suivi (créé si absent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tableau de suivi (créé si absent)": {
+      "main": [
+        [
+          {
+            "node": "Préparer la demande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la demande": {
+      "main": [
+        [
+          {
+            "node": "Noter le CV (agent TalentMatch)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter le CV (agent TalentMatch)": {
+      "main": [
+        [
+          {
+            "node": "Trier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "À retraiter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trier": {
+      "main": [
+        [
+          {
+            "node": "CV suspect",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioritaire",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "À examiner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CV suspect": {
+      "main": [
+        [
+          {
+            "node": "Préparer la ligne et l'accusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioritaire": {
+      "main": [
+        [
+          {
+            "node": "Préparer la ligne et l'accusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "À examiner": {
+      "main": [
+        [
+          {
+            "node": "Préparer la ligne et l'accusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "À retraiter": {
+      "main": [
+        [
+          {
+            "node": "Préparer la ligne et l'accusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la ligne et l'accusé": {
+      "main": [
+        [
+          {
+            "node": "Inscrire dans le tableau",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Nouakchott"
+  },
+  "active": false,
+  "pinData": {}
+}

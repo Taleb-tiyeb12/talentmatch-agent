@@ -30,7 +30,7 @@ Sous-questions :
 1. Comment transformer un CV et une offre (PDF, texte libre) en données structurées comparables ?
 2. Comment produire un score **expliqué**, dont chaque argument est **cité depuis le CV** (zéro compétence inventée) ?
 3. Comment réduire les biais (anonymisation, test contrefactuel) ?
-4. Comment intégrer l'agent dans un flux réel (réception des candidatures par mail/Drive, suivi dans un tableur) ?
+4. Comment intégrer l'agent dans un flux réel (réception des candidatures par formulaire, suivi dans un tableau) ?
 5. Comment **mesurer** la qualité de l'agent par rapport à une évaluation humaine ?
 
 ## 3. Objectifs
@@ -47,7 +47,7 @@ Livrer un prototype fonctionnel d'agent de recrutement, avec une interface web, 
 | O3 | Zéro compétence inventée | ≥ 95 % des justifications retrouvées mot pour mot dans le CV (vérif. automatique) |
 | O4 | Équité | Écart de score ≤ 5 points/100 quand on change uniquement nom / genre / origine supposée |
 | O5 | Mode candidat : trouver les offres pertinentes | Hit@5 ≥ 0,8 et MRR ≥ 0,6 sur le golden set ; fidélité (RAGas faithfulness) ≥ 0,8 |
-| O6 | Automatiser la réception des candidatures (n8n) | Une nouvelle candidature est traitée et inscrite dans le tableur en < 2 min, sans action manuelle |
+| O6 | Automatiser la réception des candidatures (n8n) | Une nouvelle candidature est traitée et inscrite dans le tableau de suivi en < 2 min, sans action manuelle |
 | O7 | Temps de traitement | < 30 s par CV en moyenne |
 
 ## 4. Utilisateurs cibles
@@ -89,10 +89,10 @@ Livrer un prototype fonctionnel d'agent de recrutement, avec une interface web, 
 
 | ID | Fonctionnalité | Priorité |
 |---|---|---|
-| F16 | Surveiller une boîte Gmail (libellé « Candidatures ») ou un dossier Google Drive | Must |
+| F16 | Recevoir les candidatures par un **formulaire** n8n (offre, CV en PDF, accord du candidat) | Must |
 | F17 | Pour chaque nouveau CV : appeler l'API de l'agent (HTTP Request → FastAPI) | Must |
-| F18 | Écrire le résultat (score, résumé, points forts/faibles) dans un **Google Sheets** de suivi | Must |
-| F19 | Créer un **brouillon** d'accusé de réception dans Gmail + notifier le recruteur (Slack ou Telegram) | Should |
+| F18 | Écrire le résultat (score, résumé, points forts/faibles) dans un **tableau de suivi** (Data Table n8n) | Must |
+| F19 | Classer la candidature (prioritaire, à examiner, CV suspect, à retraiter) et préparer un **brouillon** d'accusé de réception | Should |
 | F20 | Récapitulatif quotidien des candidatures reçues (déclencheur planifié) | Could |
 
 ### 5.4 Hors périmètre
@@ -128,14 +128,13 @@ Livrer un prototype fonctionnel d'agent de recrutement, avec une interface web, 
 ```mermaid
 flowchart LR
     subgraph Sources
-        G[Gmail / Drive<br/>nouvelles candidatures]
+        G[Candidat<br/>nouvelle candidature]
         U[Recruteur / Candidat]
     end
     subgraph n8n
-        T[Trigger] --> H[HTTP Request]
-        H --> S[Google Sheets]
-        H --> D[Brouillon Gmail]
-        H --> N[Notification Slack/Telegram]
+        T[Formulaire] --> H[HTTP Request /screen]
+        H --> D[Tri + brouillon d'accusé]
+        D --> S[Tableau de suivi]
     end
     subgraph Backend Python
         API[FastAPI]
@@ -206,7 +205,7 @@ flowchart TD
 | Base de données | **SQLite** | Simple, sans serveur |
 | API | **FastAPI** | Sert l'interface web et répond à n8n |
 | Interface | **HTML/CSS/JS** servi par FastAPI | Remplace le premier essai en Streamlit : respecte la maquette validée (`docs/maquette/`), sans étape de build |
-| Automatisation | **n8n** (Docker) + Gmail / Drive / Sheets / Slack ou Telegram | Comme le TP 4.b |
+| Automatisation | **n8n** (Docker) : formulaire + Data Table | Comme le TP 4.b, sans service externe ni compte à créer |
 | Recherche web | **Tavily** (optionnel) | Comme le TP 4.a |
 | Observabilité & évaluation | **LangSmith**, **RAGas** | Vu au TP 3 |
 
@@ -268,11 +267,11 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 | **J2** | Anonymisation, notation avec citations, vérification (reflection), défense contre l'injection | Un CV est noté pour une offre, avec preuves vérifiées |
 | **J3** | Graphe LangGraph recruteur (routeur, parallélisation, agrégation, validation humaine) + index Chroma des offres + graphe candidat (hybride + rerank + écarts) | Les deux modes marchent en Python |
 | **J4** | FastAPI + interface web (Recruteur, Candidat, Chat) ; questions d'entretien et brouillons d'e-mails | Démo utilisable dans le navigateur |
-| **J5** | Workflow n8n (Drive ou Gmail → API → Google Sheets → notification) | Une candidature est traitée automatiquement |
+| **J5** | Workflow n8n (formulaire → API → tri → tableau de suivi) | Une candidature est traitée automatiquement |
 | **J6** | Golden set + scripts d'évaluation (avec/sans reflection, avec/sans anonymisation, dense/hybride/rerank) | Tableau de résultats chiffrés |
 | **J7** | README, rapport court, vidéo de démo, nettoyage du dépôt | Dépôt prêt à rendre |
 
-**Si le temps manque, on retire dans cet ordre :** F11 et F15 (web) → F20 → F10 (chat) → F14 (lettre) → la partie Gmail de n8n (on garde Drive → Sheets).
+**Si le temps manque, on retire dans cet ordre :** F11 et F15 (web) → F20 → F10 (chat) → F14 (lettre).
 
 ## 14. Risques et parades
 
@@ -282,7 +281,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 | Hallucinations dans les justifications | Perte de confiance | Citations obligatoires + vérification automatique (reflection) |
 | Biais du LLM | Problème éthique | Anonymisation + test contrefactuel + décision humaine |
 | PDF mal lus (colonnes, tableaux) | Extraction fausse | Deux lecteurs PDF, nettoyage du texte, CV de test variés |
-| Configuration OAuth Google longue (n8n) | Retard | La commencer tôt (guide du TP 4.b) ; alternative Telegram / webhook simple |
+| Configuration OAuth Google longue (n8n) | Retard | Évitée : le formulaire et le tableau de n8n remplacent Gmail et Google Sheets |
 | Golden set trop petit | Métriques peu fiables | Assumer et le dire dans les limites ; viser au moins 30 paires offre-CV annotées |
 | **Quota Groq gratuit : 100 requêtes par jour et par modèle**, 8 000 tokens/min | Agent bloqué en cours de démo | Un seul appel LLM pour noter tous les critères d'un CV ; vérification des citations en Python (le LLM n'est rappelé qu'en cas d'échec) ; cache des résultats ; répartition entre `gpt-oss-120b` et `gpt-oss-20b` ; fournisseur de secours |
 | Délai d'une semaine | Projet incomplet | Ordre de priorité strict (section 13) ; démo bout en bout dès J4 |

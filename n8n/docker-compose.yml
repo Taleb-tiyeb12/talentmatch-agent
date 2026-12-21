@@ -1,0 +1,21 @@
+# n8n en local pour TalentMatch. Lancer depuis la racine du projet :
+#   docker compose -f n8n/docker-compose.yml up -d
+name: talentmatch
+services:
+  n8n:
+    image: n8nio/n8n:3.6.8        # version figée : le workflow a été testé avec elle
+    container_name: talentmatch-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"           # accessible depuis ce PC uniquement
+    environment:
+      GENERIC_TIMEZONE: Africa/Nouakchott
+      TZ: Africa/Nouakchott
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n        # compte, workflow et tableau des candidatures
+      - ./workflows:/workflows:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # l'API tourne sur le PC, hors de Docker
+volumes:
+  n8n_data:

@@ -13,14 +13,15 @@ from pathlib import Path
 import uvicorn
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from langgraph.types import Command  # noqa: E402
 
-from talentmatch.config import DATA_DIR, PROCESSED_DIR  # noqa: E402
+from talentmatch.config import DATA_DIR, GOLDEN_DIR, PROCESSED_DIR  # noqa: E402
 from talentmatch.extract import offer_to_text, parse_offer  # noqa: E402
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
@@ -113,6 +114,15 @@ def offer_detail(offer_id: str):
 @app.get("/cvs")
 def list_cvs():
     return list(cv_catalog().values())
+
+
+@app.get("/cvs/{cv_id}/pdf")
+def cv_pdf(cv_id: str):
+    cv = cv_catalog().get(cv_id)
+    if not cv:
+        raise HTTPException(404, "CV inconnu")
+    return FileResponse(cv["path"], media_type="application/pdf", content_disposition_type="inline",
+                        filename=f"{cv_id}.pdf")
 
 
 @app.post("/cvs/upload")
@@ -333,6 +343,47 @@ def evaluation():
     if not EVAL_FILE.exists():
         raise HTTPException(404, "Aucun résultat d'évaluation")
     return json.loads(EVAL_FILE.read_text(encoding="utf-8"))
+
+
+# ─── Annotation humaine du golden set ───────────────────────────────
+TASKS_FILE = GOLDEN_DIR / "tasks.json"
+ANNOTATIONS_FILE = GOLDEN_DIR / "annotations.json"
+ANNOTATIONS_LOCK = threading.Lock()
+
+
+def _golden(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+@app.get("/golden")
+def golden():
+    """Tâches d'annotation et réponses déjà données. Aucun score de l'agent n'est renvoyé."""
+    offers = offers_by_id()
+    wanted = {i for t in _golden(TASKS_FILE, []) for i in t.get("offer_ids", [t.get("offer_id")])}
+    return {"tasks": _golden(TASKS_FILE, []), "annotations": _golden(ANNOTATIONS_FILE, {}),
+            "offers": {i: {"title": offers[i]["title"], "text": offer_to_text(offers[i])} for i in wanted}}
+
+
+class Annotation(BaseModel):
+    task_id: str
+    grade: int | None = Field(None, ge=0, le=4)   # tâche « screen » : adéquation du CV
+    relevant: list[str] | None = None             # tâche « search » : offres pertinentes
+
+
+@app.post("/golden/annotations")
+def annotate(a: Annotation):
+    task = next((t for t in _golden(TASKS_FILE, []) if t["id"] == a.task_id), None)
+    if not task:
+        raise HTTPException(404, "Tâche inconnue")
+    if task["type"] == "screen" and a.grade is None or task["type"] == "search" and a.relevant is None:
+        raise HTTPException(400, "Réponse incomplète")
+    if task["type"] == "search" and not set(a.relevant) <= set(task["offer_ids"]):
+        raise HTTPException(400, "Offre hors de la tâche")
+    with ANNOTATIONS_LOCK:
+        done = _golden(ANNOTATIONS_FILE, {})
+        done[a.task_id] = a.grade if task["type"] == "screen" else sorted(a.relevant)
+        ANNOTATIONS_FILE.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+    return done
 
 
 # ─── Point d'entrée pour n8n : un CV reçu → une évaluation ──────────

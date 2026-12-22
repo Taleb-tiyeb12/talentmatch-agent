@@ -1,0 +1,289 @@
+[
+ {
+  "id": "screen/OF020/CV016",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV016"
+ },
+ {
+  "id": "screen/OF020/CV025",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV025"
+ },
+ {
+  "id": "screen/OF020/CV013",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV013"
+ },
+ {
+  "id": "screen/OF020/CV011",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV011"
+ },
+ {
+  "id": "screen/OF020/CV030",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV030"
+ },
+ {
+  "id": "screen/OF020/CV023",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV023"
+ },
+ {
+  "id": "screen/OF020/CV010",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV010"
+ },
+ {
+  "id": "screen/OF020/CV004",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV004"
+ },
+ {
+  "id": "screen/OF020/CV017",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV017"
+ },
+ {
+  "id": "screen/OF020/CV008",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV008"
+ },
+ {
+  "id": "screen/OF020/CV009",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV009"
+ },
+ {
+  "id": "screen/OF020/CV022",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV022"
+ },
+ {
+  "id": "screen/OF020/CV001",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV001"
+ },
+ {
+  "id": "screen/OF020/CV003",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV003"
+ },
+ {
+  "id": "screen/OF020/CV021",
+  "type": "screen",
+  "offer_id": "OF020",
+  "cv_id": "CV021"
+ },
+ {
+  "id": "screen/OF010/CV005",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV005"
+ },
+ {
+  "id": "screen/OF010/CV024",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV024"
+ },
+ {
+  "id": "screen/OF010/CV017",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV017"
+ },
+ {
+  "id": "screen/OF010/CV012",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV012"
+ },
+ {
+  "id": "screen/OF010/CV007",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV007"
+ },
+ {
+  "id": "screen/OF010/CV010",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV010"
+ },
+ {
+  "id": "screen/OF010/CV009",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV009"
+ },
+ {
+  "id": "screen/OF010/CV018",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV018"
+ },
+ {
+  "id": "screen/OF010/CV027",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV027"
+ },
+ {
+  "id": "screen/OF010/CV014",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV014"
+ },
+ {
+  "id": "screen/OF010/CV019",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV019"
+ },
+ {
+  "id": "screen/OF010/CV006",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV006"
+ },
+ {
+  "id": "screen/OF010/CV002",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV002"
+ },
+ {
+  "id": "screen/OF010/CV029",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV029"
+ },
+ {
+  "id": "screen/OF010/CV001",
+  "type": "screen",
+  "offer_id": "OF010",
+  "cv_id": "CV001"
+ },
+ {
+  "id": "search/CV005",
+  "type": "search",
+  "cv_id": "CV005",
+  "offer_ids": [
+   "OF107",
+   "OF043",
+   "OF033",
+   "OF022",
+   "OF027",
+   "OF010",
+   "OF036",
+   "OF005",
+   "OF031",
+   "OF117"
+  ]
+ },
+ {
+  "id": "search/CV013",
+  "type": "search",
+  "cv_id": "CV013",
+  "offer_ids": [
+   "OF042",
+   "OF078",
+   "OF020",
+   "OF040",
+   "OF019",
+   "OF025",
+   "OF050",
+   "OF034"
+  ]
+ },
+ {
+  "id": "search/CV020",
+  "type": "search",
+  "cv_id": "CV020",
+  "offer_ids": [
+   "OF041",
+   "OF055",
+   "OF029",
+   "OF059",
+   "OF071",
+   "OF051",
+   "OF096",
+   "OF018",
+   "OF052",
+   "OF140",
+   "OF054"
+  ]
+ },
+ {
+  "id": "search/CV022",
+  "type": "search",
+  "cv_id": "CV022",
+  "offer_ids": [
+   "OF081",
+   "OF136",
+   "OF094",
+   "OF042",
+   "OF092",
+   "OF030",
+   "OF138",
+   "OF086",
+   "OF090",
+   "OF098",
+   "OF105",
+   "OF087",
+   "OF095"
+  ]
+ },
+ {
+  "id": "search/CV026",
+  "type": "search",
+  "cv_id": "CV026",
+  "offer_ids": [
+   "OF004",
+   "OF139",
+   "OF141",
+   "OF144",
+   "OF143",
+   "OF145",
+   "OF132",
+   "OF142",
+   "OF005",
+   "OF137"
+  ]
+ },
+ {
+  "id": "search/CV029",
+  "type": "search",
+  "cv_id": "CV029",
+  "offer_ids": [
+   "OF107",
+   "OF004",
+   "OF132",
+   "OF121",
+   "OF105",
+   "OF120",
+   "OF123",
+   "OF149",
+   "OF021",
+   "OF018",
+   "OF079",
+   "OF125",
+   "OF042"
+  ]
+ }
+]

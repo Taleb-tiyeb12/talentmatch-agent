@@ -8,6 +8,7 @@ Quotas Groq gratuits (par modèle) : 8 000 tokens/minute, 100 requêtes/jour, 20
 
 import hashlib
 import json
+import os
 import time
 from collections.abc import Callable
 from typing import Any
@@ -31,7 +32,10 @@ def invoke_resilient(run: Callable[[Any], Any], fast: bool) -> tuple[Any, bool]:
     Renvoie (résultat, modèle_rapide_utilisé)."""
     last_error: Exception | None = None
     exhausted: set[bool] = set()
-    for use_fast in (fast, fast, not fast, not fast):
+    models = (fast, fast, not fast, not fast)
+    if os.getenv("TALENTMATCH_NO_FALLBACK") == "1":   # évaluation : ne pas mélanger deux modèles
+        models = (fast, fast)
+    for use_fast in models:
         if use_fast in exhausted:
             continue
         for _ in range(3):  # attentes successives si la limite par minute est atteinte

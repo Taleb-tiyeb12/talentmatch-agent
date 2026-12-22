@@ -14,7 +14,7 @@ import re
 import time
 
 from . import prompts
-from .config import cache_file
+from .config import LLM_MODEL, LLM_MODEL_FAST, cache_file
 from .llm import invoke_resilient
 from .schemas import CVEvaluation, OfferCriteria
 
@@ -117,6 +117,7 @@ def score_cv(cv_text: str, offer: OfferCriteria, reflection: bool = True, use_ca
     t0 = time.perf_counter()
     tokens = {"input": 0, "output": 0}
     history = []
+    models: set[str] = set()
 
     def call(prompt, extra=None):
         def run(llm):
@@ -125,7 +126,8 @@ def score_cv(cv_text: str, offer: OfferCriteria, reflection: bool = True, use_ca
             if out.get("parsing_error") or out.get("parsed") is None:
                 raise ValueError(f"Sortie LLM invalide : {out.get('parsing_error')}")
             return out
-        out, _ = invoke_resilient(run, fast=False)
+        out, used_fast = invoke_resilient(run, fast=False)
+        models.add(LLM_MODEL_FAST if used_fast else LLM_MODEL)
         usage = out["raw"].usage_metadata or {}
         tokens["input"] += usage.get("input_tokens", 0)
         tokens["output"] += usage.get("output_tokens", 0)
@@ -156,8 +158,9 @@ def score_cv(cv_text: str, offer: OfferCriteria, reflection: bool = True, use_ca
         "verification": {"attempts": history, "final_corrections": corrections},
         "meta": {"seconds": round(time.perf_counter() - t0, 2), "llm_calls": len(history),
                  "input_tokens": tokens["input"], "output_tokens": tokens["output"],
-                 "prompt_version": prompts.SCORING_VERSION, "reflection": reflection},
+                 "models": sorted(models), "prompt_version": prompts.SCORING_VERSION, "reflection": reflection},
     }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if use_cache:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return {**result, "cached": False}

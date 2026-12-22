@@ -254,9 +254,44 @@ function viewCandidate() {
       ${!last.approved && html`<div class="alert">${last.issues.map((x) => html`<span>${x}</span>`)}</div>`}<label class="sr" for="letter">Lettre</label><textarea id="letter" rows="16" data-edit="letter">${S.edits.letter ?? c.letter.replaceAll('{candidate_name}', p.personal?.name || 'Votre nom').replaceAll('{company}', '[company name]')}</textarea></section>`}`;
 }
 
+// ─── Annotation du golden set ───────────────────────────────────────
+const GRADES = ['Pas du tout adapté', 'Peu adapté', 'Moyennement adapté', 'Bien adapté', 'Très bien adapté'];
+const isDone = (t) => S.golden.annotations[t.id] !== undefined;
+function viewAnnotate() {
+  const G = S.golden, head = (extra, right) => top('Évaluation · votre avis', 'Annotation du golden set', extra, right);
+  if (!G?.tasks.length) return html`${head()}<p class="muted">Aucune tâche préparée. Lancez « python eval/build_tasks.py ».</p>`;
+  const i = S.task ?? Math.max(0, G.tasks.findIndex((t) => !isDone(t))), t = G.tasks[i], n = G.tasks.filter(isDone).length, all = n === G.tasks.length;
+  const pdf = html`<section class="card" style="flex:1 1 460px"><div class="card-head"><h2>${t.cv_id}</h2><a class="btn sm" href="/cvs/${t.cv_id}/pdf" target="_blank" rel="noopener">Ouvrir en grand</a></div><iframe class="pdf" title="CV ${t.cv_id}" src="/cvs/${t.cv_id}/pdf#toolbar=0&view=FitH"></iframe></section>`;
+  const nav = html`<div class="row" style="justify-content:space-between"><button class="btn sm" data-do="task" data-arg="${i - 1}" ${i ? '' : new Safe('disabled')}>Précédent</button><button class="btn sm" data-do="task" data-arg="${i + 1}" ${i < G.tasks.length - 1 ? '' : new Safe('disabled')}>${isDone(t) ? 'Suivant' : 'Passer'}</button></div>`;
+  let question;
+  if (t.type === 'screen') {
+    const o = G.offers[t.offer_id], mine = G.annotations[t.id];
+    question = html`<section class="card pad" style="flex:1 1 420px"><div><span class="eyebrow">Offre ${t.offer_id}</span><h2>${o.title}</h2></div>
+      <h3>Ce candidat convient-il à cette offre ?</h3><div class="grades" role="group" aria-label="Votre note">${GRADES.map((g, k) => html`<button class="person" data-do="grade" data-arg="${k}" aria-pressed="${mine === k}"><b class="num">${k}</b> ${g}</button>`)}</div>
+      <p class="small muted">Vous pouvez aussi taper 0 à 4 au clavier. Jugez seulement les compétences et l'expérience, pas le nom ni l'âge.</p>${nav}
+      <details open data-key="offer"><summary>Texte de l'offre</summary><p class="offer-text">${o.text}</p></details></section>`;
+  } else {
+    const chosen = S.relevant ?? G.annotations[t.id] ?? [];
+    question = html`<section class="card pad" style="flex:1 1 420px"><div><span class="eyebrow">Recherche d'offres</span><h2>Quelles offres valent le coup pour ce candidat ?</h2></div>
+      <p class="small muted">Cochez les offres auxquelles cette personne pourrait raisonnablement postuler. Vous pouvez n'en cocher aucune.</p>
+      <div>${t.offer_ids.map((id) => html`<div class="offer-row"><label class="check"><input type="checkbox" data-change="relevant" value="${id}" ${chosen.includes(id) ? new Safe('checked') : ''}><b>${G.offers[id].title}</b></label><details data-key="${id}"><summary class="small">Lire</summary><p class="offer-text">${G.offers[id].text}</p></details></div>`)}</div>
+      <button class="btn primary" data-do="saveSearch">Enregistrer et continuer</button>${nav}</section>`;
+  }
+  return html`${head(html`<p>${all ? 'Tout est annoté, merci. Vous pouvez encore corriger vos réponses.' : "Votre avis sert de référence pour mesurer l'agent. Ses notes ne sont pas affichées, pour ne pas vous influencer."}</p>`, html`<span class="tag num">Tâche ${i + 1} sur ${G.tasks.length} · ${n} faite(s)</span>`)}
+    ${bar(100 * n / G.tasks.length)}<div class="cols">${question}${pdf}</div>`;
+}
+async function saveAnnotation(body) {
+  const i = S.golden.tasks.findIndex((t) => t.id === body.task_id);
+  S.golden.annotations = await api('/golden/annotations', body); S.relevant = null;
+  const next = S.golden.tasks.findIndex((t, k) => k > i && !isDone(t)), any = S.golden.tasks.findIndex((t) => !isDone(t));
+  S.task = next >= 0 ? next : any >= 0 ? any : i;
+}
+const currentTask = () => S.golden.tasks[S.task ?? Math.max(0, S.golden.tasks.findIndex((t) => !isDone(t)))];
+
 // ─── Évaluation ─────────────────────────────────────────────────────
 function viewEval() {
-  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set annoté à la main et sur des CV piégés.</p>`);
+  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set annoté à la main et sur des CV piégés.</p>`,
+    html`<a class="btn primary" href="#/annotation">Annoter le golden set</a>`);
   if (!e) return html`${head}<p class="muted">Aucun résultat d'évaluation enregistré.</p>`;
   const val = (v) => v == null ? html`<span class="todo">à mesurer</span>` : v;
   return html`${head}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
@@ -305,6 +340,8 @@ async function upload(file) {
 // ─── Actions ────────────────────────────────────────────────────────
 const copy = async (text) => { await navigator.clipboard.writeText(text); toast('Texte copié'); };
 const ACTIONS = {
+  task: (i) => { S.task = +i; S.relevant = null; }, grade: (k) => saveAnnotation({ task_id: currentTask().id, grade: +k }),
+  saveSearch: () => saveAnnotation({ task_id: currentTask().id, relevant: [...document.querySelectorAll('[data-change=relevant]:checked')].map((x) => x.value) }),
   setup: openSetup, closeSetup: () => $('#setup').close(),
   demo: () => launch({ offer_id: DEMO.offer, cv_ids: DEMO.cvs.filter((id) => S.cvs.some((c) => c.id === id)) }),
   retry: () => { const { offer_id, cv_ids, options, offer } = S.run;
@@ -333,17 +370,22 @@ const ACTIONS = {
   },
 };
 const CHANGES = {
+  relevant: () => { S.relevant = [...document.querySelectorAll('[data-change=relevant]:checked')].map((x) => x.value); return false; },
   run: (el) => openRun(el.value), candCv: (el) => { S.candCv = el.value; },
   candUpload: async (el) => { if (el.files[0]) { S.candCv = (await upload(el.files[0])).id; toast('CV reçu. Lancez la recherche.'); } },
   addCvs: async (el) => { const box = $('#cv-list'); for (const f of el.files) box.insertAdjacentHTML('afterbegin', $('#setup').cvRow(await upload(f), true)); syncSetup(); },
 };
+document.addEventListener('keydown', guarded(async (e) => {
+  if (page() !== 'annotation' || !/^[0-4]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || currentTask()?.type !== 'screen') return;
+  await ACTIONS.grade(e.key); render();
+}));
 const inDialog = (el) => !!el.closest('dialog');
 document.addEventListener('click', guarded(async (e) => {
   const el = e.target.closest('[data-do]'); if (!el || el.disabled) return;
   await ACTIONS[el.dataset.do](el.dataset.arg); if (!inDialog(el)) render();
 }));
 document.addEventListener('change', guarded(async (e) => {
-  const fn = CHANGES[e.target.dataset.change]; if (fn) { await fn(e.target); if (!inDialog(e.target)) render(); }
+  const fn = CHANGES[e.target.dataset.change]; if (fn) { const r = await fn(e.target); if (r !== false && !inDialog(e.target)) render(); }
   if (inDialog(e.target)) syncSetup();
 }));
 document.addEventListener('input', (e) => { const k = e.target.dataset.edit; if (k) S.edits[k] = e.target.value; });
@@ -357,24 +399,28 @@ document.addEventListener('submit', guarded(async (e) => {
 }));
 
 // ─── Navigation ─────────────────────────────────────────────────────
-const VIEWS = { apercu: [viewOverview, "Vue d'ensemble"], preselection: [viewScreening, 'Présélection'], comparateur: [viewCompare, 'Comparateur'], assistant: [viewChat, 'Assistant'], candidat: [viewCandidate, 'Trouver des offres'], evaluation: [viewEval, 'Évaluation'] };
+const VIEWS = { apercu: [viewOverview, "Vue d'ensemble"], preselection: [viewScreening, 'Présélection'], comparateur: [viewCompare, 'Comparateur'], assistant: [viewChat, 'Assistant'], candidat: [viewCandidate, 'Trouver des offres'], evaluation: [viewEval, 'Évaluation'], annotation: [viewAnnotate, 'Annotation'] };
 const page = () => { const k = location.hash.slice(2); return VIEWS[k] ? k : 'apercu'; };
 function render() {
   const [view, title] = VIEWS[page()], main = $('#view'), a = document.activeElement;
   // On remplace toute la page : on garde le focus, le texte en cours de saisie et les blocs ouverts.
   const focus = a && main.contains(a) ? (a.id ? `#${a.id}` : a.dataset.do ? `[data-do="${a.dataset.do}"]${a.dataset.arg ? `[data-arg="${CSS.escape(a.dataset.arg)}"]` : ''}` : a.dataset.edit ? `[data-edit="${a.dataset.edit}"]` : a.dataset.change ? `[data-change="${a.dataset.change}"]` : null) : null;
   const typed = $('#q')?.value, caret = a?.selectionStart, open = [...main.querySelectorAll('details[open][data-key]')].map((d) => d.dataset.key);
+  // Annotation : on remonte en haut de page quand on passe à un autre CV.
+  const pdf = $('iframe.pdf', main);
   main.innerHTML = view();
+  const next = $('iframe.pdf', main);
+  if (pdf && next && pdf.src !== next.src) scrollTo(0, 0);
   open.forEach((k) => { const d = $(`details[data-key="${CSS.escape(k)}"]`, main); if (d) d.open = true; });
   if (typed && $('#q') && !S.asking) $('#q').value = typed;
   if (focus) { const el = $(focus, main); el?.focus({ preventScroll: true }); if (caret != null && el?.setSelectionRange && el.type !== 'file') el.setSelectionRange(caret, caret); }
   document.title = `${title} · TalentMatch`;
-  document.querySelectorAll('.links a').forEach((l) => l.hash === `#/${page()}` ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+  document.querySelectorAll('.links a').forEach((l) => l.hash === `#/${page() === 'annotation' ? 'evaluation' : page()}` ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
 }
 window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); });
 
 try {
-  [S.offers, S.cvs, S.runs, S.evaluation] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null)]);
+  [S.offers, S.cvs, S.runs, S.evaluation, S.golden] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null), api('/golden').catch(() => null)]);
   if (S.runs.length) await openRun(S.runs[0].run_id);
 } catch (e) { toast(e.message); }
 render();

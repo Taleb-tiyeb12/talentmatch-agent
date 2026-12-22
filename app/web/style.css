@@ -136,6 +136,12 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; } .gaps .best { border-color: var(--accent); }
 .advice { padding: 10px 12px; border-radius: 8px; background: #F8FAFC; font-size: 12px; color: var(--ink-2); }
 
+/* Annotation */
+.pdf { display: block; width: 100%; height: min(980px, calc(100vh - 150px)); border: 0; border-top: 1px solid var(--line); }
+.grades { display: flex; flex-direction: column; gap: 8px; } .grades .person { text-align: left; min-height: 44px; } .grades .person b { margin-right: 8px; }
+.offer-text { white-space: pre-line; font-size: 13px; max-width: 70ch; overflow-wrap: anywhere; } details[open] > .offer-text { padding-top: 6px; }
+.offer-row { border-bottom: 1px solid var(--line-2); padding-block: 4px; } .offer-row details { padding-left: 38px; }
+
 /* Fenêtre de lancement */
 dialog { border: 0; border-radius: 14px; padding: 0; width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 32px); color: inherit; }
 dialog::backdrop { background: rgb(14 23 38 / .55); }

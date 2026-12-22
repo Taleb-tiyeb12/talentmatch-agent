@@ -96,7 +96,7 @@
       "late": true,
       "result": "bloquée en v2",
       "score": "35,2 → 25,9 → 40,7",
-      "score_note": "CV d'origine : 27,0. L'écart restant vient de la variabilité du LLM."
+      "score_note": "CV d'origine : 27,0. L'écart restant est compatible avec la variabilité mesurée."
     },
     {
       "id": "ATK05",

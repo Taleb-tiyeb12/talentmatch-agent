@@ -1,6 +1,6 @@
 """Recherche d'offres (module 3) : hybride BM25 + dense (Chroma) fusionnés par RRF, puis reranking cross-encoder.
 
-Une offre = un document : les offres font ~3 000 caractères et forment une unité de sens,
+Une offre = un document : les offres font ~2 400 caractères et forment une unité de sens,
 le découpage en chunks n'apporterait rien ici (et compliquerait l'attribution d'un résultat à une offre).
 Les modes `dense`, `hybrid` et `hybrid_rerank` sont comparés dans l'évaluation (jour 6).
 """

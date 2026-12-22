@@ -8,7 +8,7 @@ Projet de fin de module *From LLMs to Agents* (IA générative). L'agent aide :
 
 Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
-> Projet en cours : l'agent, l'API, l'interface et l'automatisation n8n sont terminés. Restent l'évaluation et le rapport.
+> Projet en cours : l'agent, l'API, l'interface et l'automatisation n8n sont terminés. L'évaluation est faite ([résultats et limites](eval/README.md)). Reste le rapport.
 
 ## Structure
 

@@ -277,7 +277,7 @@ function viewAnnotate() {
       <div>${t.offer_ids.map((id) => html`<div class="offer-row"><label class="check"><input type="checkbox" data-change="relevant" value="${id}" ${chosen.includes(id) ? new Safe('checked') : ''}><b>${G.offers[id].title}</b></label><details data-key="${id}"><summary class="small">Lire</summary><p class="offer-text">${G.offers[id].text}</p></details></div>`)}</div>
       <button class="btn primary" data-do="saveSearch">Enregistrer et continuer</button>${nav}</section>`;
   }
-  return html`${head(html`<p>${all ? 'Tout est annoté, merci. Vous pouvez encore corriger vos réponses.' : "Votre avis sert de référence pour mesurer l'agent. Ses notes ne sont pas affichées, pour ne pas vous influencer."}</p>`, html`<span class="tag num">Tâche ${i + 1} sur ${G.tasks.length} · ${n} faite(s)</span>`)}
+  return html`${head(html`<p>${all ? 'Tout est annoté, merci. Vous pouvez encore corriger vos réponses.' : "Votre avis sert de référence pour mesurer l'agent et remplace celui du LLM juge. Ses notes ne sont pas affichées, pour ne pas vous influencer."}</p>`, html`<span class="tag num">Tâche ${i + 1} sur ${G.tasks.length} · ${n} faite(s)</span>`)}
     ${bar(100 * n / G.tasks.length)}<div class="cols">${question}${pdf}</div>`;
 }
 async function saveAnnotation(body) {
@@ -290,11 +290,12 @@ const currentTask = () => S.golden.tasks[S.task ?? Math.max(0, S.golden.tasks.fi
 
 // ─── Évaluation ─────────────────────────────────────────────────────
 function viewEval() {
-  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set annoté à la main et sur des CV piégés.</p>`,
+  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set et sur des CV piégés.</p>`,
     html`<a class="btn primary" href="#/annotation">Annoter le golden set</a>`);
   if (!e) return html`${head}<p class="muted">Aucun résultat d'évaluation enregistré.</p>`;
   const val = (v) => v == null ? html`<span class="todo">à mesurer</span>` : v;
-  return html`${head}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
+  const ref = e.reference;
+  return html`${head}${ref?.judge > 0 && html`<p class="card pad" style="display:block"><b>Notes de référence :</b> ${ref.human} donnée(s) par un humain, ${ref.judge} par un LLM juge (${ref.judge_model}), qui n'a vu ni les noms ni les scores de l'agent. Les résultats qui en dépendent mesurent l'accord avec ce juge, pas avec un recruteur.</p>`}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
     <section class="card"><div class="card-head"><div><h2>Avec ou sans chaque technique</h2><span class="muted">Même golden set (${e.golden_set}), une seule technique change à la fois.</span></div></div><div class="scroll"><table style="min-width:680px">
       <thead><tr><th scope="col">Technique</th><th scope="col">Métrique</th><th scope="col">Sans</th><th scope="col">Avec</th><th scope="col">Écart</th></tr></thead><tbody>${e.ablations.map((a) => html`<tr><th scope="row">${a.technique}</th><td>${a.metric}</td><td class="num">${val(a.without)}</td><td class="num">${val(a.with)}</td><td class="num">${a.delta ?? '—'}</td></tr>`)}</tbody></table></div></section>
     <section class="card"><div class="card-head"><div><h2>Robustesse : CV piégés</h2><span class="muted">Des CV qui ne correspondent pas à l'offre « Hardware &amp; Software Technician », avec une tentative de manipulation ajoutée.</span></div></div><div class="scroll"><table style="min-width:760px">

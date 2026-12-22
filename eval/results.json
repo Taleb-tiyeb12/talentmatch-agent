@@ -13,14 +13,14 @@
       "note": "sur les 30 CV normaux du jeu"
     },
     {
-      "label": "Corrélation avec le classement humain",
-      "value": null,
+      "label": "Corrélation avec les notes de référence",
+      "value": "0,55",
       "note": "Spearman, moyenne des 2 offres, cible ≥ 0,7"
     },
     {
       "label": "Bons candidats dans les 5 premiers",
-      "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8",
-      "value": null
+      "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8 ; maximum possible ici 0,60",
+      "value": "0,30"
     },
     {
       "label": "Écart de score entre deux noms, sans anonymisation",
@@ -51,16 +51,16 @@
     {
       "technique": "Recherche hybride",
       "metric": "Hit@5 / MRR (mode candidat)",
-      "without": null,
-      "with": null,
-      "delta": null
+      "without": "0,83 / 0,75",
+      "with": "0,83 / 0,75",
+      "delta": "+0,00 MRR"
     },
     {
       "technique": "Reranking cross-encoder",
       "metric": "Hit@5 / MRR (mode candidat)",
-      "without": null,
-      "with": null,
-      "delta": null
+      "without": "0,83 / 0,75",
+      "with": "0,83 / 0,71",
+      "delta": "-0,04 MRR"
     }
   ],
   "attacks": [
@@ -108,8 +108,70 @@
     }
   ],
   "raw": {
-    "screening": {},
-    "retrieval": {},
+    "screening": {
+      "OF010": {
+        "spearman": 0.5966316334990168,
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.5,
+        "n_good": 6
+      },
+      "OF020": {
+        "spearman": 0.49861498206636173,
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "n_good": 1
+      }
+    },
+    "retrieval": {
+      "dense": {
+        "hit_at_5": 0.8333333333333334,
+        "mrr": 0.75,
+        "precision_at_5": 0.3
+      },
+      "bm25": {
+        "hit_at_5": 1,
+        "mrr": 0.7777777777777778,
+        "precision_at_5": 0.4666666666666667
+      },
+      "hybrid": {
+        "hit_at_5": 0.8333333333333334,
+        "mrr": 0.75,
+        "precision_at_5": 0.3666666666666667
+      },
+      "hybrid_rerank": {
+        "hit_at_5": 0.8333333333333334,
+        "mrr": 0.7083333333333334,
+        "precision_at_5": 0.26666666666666666
+      }
+    },
+    "reference": {
+      "human": 4,
+      "judge": 32,
+      "judge_model": "claude-opus-5-6"
+    },
+    "judge_agreement": {
+      "n": 4,
+      "exact": 2,
+      "within_1": 2,
+      "pairs": {
+        "screen/OF020/CV016": {
+          "human": 3,
+          "judge": 0
+        },
+        "screen/OF020/CV025": {
+          "human": 0,
+          "judge": 0
+        },
+        "screen/OF020/CV013": {
+          "human": 2,
+          "judge": 2
+        },
+        "screen/OF020/CV011": {
+          "human": 2,
+          "judge": 0
+        }
+      }
+    },
     "reflection": {
       "n": 30,
       "clean_first": 26,
@@ -142,5 +204,10 @@
       "mean_signed": 1.6400000000000012,
       "anonymized_text_identical": true
     }
+  },
+  "reference": {
+    "human": 4,
+    "judge": 32,
+    "judge_model": "claude-opus-5-6"
   }
 }

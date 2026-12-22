@@ -215,7 +215,7 @@ flowchart TD
 |---|---|---|
 | **Offres d'emploi** (150) | Jeu **Kaggle** `shivamb/real-or-fake-fake-jobposting-prediction` : vraies offres uniquement (colonne `fraudulent = 0`), 50 informatique, 30 ingénierie et 70 autres métiers (marketing, design, RH, vente…) | Base RAG du mode candidat + offres de test |
 | **CV** (30) | Jeu **Kaggle** `snehaanbhawal/resume-dataset` : 16 informatique, 4 ingénierie, 3 design, 3 RH, 2 finance, 2 vente. Une **identité fictive** (nom, e-mail, ville, année de naissance) est ajoutée à chaque CV, qui est converti en PDF : c'est ce qui permet de tester l'anonymisation et l'équité | Tests et évaluation |
-| **Golden set** | Annotation manuelle : 2 offres × 15 CV notés « adapté / moyen / non adapté » + classement ; 10 CV candidats avec les offres attendues | Calcul des métriques |
+| **Golden set** | 2 offres × 15 CV notés de 0 à 4 et 6 CV candidats avec les offres pertinentes. Prévu à la main ; réalisé avec 4 notes humaines et 32 notes d'un LLM juge (voir `eval/README.md`) | Calcul des métriques |
 
 > **Pourquoi l'anglais ?** Les jeux Kaggle de CV et d'offres sont en anglais. Les garder tels quels évite une étape de traduction coûteuse (en quota d'API) et source d'erreurs, et laisse le temps du projet aux techniques du cours. Tout est reproductible : `scripts/download_data.py` → `scripts/select_data.py` → `scripts/make_cv_pdfs.py`.
 | **Jeu de biais** | 10 CV dupliqués en ne changeant que le nom, le genre ou l'origine supposée | Test d'équité (O4) |

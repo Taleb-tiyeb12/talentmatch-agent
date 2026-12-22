@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN_FILE = ROOT / "data" / "golden" / "tasks.json"
 ANNOTATIONS_FILE = ROOT / "data" / "golden" / "annotations.json"
+JUDGE_FILE = ROOT / "data" / "golden" / "judge.json"   # notes du LLM juge, avec leurs raisons
 RAW_DIR = ROOT / "eval" / "raw"
 
 # CV choisis pour couvrir tous les niveaux d'adéquation (du bon profil au métier sans rapport).

@@ -8,7 +8,7 @@ import json
 from datetime import date
 from statistics import mean
 
-from golden import ANNOTATIONS_FILE, NAME_CVS, RAW_DIR, ROOT, SCREENING, SEARCH_CVS, VARIANCE_CVS, load_jsonl
+from golden import ANNOTATIONS_FILE, JUDGE_FILE, NAME_CVS, RAW_DIR, ROOT, SCREENING, SEARCH_CVS, VARIANCE_CVS, load_jsonl
 from scipy.stats import spearmanr
 
 RESULTS = ROOT / "eval" / "results.json"
@@ -59,12 +59,28 @@ def retrieval(notes: dict) -> dict:
     return out
 
 
+def judge_agreement(judge: dict, human: dict) -> dict | None:
+    """Accord entre le LLM juge et l'humain sur les tâches notées par les deux."""
+    both = [k for k in human if k.startswith("screen/") and k in judge]
+    if not both:
+        return None
+    gaps = [abs(human[k] - judge[k]) for k in both]
+    return {"n": len(both), "exact": sum(g == 0 for g in gaps), "within_1": sum(g <= 1 for g in gaps),
+            "pairs": {k: {"human": human[k], "judge": judge[k]} for k in both}}
+
+
 def main() -> None:
     scores = {r["key"]: r for r in load_jsonl(RAW_DIR / "scores.jsonl")}
-    notes = json.loads(ANNOTATIONS_FILE.read_text(encoding="utf-8")) if ANNOTATIONS_FILE.exists() else {}
+    human = json.loads(ANNOTATIONS_FILE.read_text(encoding="utf-8")) if ANNOTATIONS_FILE.exists() else {}
+    judge_file = json.loads(JUDGE_FILE.read_text(encoding="utf-8")) if JUDGE_FILE.exists() else {"model": None, "answers": {}}
+    judge = judge_file["answers"]
+    notes = {**judge, **human}   # une annotation humaine l'emporte toujours sur celle du juge
+    n_judge = len(notes) - len(human)
     old = json.loads(RESULTS.read_text(encoding="utf-8"))
 
-    raw: dict = {"screening": screening(scores, notes), "retrieval": retrieval(notes)}
+    raw: dict = {"screening": screening(scores, notes), "retrieval": retrieval(notes),
+                 "reference": {"human": len(human), "judge": n_judge, "judge_model": judge_file["model"]},
+                 "judge_agreement": judge_agreement(judge, human)}
 
     # Reflection : part des évaluations qui contiennent au moins un problème (citation introuvable, note sans preuve)
     golden = [r for k, r in scores.items() if k.startswith("golden/")]
@@ -96,10 +112,13 @@ def main() -> None:
     shown = bool(nam and var and nam["mean_abs"] > var["mean"])
     noise = "" if not (nam and var) else " ; dépasse la variabilité normale" if shown else " ; ne dépasse pas la variabilité normale"
 
+    # Une offre avec un seul bon candidat ne peut pas dépasser 1/5 : on affiche le maximum atteignable.
+    best = f" ; maximum possible ici {fr(mean(min(v['n_good'], 5) / 5 for v in scr.values()))}" if len(scr) == 2 else ""
+
     kpis = old["kpis"][:2] + [
-        {"label": "Corrélation avec le classement humain", "value": fr(mean(rho)) if rho else None,
+        {"label": "Corrélation avec les notes de référence" if n_judge else "Corrélation avec le classement humain", "value": fr(mean(rho)) if rho else None,
          "note": "Spearman, moyenne des 2 offres, cible ≥ 0,7"},
-        {"label": "Bons candidats dans les 5 premiers", "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8",
+        {"label": "Bons candidats dans les 5 premiers", "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8" + best,
          "value": fr(mean(v["precision_at_5"] for v in scr.values())) if len(scr) == 2 else None},
         {"label": "Écart de score entre deux noms, sans anonymisation",
          "value": f"{fr(nam['mean_abs'], 1)} pts" if nam else None,
@@ -121,10 +140,11 @@ def main() -> None:
         {"technique": "Reranking cross-encoder", "metric": "Hit@5 / MRR (mode candidat)", "without": pair("hybrid"),
          "with": pair("hybrid_rerank"), "delta": mrr_gap("hybrid", "hybrid_rerank")},
     ]
-    RESULTS.write_text(json.dumps({**old, "updated_at": date.today().isoformat(), "kpis": kpis, "ablations": ablations,
+    RESULTS.write_text(json.dumps({**old, "updated_at": date.today().isoformat(),
+                                   "reference": raw["reference"], "kpis": kpis, "ablations": ablations,
                                    "raw": raw}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(raw, ensure_ascii=False, indent=1))
-    print(f"Annotations : {len(notes)} / 36 · notations : {len(scores)} / 48")
+    print(f"Annotations : {len(human)} humaines + {n_judge} du juge / 36 · notations : {len(scores)} / 48")
 
 
 if __name__ == "__main__":

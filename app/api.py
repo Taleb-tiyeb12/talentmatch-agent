@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from langgraph.types import Command  # noqa: E402
 
 from talentmatch.config import DATA_DIR, GOLDEN_DIR, PROCESSED_DIR  # noqa: E402
+from talentmatch.criteria import clean_criteria, edit_mode  # noqa: E402
 from talentmatch.extract import offer_to_text, parse_offer  # noqa: E402
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
@@ -29,7 +30,8 @@ from talentmatch.graphs.recruiter import build_recruiter_graph  # noqa: E402
 from talentmatch.llm import is_daily_limit, is_rate_limit  # noqa: E402
 from talentmatch.pipeline import evaluate_cv  # noqa: E402
 from talentmatch.rag import offers_by_id, search_offers, warm_up  # noqa: E402
-from talentmatch.schemas import OfferCriteria  # noqa: E402
+from talentmatch.ranking import add_rank_ranges  # noqa: E402
+from talentmatch.schemas import Criterion, OfferCriteria  # noqa: E402
 
 UPLOAD_DIR = DATA_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -147,10 +149,26 @@ def _error_message(e: Exception) -> str:
 
 
 # ─── Mode recruteur ─────────────────────────────────────────────────
+class OfferText(BaseModel):
+    offer_text: str
+
+
+@app.post("/offers/criteria")
+def extract_criteria(req: OfferText):
+    """Lit une offre collée et propose ses critères, à relire par le recruteur avant la notation."""
+    if not req.offer_text.strip():
+        raise HTTPException(400, "Collez d'abord le texte de l'offre")
+    try:
+        return _offer(None, req.offer_text)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(503, _error_message(e)) from e
+
+
 class RecruiterRunRequest(BaseModel):
     offer_id: str | None = None
     offer_text: str | None = None
     cv_ids: list[str]
+    criteria: list[Criterion] | None = None   # critères modifiés par le recruteur ; sinon ceux de l'offre
     anonymize: bool = True
     reflection: bool = True
     use_guard: bool = True
@@ -177,15 +195,18 @@ def load_runs() -> None:
         if run["status"] == "running":
             run.update(status="error", error="Analyse interrompue par un arrêt du serveur. Relancez-la : "
                                              "les CV déjà notés sont en cache.")
+        add_rank_ranges(run["ranking"])   # lots enregistrés avant l'ajout des quasi-égalités
         RUNS[run["run_id"]] = run
 
 
 def _analyse(run: dict, req: RecruiterRunRequest, cv_paths: list[str]) -> None:
     """Exécute le graphe jusqu'à la validation humaine, en notant la progression CV par CV."""
     try:
-        run["offer"] = _offer(req.offer_id, req.offer_text)
+        base = _offer(req.offer_id, req.offer_text)
+        run["offer"] = {**base, "criteria": [c.model_dump() for c in req.criteria]} if req.criteria else base
+        run["criteria_mode"] = edit_mode(OfferCriteria(**base), OfferCriteria(**run["offer"]))
         for update in recruiter_graph.stream(
-                {"offer": run["offer"], "cv_paths": cv_paths, "options": run["options"]},
+                {"offer": run["offer"], "base_offer": base, "cv_paths": cv_paths, "options": run["options"]},
                 _config(run["run_id"]), stream_mode="updates"):
             if "evaluate_cv" in update:
                 run["progress"]["done"] += 1
@@ -209,13 +230,19 @@ def start_recruiter_run(req: RecruiterRunRequest):
         raise HTTPException(400, "Choisissez au moins un CV")
     if not req.offer_id and not (req.offer_text or "").strip():
         raise HTTPException(400, "Choisissez une offre ou collez son texte")
+    if req.criteria is not None:
+        try:
+            req.criteria = clean_criteria(req.criteria)
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
     cat = cv_catalog()
     cv_ids = list(dict.fromkeys(req.cv_ids))
     unknown = [c for c in cv_ids if c not in cat]
     if unknown:
         raise HTTPException(404, f"CV inconnus : {unknown}")
     run = {"run_id": uuid.uuid4().hex[:8], "created_at": datetime.now().isoformat(timespec="seconds"),
-           "offer_id": req.offer_id, "offer": None, "cv_ids": cv_ids,
+           "offer_id": req.offer_id, "offer_text": None if req.offer_id else req.offer_text, "offer": None,
+           "criteria_mode": "none", "cv_ids": cv_ids,
            "options": {"anonymize": req.anonymize, "reflection": req.reflection, "use_guard": req.use_guard},
            "status": "running", "error": None, "progress": {"done": 0, "total": len(cv_ids)},
            "ranking": [], "suggested_shortlist": [], "shortlist": None, "interviews": [], "rejections": [],

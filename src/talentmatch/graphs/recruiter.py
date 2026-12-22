@@ -19,6 +19,7 @@ from .. import prompts
 from ..extract import parse_offer
 from ..llm import structured_call
 from ..pipeline import evaluate_cv
+from ..ranking import rank_candidates
 from ..schemas import InterviewPlan, OfferCriteria
 
 SHORTLIST_MIN_SCORE = 50
@@ -28,6 +29,7 @@ SHORTLIST_MAX = 5
 class RecruiterState(TypedDict, total=False):
     offer_text: str                 # offre brute (si `offer` n'est pas fourni)
     offer: dict                     # OfferCriteria.model_dump()
+    base_offer: dict                # critères d'origine, si le recruteur les a modifiés
     cv_paths: list[str]
     options: dict                   # anonymize / reflection / use_guard (pour l'évaluation comparative)
     results: Annotated[list[dict], operator.add]   # rempli en parallèle par les workers
@@ -40,6 +42,7 @@ class RecruiterState(TypedDict, total=False):
 class WorkerState(TypedDict):
     cv_path: str
     offer: dict
+    base_offer: dict | None
     options: dict
 
 
@@ -53,14 +56,17 @@ def analyze_offer(state: RecruiterState) -> dict:
 
 def dispatch(state: RecruiterState) -> list[Send]:
     """Orchestrateur : un worker par CV, exécutés en parallèle."""
-    return [Send("evaluate_cv", {"cv_path": p, "offer": state["offer"], "options": state.get("options") or {}})
+    return [Send("evaluate_cv", {"cv_path": p, "offer": state["offer"], "base_offer": state.get("base_offer"),
+                                 "options": state.get("options") or {}})
             for p in state["cv_paths"]]
 
 
 def evaluate_cv_node(state: WorkerState) -> dict:
     cv_id = Path(state["cv_path"]).stem
+    base = state.get("base_offer")
     try:
-        r = evaluate_cv(state["cv_path"], OfferCriteria(**state["offer"]), **state["options"])
+        r = evaluate_cv(state["cv_path"], OfferCriteria(**state["offer"]), **state["options"],
+                        base_offer=OfferCriteria(**base) if base else None)
     except Exception as e:  # noqa: BLE001 — un CV en erreur ne bloque pas le lot
         return {"results": [{"id": cv_id, "error": str(e)[:300], "score": None}]}
     ev = r["evaluation"]
@@ -81,12 +87,7 @@ def evaluate_cv_node(state: WorkerState) -> dict:
 
 
 def rank(state: RecruiterState) -> dict:
-    ok = [r for r in state["results"] if r.get("score") is not None]
-    errors = [r for r in state["results"] if r.get("score") is None]
-    ranking = sorted(ok, key=lambda r: (-r["score"], len(r["missing_must_haves"])))
-    for i, r in enumerate(ranking, 1):
-        r["rank"] = i
-    return {"ranking": ranking + errors}
+    return {"ranking": rank_candidates(state["results"])}
 
 
 def human_review(state: RecruiterState) -> dict:

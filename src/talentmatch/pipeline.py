@@ -6,14 +6,16 @@ C'est le « worker » que le graphe LangGraph (jour 3) appellera en parallèle p
 from pathlib import Path
 
 from .anonymize import anonymize_text
+from .criteria import edit_mode
 from .extract import parse_cv, read_pdf_text
 from .guard import inspect_cv
 from .schemas import OfferCriteria
-from .scoring import score_cv
+from .scoring import reweight, score_cv
 
 
 def evaluate_cv(pdf_path: str | Path, offer: OfferCriteria, *, anonymize: bool = True,
-                reflection: bool = True, use_guard: bool = True) -> dict:
+                reflection: bool = True, use_guard: bool = True, base_offer: OfferCriteria | None = None) -> dict:
+    """`base_offer` : critères d'origine, si le recruteur les a modifiés (évite de noter à nouveau)."""
     raw_text = read_pdf_text(pdf_path)
 
     # 1. Défense contre l'injection (avant tout appel au LLM)
@@ -32,7 +34,10 @@ def evaluate_cv(pdf_path: str | Path, offer: OfferCriteria, *, anonymize: bool =
         text, removed = anonymize_text(text, profile.personal)
 
     # 4. Notation + vérification + reflection
-    evaluation = score_cv(text, offer, reflection=reflection)
+    if base_offer and edit_mode(base_offer, offer) == "weights":
+        evaluation = reweight(score_cv(text, base_offer, reflection=reflection), offer)
+    else:
+        evaluation = score_cv(text, offer, reflection=reflection)
 
     return {
         "file": Path(pdf_path).name,

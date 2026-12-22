@@ -80,6 +80,10 @@ Trois choix sont importants :
 2. **La vérification est faite en Python, pas par un autre LLM.** Chaque citation est cherchée dans le texte du CV, et au moins 90 % de ses caractères doivent s'y trouver à la suite. Le LLM n'est rappelé qu'en cas de problème. Si la correction échoue, la citation est retirée et une note sans preuve devient 0.
 3. **Rien n'est envoyé automatiquement.** Tous les e-mails sont des brouillons.
 
+**Critères modifiables.** Le recruteur peut changer les critères et les poids avant la notation. Si seuls les poids changent, ou si un critère est retiré, les notes existantes sont réutilisées et Python recalcule le score global : environ 1 seconde pour 11 CV, sans appel au LLM. Si un critère est ajouté ou reformulé, chaque CV est noté de nouveau. Un filtre par mots-clés refuse les critères discriminants les plus évidents, comme l'âge ou la religion. Il ne remplace pas la vigilance du recruteur.
+
+**Quasi-égalités.** Le classement affiche aussi les rangs possibles, par exemple « 3 à 5 », pour les candidats séparés de moins de 8 points, soit la variabilité moyenne mesurée en 5.3. Avant la validation, l'interface signale les candidats écartés qui sont presque à égalité avec un candidat retenu.
+
 ### 3.2 Mode candidat
 
 ```mermaid
@@ -106,6 +110,10 @@ Le candidat dépose son CV dans un formulaire. n8n appelle l'agent, puis classe 
 ![Présélection : classement et notes justifiées](captures/preselection.png)
 
 *Présélection : le classement à gauche, les notes et leurs citations à droite. Le CV piégé ATK04 est signalé comme suspect.*
+
+![Critères et poids modifiables](captures/criteres.png)
+
+*Fenêtre de lancement : les critères proposés par l'agent, que le recruteur peut modifier avant la notation.*
 
 ![Comparateur de candidats](captures/comparateur.png)
 
@@ -209,6 +217,7 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 - RAGas, LangSmith, la base SQLite et le notebook d'expérimentation n'ont pas été réalisés. Les lots analysés sont enregistrés en fichiers JSON.
 - Le test d'équité porte sur 5 CV au lieu de 10, et la recherche sur 6 au lieu de 10.
 - Le récapitulatif quotidien n8n n'a pas été fait.
+- Une offre s'importe en collant son texte, pas encore en PDF.
 - La recherche web est programmée, mais n'a pas été testée, faute de clé Tavily.
 
 ## 7. Éthique et données personnelles
@@ -224,7 +233,7 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 
 1. La référence est surtout celle d'un LLM : l'évaluation mesure l'accord entre deux modèles, pas avec un recruteur.
 2. Les échantillons sont petits : 2 offres, 15 CV par offre, 6 CV pour la recherche.
-3. La notation varie d'une exécution à l'autre.
+3. La notation varie d'une exécution à l'autre. L'affichage des quasi-égalités le signale, mais ne réduit pas cette variation.
 4. Les CV sont en anglais et surtout issus de l'informatique.
 5. Les CV Kaggle sont anciens. L'agent compte un poste « Current » jusqu'à aujourd'hui, ce qui gonfle l'expérience affichée. Par exemple, CV013 affiche 15 ans, alors que son dernier poste commence en 2015 et que la date réelle du CV est inconnue.
 
@@ -232,9 +241,8 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 
 1. **Faire annoter le golden set par un ou deux humains.** Le fichier [`eval/annotation-a-envoyer.html`](../eval/annotation-a-envoyer.html) permet de le faire sans installation.
 2. **Noter chaque CV trois fois et garder la médiane**, pour réduire la variabilité. Cela triple la consommation de quota.
-3. **Afficher les quasi-égalités** au lieu d'un classement strict quand les scores sont proches.
-4. **Anonymiser avant l'extraction** avec un modèle local, pour ne plus envoyer l'identité à un service externe.
-5. **Tester la recherche sur plus de CV** avant de garder ou de retirer le reranking.
+3. **Anonymiser avant l'extraction** avec un modèle local, pour ne plus envoyer l'identité à un service externe.
+4. **Tester la recherche sur plus de CV** avant de garder ou de retirer le reranking.
 
 ## 9. Conclusion
 

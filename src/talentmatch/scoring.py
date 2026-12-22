@@ -71,20 +71,32 @@ def enforce(evaluation: CVEvaluation, cv_text: str) -> tuple[CVEvaluation, list[
 # ─── Score global (Python) ──────────────────────────────────────────
 def aggregate(evaluation: CVEvaluation, offer: OfferCriteria) -> dict:
     by_name = {s.criterion.strip().lower(): s for s in evaluation.scores}
-    total = weight_sum = 0
-    missing_must = []
     details = []
     for i, c in enumerate(offer.criteria):
         s = by_name.get(c.name.strip().lower())
         if s is None and i < len(evaluation.scores):
             s = evaluation.scores[i]  # repli : même ordre que les critères
-        score = s.score if s else 0
-        total += c.weight * score
-        weight_sum += c.weight * 10
-        if c.importance == "must_have" and score <= 2:
-            missing_must.append(c.name)
-        details.append({"criterion": c.name, "importance": c.importance, "weight": c.weight, "score": score,
+        details.append({"criterion": c.name, "importance": c.importance, "weight": c.weight,
+                        "score": s.score if s else 0,
                         "evidence": s.evidence if s else [], "justification": s.justification if s else ""})
+    return _summarize(details)
+
+
+def reweight(evaluation: dict, offer: OfferCriteria) -> dict:
+    """Recalcule le score global avec d'autres poids, sans LLM : les notes par critère ne changent pas.
+
+    Tous les critères de `offer` doivent déjà avoir été notés (voir criteria.edit_mode).
+    """
+    by_name = {d["criterion"]: d for d in evaluation["criteria"]}
+    details = [{**by_name[c.name], "importance": c.importance, "weight": c.weight} for c in offer.criteria]
+    return {**evaluation, **_summarize(details)}
+
+
+def _summarize(details: list[dict]) -> dict:
+    """Score sur 100, avis et exigences manquantes, à partir des notes par critère."""
+    weight_sum = sum(d["weight"] * 10 for d in details)
+    total = sum(d["weight"] * d["score"] for d in details)
+    missing_must = [d["criterion"] for d in details if d["importance"] == "must_have" and d["score"] <= 2]
     global_score = round(100 * total / weight_sum, 1) if weight_sum else 0.0
     if global_score >= 70 and not missing_must:
         label = "strong match"

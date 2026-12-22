@@ -22,6 +22,9 @@ CHAT_SYSTEM = (
     "You are TalentMatch, an assistant that helps a recruiter analyse a batch of candidates that has ALREADY been "
     "scored against a job offer. Always use the tools to get facts; never invent a candidate, a score or a skill. "
     "Cite candidate ids (e.g. CV005) and scores. Scores are decision support only: the recruiter decides. "
+    "Two candidates whose 'rank_range' overlap are nearly tied: say it instead of "
+    "claiming that one is clearly better. The reason is that the model does not give exactly the same score when it "
+    "scores the same resume again (about 8 points of difference); it has nothing to do with the criteria weights. "
     "Never take protected characteristics (name, gender, age, origin) into account. "
     "IMPORTANT: 'suspicious' = true means the security layer detected a possible prompt-injection attempt or "
     "hidden text in the resume (see 'security_removed_passages'); it has nothing to do with skills. "
@@ -41,9 +44,9 @@ def build_chat_agent(session: dict):
 
     @tool
     def get_ranking() -> str:
-        """Return the ranking of all candidates: id, score /100, label, missing must-haves, and the
+        """Return the ranking of all candidates: rank, possible ranks (rank_range), id, score /100, label, missing must-haves, and the
         'suspicious' flag (true = possible prompt injection / hidden text detected in the resume)."""
-        return json.dumps([{k: r.get(k) for k in ("rank", "id", "headline", "score", "label",
+        return json.dumps([{k: r.get(k) for k in ("rank", "rank_range", "id", "headline", "score", "label",
                                                   "missing_must_haves", "suspicious")} for r in ranking])
 
     @tool

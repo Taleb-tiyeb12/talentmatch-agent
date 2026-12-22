@@ -55,7 +55,9 @@ async function api(path, body) {
 }
 let toastTimer;
 function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  const t = $('#toast'); t.textContent = msg;
+  if (t.showPopover) { t.popover = 'manual'; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); }   // au-dessus de la fenêtre de lancement
+  t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 6000);
 }
 const guarded = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); render(); } };
@@ -133,13 +135,17 @@ function viewOverview() {
 }
 
 // ─── Présélection ───────────────────────────────────────────────────
+const TIE_MARGIN = 8;   // même valeur que src/talentmatch/ranking.py
+const EDITED = { weights: ', poids modifiés', full: ', critères modifiés' };
+const canRerun = (run) => run.offer_text || S.offers.some((o) => o.id === run.offer_id);
+const tied = (r) => r.rank_range && r.rank_range[0] < r.rank_range[1];
 function viewScreening() {
   if (!S.run) return noRun('Présélection', 'Présélection de candidats');
   const run = S.run, R = scored(), o = run.options;
   const head = top(run.offer_id ? `Présélection · offre ${run.offer_id}` : 'Présélection · offre collée', run.offer?.title || "Lecture de l'offre",
-    html`<div class="row">${run.offer && html`<span class="tag">${run.offer.criteria.length} critères pondérés</span>`}<span class="tag">${run.cv_ids.length} CV</span>
+    html`<div class="row">${run.offer && html`<span class="tag">${run.offer.criteria.length} critères pondérés${EDITED[run.criteria_mode] || ''}</span>`}<span class="tag">${run.cv_ids.length} CV</span>
       <span class="tag">${o.anonymize ? 'anonymisation active' : 'sans anonymisation'}</span>${!o.reflection && html`<span class="tag">sans reflection</span>`}${!o.use_guard && html`<span class="chip warn">défense désactivée</span>`}</div>`,
-    html`${runPicker()}${newBtn}`);
+    html`${runPicker()}${run.offer && canRerun(run) && html`<button class="btn" data-do="editCriteria">Modifier les critères</button>`}${newBtn}`);
   const wait = pending(); if (wait) return html`${head}${wait}`;
   const errors = run.ranking.filter((r) => r.score == null), short = run.shortlist || run.suggested_shortlist;
   const failed = errors.length > 0 && html`<div class="alert" role="alert"><strong>${errors.length} CV non noté(s)</strong>${errors.map((r) => html`<span>${r.id} : ${r.error}</span>`)}<div><button class="btn sm" data-do="retry">Relancer ce lot</button></div></div>`;
@@ -150,12 +156,12 @@ function viewScreening() {
   return html`${head}${failed}<div class="cols">
     <section class="card" style="flex:5 1 520px" aria-label="Classement"><div class="card-head"><h2>Classement</h2>
       <div class="seg" role="group" aria-label="Filtrer">${[['all', 'Tous'], ['short', 'Shortlist'], ['flag', 'Signalés']].map(([k, l]) => html`<button data-do="filter" data-arg="${k}" aria-pressed="${S.filter === k}">${l}</button>`)}</div></div>
-      <div class="scroll"><table style="min-width:560px"><thead><tr><th scope="col">#</th><th scope="col" style="width:38%">Candidat</th><th scope="col" style="width:22%">Score</th><th scope="col">Avis</th><th scope="col">Sécurité</th></tr></thead><tbody>
-      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num muted">${r.rank}</td>
+      <div class="scroll"><table style="min-width:560px"><thead><tr><th scope="col">Rang</th><th scope="col" style="width:38%">Candidat</th><th scope="col" style="width:22%">Score</th><th scope="col">Avis</th><th scope="col">Sécurité</th></tr></thead><tbody>
+      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num" style="white-space:nowrap">${r.rank}${tied(r) && html`<br><span class="small muted">${r.rank_range[0]} à ${r.rank_range[1]}</span>`}</td>
         <td><button class="cand" data-do="select" data-arg="${r.id}" aria-pressed="${r === sel}"><b>${r.id}</b><span class="small muted">${r.headline}</span></button></td>
         <td><div class="meter">${bar(r.score)}<b class="num">${Math.round(r.score)}</b></div></td><td>${chip(LABEL[r.label])}</td>
         <td>${r.suspicious ? html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>` : html`<span class="small muted">RAS</span>`}</td></tr>`) : html`<tr><td colspan="5" class="muted">Aucun candidat dans ce filtre.</td></tr>`}
-      </tbody></table></div></section>
+      </tbody></table></div>${R.some(tied) && html`<p class="pad small muted" style="border-top:1px solid var(--line)">Un même CV noté deux fois varie d'environ ${TIE_MARGIN} points. Sous le rang, « 2 à 5 » indique les places possibles : les candidats concernés sont presque à égalité.</p>`}</section>
     <section class="card" style="flex:4 1 420px" aria-label="Détail du candidat"><div class="pad">
       <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id} · ${sel.name || 'nom non trouvé'} · ${years(sel.years_experience)}</span><h2 style="font-size:20px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
         <div style="text-align:right"><div class="big num" style="font-size:40px;line-height:1">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
@@ -170,9 +176,12 @@ function viewScreening() {
 }
 function review(R) {
   const chosen = S.shortlist || S.run.suggested_shortlist, flagged = R.filter((r) => r.suspicious && chosen.includes(r.id));
+  const lowest = Math.min(...R.filter((r) => chosen.includes(r.id)).map((r) => r.score));
+  const close = R.filter((r) => !chosen.includes(r.id) && !r.suspicious && r.score > lowest - TIE_MARGIN);
   return html`<section class="review" aria-label="Validation humaine"><div><h2>Validation humaine de la shortlist</h2>
     <p>L'agent est en pause : rien ne se passe sans votre décision. Cliquez sur un candidat pour le retenir ou le retirer.</p>
     <div class="row">${R.map((r) => html`<button class="toggle" data-do="keep" data-arg="${r.id}" aria-pressed="${chosen.includes(r.id)}">${r.id} · ${Math.round(r.score)}</button>`)}</div>
+    ${close.length > 0 && html`<p>Presque à égalité avec un candidat retenu (moins de ${TIE_MARGIN} points d'écart) : ${close.map((r) => r.id).join(', ')}. Comparez les CV avant de les écarter.</p>`}
     ${flagged.length > 0 && html`<p>Attention : ${flagged.map((r) => r.id).join(', ')} contenait une tentative de manipulation. Relisez le CV avant de valider.</p>`}</div>
     <button class="btn light" data-do="decide" ${S.deciding ? new Safe('disabled') : ''}>${S.deciding ? 'Préparation des entretiens…' : chosen.length ? `Valider ${chosen.length} candidat(s)` : 'Valider sans retenir personne'}</button></section>`;
 }
@@ -304,28 +313,63 @@ function viewEval() {
 }
 
 // ─── Fenêtre « Nouvelle présélection » ──────────────────────────────
-function openSetup() {
-  const d = $('#setup'), prev = new Set(S.run?.cv_ids || DEMO.cvs), offer = S.run?.offer_id || DEMO.offer;
-  const known = S.offers.some((o) => o.id === offer);
+async function openSetup(criteria) {   // `criteria` : critères du lot affiché, à modifier
+  const d = $('#setup'), prev = new Set(S.run?.cv_ids || DEMO.cvs), pasted = criteria && S.run.offer_text;
+  const offer = pasted ? '' : S.run?.offer_id || DEMO.offer, known = S.offers.some((o) => o.id === offer);
   const cvRow = (c, on) => html`<label class="check"><input type="checkbox" name="cv" value="${c.id}" ${on ? new Safe('checked') : ''}>${c.label}</label>`;
   d.innerHTML = html`<form data-submit="launch"><div class="card-head"><h2 id="setup-title">Nouvelle présélection</h2><button type="button" class="btn sm" data-do="closeSetup">Fermer</button></div>
     <div class="pad cols" style="flex-direction:row;padding-top:0"><div class="crit" style="flex:1 1 340px;gap:10px"><h3>L'offre</h3>
-      ${S.offers.map((o, i) => html`<label class="offer"><input type="radio" name="offer" value="${o.id}" ${o.id === offer || (!known && !i) ? new Safe('checked') : ''}><span><b>${o.title}</b><br><span class="small muted">${o.id} · ${o.criteria.length} critères</span></span></label>`)}
-      <label class="offer"><input type="radio" name="offer" value=""><span><b>Coller une autre offre</b><br><span class="small muted">l'agent en extrait les critères</span></span></label>
-      <label class="f" id="paste" hidden>Texte de l'offre<textarea name="text" rows="7"></textarea></label></div>
+      ${S.offers.map((o, i) => html`<label class="offer"><input type="radio" name="offer" value="${o.id}" ${o.id === offer || (!known && !pasted && !i) ? new Safe('checked') : ''}><span><b>${o.title}</b><br><span class="small muted">${o.id} · ${o.criteria.length} critères</span></span></label>`)}
+      <label class="offer"><input type="radio" name="offer" value="" ${pasted ? new Safe('checked') : ''}><span><b>Coller une autre offre</b><br><span class="small muted">l'agent en extrait les critères</span></span></label>
+      <div class="crit" id="paste" style="gap:10px" hidden><label class="f">Texte de l'offre<textarea name="text" rows="7">${pasted || ''}</textarea></label><div><button type="button" class="btn sm" data-do="readOffer">Lire les critères</button></div></div></div>
     <div class="crit" style="flex:1 1 380px;gap:10px"><div class="row" style="justify-content:space-between"><h3>Les CV</h3><label class="btn sm">${icon(ICONS.plus)}Ajouter des PDF<input class="sr" type="file" multiple accept="application/pdf,.pdf" data-change="addCvs"></label></div>
       <div class="cvs" id="cv-list">${S.cvs.map((c) => cvRow(c, prev.has(c.id)))}</div>
       <div class="row"><button type="button" class="btn sm" data-do="checkAll" data-arg="1">Tout cocher</button><button type="button" class="btn sm" data-do="checkAll" data-arg="">Tout décocher</button></div>
-      <details><summary>Options pour comparer les techniques</summary>${[['anonymize', 'Anonymiser avant la notation'], ['reflection', 'Vérifier les citations et corriger (reflection)'], ['use_guard', "Défense contre l'injection"]].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" checked>${l}</label>`)}</details></div></div>
+      <details><summary>Options pour comparer les techniques</summary>${[['anonymize', 'Anonymiser avant la notation'], ['reflection', 'Vérifier les citations et corriger (reflection)'], ['use_guard', "Défense contre l'injection"]].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${criteria && !S.run.options[k] ? '' : new Safe('checked')}>${l}</label>`)}</details></div></div>
+    <div class="pad" id="criteria" style="border-top:1px solid var(--line)"></div>
     <div class="modal-foot"><span class="small muted" id="cv-count"></span><button class="btn primary">Analyser les candidats</button></div></form>`;
-  d.cvRow = cvRow; syncSetup(); d.showModal();
+  d.cvRow = cvRow; d.offer = null; syncSetup(); d.showModal();
+  if (!criteria) return;
+  if (pasted) await readOffer();
+  drawCriteria(criteria); syncSetup(); $('#criteria').scrollIntoView({ block: 'start' });
+}
+// Critères proposés par l'agent, modifiables avant la notation. `base` sert à savoir s'il faudra noter à nouveau.
+const critRow = (c) => html`<li class="crit-row"><label class="f">Critère<input type="text" name="c-name" maxlength="80" value="${c.name}"></label>
+  <label class="f">Ce qui est attendu<input type="text" name="c-desc" maxlength="300" value="${c.description}"></label>
+  <label class="f">Importance<select name="c-imp">${[['must_have', 'obligatoire'], ['nice_to_have', 'souhaité']].map(([k, l]) => html`<option value="${k}" ${k === c.importance ? new Safe('selected') : ''}>${l}</option>`)}</select></label>
+  <label class="f">Poids<select name="c-weight">${[1, 2, 3, 4, 5].map((n) => html`<option ${n === c.weight ? new Safe('selected') : ''}>${n}</option>`)}</select></label>
+  <button type="button" class="btn sm" data-do="dropCriterion" aria-label="Retirer le critère ${c.name}">Retirer</button><input type="hidden" name="c-cat" value="${c.category}"></li>`;
+function drawCriteria(criteria) {
+  $('#criteria').innerHTML = html`<div class="top"><div><h3>Critères et poids</h3><span class="small muted">Le poids va de 1 (secondaire) à 5 (essentiel).</span></div><button type="button" class="btn sm" data-do="resetCriteria">Rétablir les critères d'origine</button></div>
+    <ul class="list" id="crit-list" style="gap:12px">${criteria.map(critRow)}</ul>
+    <div class="row"><button type="button" class="btn sm" data-do="addCriterion">${icon(ICONS.plus)}Ajouter un critère</button><span class="small muted" id="crit-note" aria-live="polite"></span></div>`;
+}
+const readCriteria = () => [...document.querySelectorAll('.crit-row')].map((li) => { const v = (n) => $(`[name=c-${n}]`, li).value;
+  return { name: v('name').trim(), description: v('desc').trim() || v('name').trim(), importance: v('imp'), weight: +v('weight'), category: v('cat') }; });
+const sameCriteria = (a, b) => JSON.stringify(a) === JSON.stringify(b.map(({ name, description, importance, weight, category }) => ({ name, description, importance, weight, category })));
+async function readOffer() {
+  const text = $('#setup [name=text]').value; if (!text.trim()) throw new Error("Collez d'abord le texte de l'offre.");
+  $('#criteria').innerHTML = '<p class="small muted" aria-live="polite">Lecture de l\'offre…</p>';
+  try { const offer = await api('/offers/criteria', { offer_text: text }); $('#setup').offer = { key: '', text, criteria: offer.criteria }; drawCriteria(offer.criteria); }
+  catch (e) { $('#criteria').innerHTML = ''; throw e; }
 }
 function syncSetup() {
   const f = $('#setup form'); if (!f) return;
   const n = f.querySelectorAll('[name=cv]:checked').length;
   $('#cv-count').textContent = `${n} CV sélectionné(s)`;
-  $('#paste').hidden = f.elements.offer.value !== '';
-  $('.modal-foot .btn', f).disabled = !n;
+  const d = $('#setup'), key = f.elements.offer.value; $('#paste').hidden = key !== '';
+  if (key && d.offer?.key !== key) { d.offer = { key, criteria: S.offers.find((o) => o.id === key).criteria }; drawCriteria(d.offer.criteria); }
+  // Offre collée : les critères lus ne valent que pour le texte lu.
+  if (!key && d.offer && (d.offer.key !== '' || d.offer.text !== f.elements.text.value)) d.offer = null;
+  if (!d.offer) $('#criteria').innerHTML = '<p class="small muted">Lisez les critères pour les modifier avant la notation, ou lancez directement l\'analyse.</p>';
+  const rows = d.offer ? readCriteria() : null, note = $('#crit-note');
+  if (note) {
+    const known = new Set(d.offer.criteria.map((c) => `${c.name}|${c.description}`));
+    note.textContent = !rows.length ? 'Gardez au moins un critère.' : sameCriteria(rows, d.offer.criteria) ? "Critères proposés par l'agent, non modifiés."
+      : rows.every((c) => known.has(`${c.name}|${c.description}`)) ? 'Les notes déjà obtenues seront réutilisées : seul le score global est recalculé.'
+        : 'Un critère est nouveau ou reformulé : chaque CV sera noté de nouveau (environ 30 secondes par CV).';
+  }
+  $('.modal-foot .btn', f).disabled = !n || rows?.length === 0;
 }
 async function launch(body) {
   const { run_id } = await api('/recruiter/runs', body);
@@ -343,11 +387,15 @@ const copy = async (text) => { await navigator.clipboard.writeText(text); toast(
 const ACTIONS = {
   task: (i) => { S.task = +i; S.relevant = null; }, grade: (k) => saveAnnotation({ task_id: currentTask().id, grade: +k }),
   saveSearch: () => saveAnnotation({ task_id: currentTask().id, relevant: [...document.querySelectorAll('[data-change=relevant]:checked')].map((x) => x.value) }),
-  setup: openSetup, closeSetup: () => $('#setup').close(),
+  setup: () => openSetup(), editCriteria: () => openSetup(S.run.offer.criteria), readOffer: async () => { await readOffer(); syncSetup(); },
+  addCriterion: () => { if (document.querySelectorAll('.crit-row').length >= 12) { toast('12 critères au maximum.'); return; }
+    $('#crit-list').insertAdjacentHTML('beforeend', critRow({ name: '', description: '', importance: 'nice_to_have', weight: 3, category: 'other' })); $('#crit-list').lastElementChild.querySelector('input').focus(); syncSetup(); },
+  dropCriterion: (_, el) => { el.closest('.crit-row').remove(); syncSetup(); $('[data-do=addCriterion]').focus(); }, resetCriteria: () => { drawCriteria($('#setup').offer.criteria); syncSetup(); },
+  closeSetup: () => $('#setup').close(),
   demo: () => launch({ offer_id: DEMO.offer, cv_ids: DEMO.cvs.filter((id) => S.cvs.some((c) => c.id === id)) }),
-  retry: () => { const { offer_id, cv_ids, options, offer } = S.run;
-    if (!offer_id) { openSetup(); toast(`Recollez le texte de l'offre${offer ? ` « ${offer.title} »` : ''} pour relancer.`); return; }
-    return launch({ offer_id, cv_ids, ...options }); },
+  retry: () => { const { offer_id, offer_text, cv_ids, options, offer, criteria_mode } = S.run;
+    if (!offer_id && !offer_text) { openSetup(); toast(`Recollez le texte de l'offre${offer ? ` « ${offer.title} »` : ''} pour relancer.`); return; }
+    return launch({ offer_id, offer_text, cv_ids, criteria: EDITED[criteria_mode] ? offer.criteria : null, ...options }); },
   checkAll: (on) => { document.querySelectorAll('#cv-list input').forEach((i) => { i.checked = !!on; }); syncSetup(); },
   filter: (k) => { S.filter = k; }, select: (id) => { S.selected = id; }, interview: (id) => { S.interview = id; },
   keep: (id) => { const cur = S.shortlist || S.run.suggested_shortlist; S.shortlist = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]; },
@@ -383,19 +431,19 @@ document.addEventListener('keydown', guarded(async (e) => {
 const inDialog = (el) => !!el.closest('dialog');
 document.addEventListener('click', guarded(async (e) => {
   const el = e.target.closest('[data-do]'); if (!el || el.disabled) return;
-  await ACTIONS[el.dataset.do](el.dataset.arg); if (!inDialog(el)) render();
+  await ACTIONS[el.dataset.do](el.dataset.arg, el); if (!inDialog(el)) render();
 }));
 document.addEventListener('change', guarded(async (e) => {
   const fn = CHANGES[e.target.dataset.change]; if (fn) { const r = await fn(e.target); if (r !== false && !inDialog(e.target)) render(); }
   if (inDialog(e.target)) syncSetup();
 }));
-document.addEventListener('input', (e) => { const k = e.target.dataset.edit; if (k) S.edits[k] = e.target.value; });
+document.addEventListener('input', (e) => { const k = e.target.dataset.edit; if (k) S.edits[k] = e.target.value; if (inDialog(e.target)) syncSetup(); });
 document.addEventListener('submit', guarded(async (e) => {
   e.preventDefault(); const f = e.target;
   if (f.dataset.submit === 'ask') { const q = f.elements.q.value.trim(); if (q) await ACTIONS.ask(q); }
   if (f.dataset.submit === 'launch') {
-    const offer = f.elements.offer.value, on = (k) => f.elements[k].checked;
-    await launch({ offer_id: offer || null, offer_text: offer ? null : f.elements.text.value, cv_ids: [...f.querySelectorAll('[name=cv]:checked')].map((i) => i.value), anonymize: on('anonymize'), reflection: on('reflection'), use_guard: on('use_guard') });
+    const offer = f.elements.offer.value, base = $('#setup').offer, rows = base && readCriteria(), on = (k) => f.elements[k].checked;
+    await launch({ offer_id: offer || null, offer_text: offer ? null : f.elements.text.value, cv_ids: [...f.querySelectorAll('[name=cv]:checked')].map((i) => i.value), criteria: base && !sameCriteria(rows, base.criteria) ? rows : null, anonymize: on('anonymize'), reflection: on('reflection'), use_guard: on('use_guard') });
   }
 }));
 

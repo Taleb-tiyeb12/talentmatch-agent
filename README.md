@@ -8,7 +8,33 @@ Projet de fin de module *From LLMs to Agents* (IA générative). L'agent aide :
 
 Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
-> L'agent, l'API, l'interface et l'automatisation n8n sont terminés. L'évaluation est faite ([résultats et limites](eval/README.md)). Le [rapport](docs/rapport.md) présente les choix, les résultats et les limites. Le déroulé de la démo est dans [`docs/script-demo.md`](docs/script-demo.md).
+> L'agent, l'API, l'interface et l'automatisation n8n sont terminés. L'évaluation est faite ([résultats et limites](eval/README.md)). Le [rapport](docs/rapport.md) présente les choix, les résultats et les limites.
+
+## Aperçu
+
+Le projet se présente en captures d'écran. Une vidéo pourra être ajoutée plus tard, avec le [déroulé prévu](docs/script-demo.md).
+
+**Présélection** : classement, notes justifiées par des citations du CV, CV piégé signalé.
+
+![Présélection](docs/captures/preselection.png)
+
+**Trouver des offres** (mode candidat) : offres adaptées, écarts et lettre de motivation.
+
+![Mode candidat](docs/captures/candidat.png)
+
+**Évaluation** : résultats mesurés et leurs limites.
+
+![Évaluation](docs/captures/evaluation.png)
+
+<details><summary>Autres écrans : vue d'ensemble, comparateur, assistant</summary>
+
+![Vue d'ensemble](docs/captures/apercu.png)
+
+![Comparateur](docs/captures/comparateur.png)
+
+![Assistant](docs/captures/assistant.png)
+
+</details>
 
 ## Structure
 

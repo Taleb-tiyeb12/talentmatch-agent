@@ -226,6 +226,7 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 2. Les échantillons sont petits : 2 offres, 15 CV par offre, 6 CV pour la recherche.
 3. La notation varie d'une exécution à l'autre.
 4. Les CV sont en anglais et surtout issus de l'informatique.
+5. Les CV Kaggle sont anciens. L'agent compte un poste « Current » jusqu'à aujourd'hui, ce qui gonfle l'expérience affichée. Par exemple, CV013 affiche 15 ans, alors que son dernier poste commence en 2015 et que la date réelle du CV est inconnue.
 
 **Améliorations, par ordre de priorité**
 

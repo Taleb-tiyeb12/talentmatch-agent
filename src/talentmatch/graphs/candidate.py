@@ -1,6 +1,6 @@
 """Graphe LangGraph du mode candidat (Corrective / Adaptive RAG + reflection).
 
-    START → read_cv → make_query (HyDE) → retrieve (hybride + rerank) → grade ─┬─ pertinent → gap_analysis
+    START → read_cv → make_query (HyDE) → retrieve (hybride) → grade ─┬─ pertinent → gap_analysis
                          ↑                                                    ├─ rien, 1er essai → broaden_query ─┘(→ retrieve)
                          └────────────────────────────────────────────────────└─ rien, 2e essai → web_search (si clé Tavily)
     gap_analysis → write_letter → review_letter ─┬─ ok → END

@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF071",
+      "relevant": true,
+      "reason": "Candidate has 20 years of product design experience, Solidworks proficiency, mechanical engineering background, and experience designing oil field equipment, which aligns with designing lift equipment for aerial work platforms."
+    },
+    {
+      "offer_id": "OF054",
+      "relevant": false,
+      "reason": "The role requires software development skills in Python/Groovy and backend engineering, which are not present in the candidate’s skill set."
+    },
+    {
+      "offer_id": "OF140",
+      "relevant": false,
+      "reason": "This is a human resources recruiter position, unrelated to the candidate’s engineering background."
+    },
+    {
+      "offer_id": "OF059",
+      "relevant": false,
+      "reason": "Estimating engineering requires specific estimating experience in petrochemical or pipeline projects, which the candidate does not have."
+    },
+    {
+      "offer_id": "OF041",
+      "relevant": false,
+      "reason": "The position focuses on high‑speed signal test and electronics, areas outside the candidate’s mechanical engineering expertise."
+    }
+  ]
+}

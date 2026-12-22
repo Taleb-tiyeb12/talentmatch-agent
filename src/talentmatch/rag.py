@@ -70,7 +70,6 @@ def warm_up() -> None:
     """Charge les modèles et l'index une seule fois (~40 s), même si plusieurs recherches arrivent ensemble."""
     with _LOAD_LOCK:
         _store()
-        _reranker()
         _bm25()
 
 
@@ -100,9 +99,16 @@ def rerank(query: str, ids: list[str], top: int) -> list[tuple[str, float]]:
     return sorted(zip(ids, map(float, scores)), key=lambda x: -x[1])[:top]
 
 
-def search_offers(query: str, top: int = 5, mode: str = "hybrid_rerank", candidates: int = 20) -> list[dict]:
-    """Renvoie les `top` offres : [{id, title, function, score}]."""
+def search_offers(query: str, top: int = 5, mode: str = "hybrid", candidates: int = 20) -> list[dict]:
+    """Renvoie les `top` offres : [{id, title, function, score}].
+
+    L'hybride sans reranking est le réglage par défaut : sur les 10 CV du golden set, le cross-encoder (entraîné sur
+    des questions courtes) classe moins bien les offres (voir eval/README.md).
+    """
     warm_up()
+    if mode == "hybrid_rerank":
+        with _LOAD_LOCK:
+            _reranker()
     if mode == "dense":
         ranked = [(i, None) for i in dense_search(query, top)]
     elif mode == "bm25":

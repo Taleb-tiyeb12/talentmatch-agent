@@ -1,0 +1,404 @@
+{
+ "annotator": "claude-opus-5-6, à partir du texte des CV, sans voir l'extraction",
+ "rules": "« a|b » : l'une ou l'autre forme est acceptée. Les entreprises sont masquées dans le jeu Kaggle (« Company Name ») et ne sont pas évaluées.",
+ "cvs": {
+  "CV001": {
+   "experiences": [
+    {
+     "title": "Information Technology (Internship)",
+     "start": "July 2014",
+     "end": "September 2014"
+    },
+    {
+     "title": "Business Analyst",
+     "start": "September 2013",
+     "end": "December 2015"
+    },
+    {
+     "title": "Chief Executive Officer",
+     "start": "May 2012",
+     "end": "January 2015"
+    },
+    {
+     "title": "Campus Youth E-Service Volunteer",
+     "start": "September 2011",
+     "end": "June 2013"
+    }
+   ],
+   "education": [
+    {
+     "degree": "MBA|Master of Business Administration",
+     "field": null,
+     "institution": "Metropolitan State University",
+     "year": "2016"
+    },
+    {
+     "degree": "Bachelor of Science|Bachelors",
+     "field": "Information Management",
+     "institution": "National Taipei University of Nursing and Health Science",
+     "year": "2015"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Chinese",
+    "English",
+    "Japanese"
+   ]
+  },
+  "CV004": {
+   "experiences": [
+    {
+     "title": "Information Technology Manager/Analyst",
+     "start": "07/2006",
+     "end": "Current"
+    },
+    {
+     "title": "Manager",
+     "start": "06/2003",
+     "end": "06/2006"
+    },
+    {
+     "title": "Web Communications Manager",
+     "start": "01/1999",
+     "end": "01/2003"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Graduate Certificate",
+     "field": "Family Financial Planning",
+     "institution": "Iowa State University",
+     "year": null
+    },
+    {
+     "degree": "B.S|Bachelor of Science",
+     "field": "Marketing",
+     "institution": "Iowa State University",
+     "year": null
+    }
+   ],
+   "certifications": [
+    "Microsoft Front Page"
+   ],
+   "languages": []
+  },
+  "CV006": {
+   "experiences": [
+    {
+     "title": "Information Technology Coordinator",
+     "start": "May 2000",
+     "end": "Current"
+    },
+    {
+     "title": "Information Systems Manager",
+     "start": "January 1996",
+     "end": "Current"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Bachelor of Arts",
+     "field": "Business Management",
+     "institution": "Curry College",
+     "year": "1988"
+    }
+   ],
+   "certifications": [
+    "Microsoft Certified Professional",
+    "A+",
+    "SQL 2000 Design and Administration",
+    "Navision Report Writer"
+   ],
+   "languages": []
+  },
+  "CV008": {
+   "experiences": [
+    {
+     "title": "Director of Information technology",
+     "start": "Sep 2005",
+     "end": "Current"
+    },
+    {
+     "title": "Information technology Manager",
+     "start": "Sep 2003",
+     "end": "Sep 2005"
+    },
+    {
+     "title": "Information technology Manager",
+     "start": "Sep 1998",
+     "end": "Mar 2003"
+    }
+   ],
+   "education": [
+    {
+     "degree": "M.S|Master of Science|Masters of Science",
+     "field": "IT|Information Technology",
+     "institution": "CSUF|California State University",
+     "year": null
+    },
+    {
+     "degree": "B.S|Bachelor of Science|Bachelors of Science",
+     "field": "IT|Information Technology",
+     "institution": "UOP|University of Phoenix",
+     "year": null
+    }
+   ],
+   "certifications": [],
+   "languages": []
+  },
+  "CV011": {
+   "experiences": [
+    {
+     "title": "Information Technology Project Manager",
+     "start": "03/2019",
+     "end": "Current"
+    },
+    {
+     "title": "Agile Project Manager",
+     "start": "10/2014",
+     "end": "03/2019"
+    },
+    {
+     "title": "Release Manager",
+     "start": "10/2014",
+     "end": "03/2019"
+    },
+    {
+     "title": "Business Analyst / Scrum Master",
+     "start": "10/2014",
+     "end": "03/2019"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Master of Arts",
+     "field": "International Affairs",
+     "institution": "American University",
+     "year": "2011"
+    },
+    {
+     "degree": "Master of Arts",
+     "field": "Natural Resources",
+     "institution": "American University",
+     "year": "2011"
+    },
+    {
+     "degree": "Bachelor of Arts",
+     "field": "Biological Sciences",
+     "institution": "Clemson University",
+     "year": "2008"
+    }
+   ],
+   "certifications": [
+    "Agilist",
+    "Project Management Professional|PMP"
+   ],
+   "languages": [
+    "Spanish"
+   ]
+  },
+  "CV014": {
+   "experiences": [
+    {
+     "title": "Director of Information Technology",
+     "start": "01/2015",
+     "end": "Current"
+    },
+    {
+     "title": "Network Engineer/I.T. Manager",
+     "start": "01/2013",
+     "end": "01/2015"
+    },
+    {
+     "title": "Network Administrator/Help Desk Manager",
+     "start": "01/2010",
+     "end": "01/2013"
+    },
+    {
+     "title": "Help Desk Analyst",
+     "start": "01/2010",
+     "end": null
+    },
+    {
+     "title": "Help Desk Support/IT Technician/Network Admin",
+     "start": "01/2009",
+     "end": null
+    }
+   ],
+   "education": [
+    {
+     "degree": "B.S|Bachelor of Science",
+     "field": "Computer Networking Systems",
+     "institution": "ITT Technical Institute",
+     "year": null
+    }
+   ],
+   "certifications": [
+    "CCNA|Cisco Certified Network Associate"
+   ],
+   "languages": []
+  },
+  "CV015": {
+   "experiences": [
+    {
+     "title": "Training Manager",
+     "start": "08/2011",
+     "end": "09/2015"
+    },
+    {
+     "title": "Owner/Partner Defense Contractor",
+     "start": "10/2006",
+     "end": "07/2011"
+    },
+    {
+     "title": "Program Administrator II, Project Manager. Training Specialist II",
+     "start": "01/2004",
+     "end": "09/2006"
+    },
+    {
+     "title": "Role Player",
+     "start": "01/2003",
+     "end": "01/2004"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Bachelor of Arts",
+     "field": "Theology",
+     "institution": "University of the South",
+     "year": "2007"
+    },
+    {
+     "degree": "Associate|Associates",
+     "field": "Office Automation/Computer Specialist",
+     "institution": "Coleman University",
+     "year": "1989"
+    }
+   ],
+   "certifications": [
+    "Train the Trainer"
+   ],
+   "languages": []
+  },
+  "CV016": {
+   "experiences": [
+    {
+     "title": "Director of Information Technology",
+     "start": "11/2012",
+     "end": "Current"
+    },
+    {
+     "title": "Senior Consulting IT Program Manager",
+     "start": "12/2014",
+     "end": "12/2020"
+    },
+    {
+     "title": "Business Products Specialist",
+     "start": "05/2008",
+     "end": "11/2012"
+    },
+    {
+     "title": "Product Design Project Team Lead",
+     "start": "11/2000",
+     "end": "06/2004"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Master of Science",
+     "field": "Information Technology Management",
+     "institution": "Western Governors University",
+     "year": "2019"
+    },
+    {
+     "degree": "Bachelor of Science",
+     "field": "Business Administration and Management",
+     "institution": "University Of South Carolina",
+     "year": "2004"
+    }
+   ],
+   "certifications": [
+    "CAPM|Certified Associate in Project Management"
+   ],
+   "languages": []
+  },
+  "CV020": {
+   "experiences": [
+    {
+     "title": "Engineering Supervisor",
+     "start": "June 2010",
+     "end": "Current"
+    },
+    {
+     "title": "Design Engineer",
+     "start": "June 2007",
+     "end": "June 2010"
+    },
+    {
+     "title": "Project Engineer",
+     "start": "August 2006",
+     "end": "May 2007"
+    }
+   ],
+   "education": [
+    {
+     "degree": "BS|Bachelor of Science",
+     "field": "Mechanical Engineering",
+     "institution": "University of Texas",
+     "year": "2006"
+    }
+   ],
+   "certifications": [
+    "FE"
+   ],
+   "languages": []
+  },
+  "CV021": {
+   "experiences": [
+    {
+     "title": "E-Learning Designer",
+     "start": "July 2015",
+     "end": "Current"
+    },
+    {
+     "title": "Instructional Designer",
+     "start": "May 2009",
+     "end": "June 2015"
+    },
+    {
+     "title": "Trainer",
+     "start": "January 1991",
+     "end": "April 2009"
+    }
+   ],
+   "education": [
+    {
+     "degree": "Master of Science",
+     "field": "Instructional Design and Technology",
+     "institution": "Western Illinois University",
+     "year": "2015"
+    },
+    {
+     "degree": "Master of Science",
+     "field": "Computer Science",
+     "institution": "DePaul University",
+     "year": "1994"
+    },
+    {
+     "degree": "Bachelor of Science",
+     "field": "Facilities Planning and Management",
+     "institution": "Pennsylvania State University",
+     "year": "1984"
+    }
+   ],
+   "certifications": [
+    "IBM Database",
+    "IBM Application Development",
+    "IBM Technology Expert",
+    "NIH Protecting Human Research Participants"
+   ],
+   "languages": []
+  }
+ }
+}

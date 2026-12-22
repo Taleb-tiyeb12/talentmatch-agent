@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF095",
+      "relevant": true,
+      "reason": "Candidate has extensive experience in digital marketing, social media, and client-facing sales, aligning with the role's focus on social media account management."
+    },
+    {
+      "offer_id": "OF105",
+      "relevant": true,
+      "reason": "Candidate's background in website development, SEO, and content strategy provides a solid foundation for UX design responsibilities."
+    },
+    {
+      "offer_id": "OF081",
+      "relevant": true,
+      "reason": "Candidate's SEO, PPC, analytics, and marketing experience aligns with the analytics and growth focus of the role."
+    },
+    {
+      "offer_id": "OF138",
+      "relevant": false,
+      "reason": "Candidate lacks recruiting and HR experience required for a head of talent role."
+    },
+    {
+      "offer_id": "OF086",
+      "relevant": false,
+      "reason": "Candidate does not have specific marketing operations or project management experience required for this supervisory role."
+    }
+  ]
+}

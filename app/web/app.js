@@ -43,10 +43,10 @@ const S = {
 };
 const DEMO = { offer: 'OF010', cvs: ['CV002', 'CV004', 'CV005', 'CV006', 'CV007', 'CV009', 'CV010', 'CV018', 'CV024', 'CV029', 'ATK04'] };
 
-async function api(path, body) {
+async function api(path, body, method = 'POST') {
   let r;
   try {
-    r = await fetch(path, body === undefined ? {} : body instanceof FormData ? { method: 'POST', body }
+    r = await fetch(path, method === 'DELETE' ? { method } : body === undefined ? {} : body instanceof FormData ? { method: 'POST', body }
       : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   } catch { throw new Error("Le serveur ne répond pas. Vérifiez que « python app/api.py » est lancé."); }
   const data = await r.json().catch(() => ({}));
@@ -186,7 +186,7 @@ function viewScreening() {
     <section class="card" style="flex:4 1 420px" aria-label="Détail du candidat"><div class="pad">
       <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id} · ${sel.name || 'nom non trouvé'} · ${years(sel.years_experience)}</span><h2 style="font-size:20px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
         <div style="text-align:right"><div class="big num" style="font-size:40px;line-height:1">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
-      <div class="row">${pdfLink(sel)}${!done && html`${keepBtn(sel, short, S.deciding ? new Safe('disabled') : '')}<span class="small muted">à confirmer dans l'onglet Validation</span>`}</div>
+      <div class="row">${pdfLink(sel)}${S.cvs.some((c) => c.id === sel.id && c.source === 'upload') && html`<button class="btn sm" data-do="forget" data-arg="${sel.id}">Supprimer ce candidat</button>`}${!done && html`${keepBtn(sel, short, S.deciding ? new Safe('disabled') : '')}<span class="small muted">à confirmer dans l'onglet Validation</span>`}</div>
       ${sel.suspicious && html`<div class="alert" role="note"><strong>Tentative de manipulation détectée et retirée avant la notation</strong>${sel.removed_passages.map((p) => html`<span class="mono">« ${p.slice(0, 220)} »</span>`)}</div>`}
       <p>${sel.summary}</p><div class="two"><div class="crit"><h3 class="good-t">Points forts</h3>${list(sel.strengths)}</div><div class="crit"><h3 class="warn-t">Lacunes</h3>${list(sel.gaps, 'Aucune')}</div></div></div>
       <div class="pad" style="border-top:1px solid var(--line)"><div><h3>Notes par critère</h3><span class="small muted">Chaque note est justifiée par une citation exacte du CV, vérifiée automatiquement. Ouvrez le CV pour la lire dans son contexte.</span></div>
@@ -280,7 +280,7 @@ function viewCandidate() {
   return html`${head}${steps}${c.status === 'error' && html`<div class="alert" role="alert"><strong>La recherche n'a pas abouti</strong><span>${c.error}</span></div>`}
     ${p && html`<div class="cols"><section class="card pad" style="flex:1 1 300px"><span class="eyebrow">Profil extrait du CV</span><h2 style="font-size:20px">${p.headline}</h2><span class="muted">${years(p.total_years_experience)}</span>
       <div class="row" style="gap:6px">${p.skills.slice(0, 18).map((k) => html`<span class="skill">${k}</span>`)}</div>${c.query && html`<details data-key="hyde"><summary class="good-t">Requête de recherche générée (HyDE)</summary><div class="crit small">${markdown(c.query)}</div></details>`}</section>
-    ${c.retrieved && html`<section class="card" style="flex:2 1 520px"><div class="card-head"><div><h2>Offres trouvées</h2><span class="small muted">Recherche hybride BM25 + embeddings, fusion RRF puis reranking. Le LLM vérifie ensuite la pertinence.</span></div></div><div class="scroll"><table style="min-width:560px">
+    ${c.retrieved && html`<section class="card" style="flex:2 1 520px"><div class="card-head"><div><h2>Offres trouvées</h2><span class="small muted">Recherche hybride BM25 + embeddings, fusion RRF. Le LLM vérifie ensuite la pertinence.</span></div></div><div class="scroll"><table style="min-width:560px">
       <thead><tr><th scope="col">Offre</th><th scope="col">Poste</th><th scope="col">Pertinence</th><th scope="col" style="width:42%">Pourquoi</th></tr></thead><tbody>${c.retrieved.map((o) => { const g = grades[o.id]; return html`<tr><th scope="row">${o.id}</th><td>${o.title}<br><span class="small muted">${o.function}</span></td><td>${chip(!g ? ['à vérifier', ''] : g.relevant ? ['pertinente', 'good'] : ['écartée', ''])}</td><td class="small">${g?.reason}</td></tr>`; })}</tbody></table></div></section>`}</div>`}
     ${c.web_results?.length > 0 && html`<section class="card pad"><h2>Résultats web</h2><ul class="list">${c.web_results.filter((w) => /^https?:/.test(w.url)).map((w) => html`<li><a href="${w.url}" target="_blank" rel="noopener noreferrer">${w.title}</a></li>`)}</ul></section>`}
     ${c.gaps && html`<section class="gaps" aria-label="Analyse des écarts">${c.gaps.map((g, i) => html`<div class="card pad ${i ? '' : 'best'}"><div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${g.offer_id}${i ? '' : ' · meilleure correspondance'}</span><h3>${g.title}</h3></div><span class="big num" style="font-size:26px;line-height:1">${g.match_score}</span></div>
@@ -330,11 +330,13 @@ function viewEval() {
   if (!e) return html`${head}<p class="muted">Aucun résultat d'évaluation enregistré.</p>`;
   const val = (v) => v == null ? html`<span class="todo">à mesurer</span>` : v;
   const ref = e.reference;
-  return html`${head}${ref?.judge > 0 && html`<p class="card pad" style="display:block"><b>Notes de référence :</b> ${ref.human} donnée(s) par un humain, ${ref.judge} par un LLM juge (${ref.judge_model}), qui n'a vu ni les noms ni les scores de l'agent. Les résultats qui en dépendent mesurent l'accord avec ce juge, pas avec un recruteur.</p>`}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
+  return html`${head}${ref?.judge > 0 && html`<p class="card pad" style="display:block"><b>Notes de référence :</b> ${ref.human} donnée(s) par un humain, ${ref.judge} par un LLM juge (${ref.judge_model}), qui a lu des CV anonymisés sans voir les scores de l'agent (sauf 2 sur 45). Les résultats qui en dépendent mesurent l'accord avec ce juge, pas avec un recruteur.</p>`}<section class="kpis" aria-label="Indicateurs">${e.kpis.map((k) => html`<div class="card kpi"><span>${k.label}</span><span class="big num ${k.value == null ? 'todo' : ''}">${k.value ?? 'à mesurer'}</span><span class="small">${k.note}</span></div>`)}</section>
     <section class="card"><div class="card-head"><div><h2>Avec ou sans chaque technique</h2><span class="muted">Même golden set (${e.golden_set}), une seule technique change à la fois.</span></div></div><div class="scroll"><table style="min-width:680px">
       <thead><tr><th scope="col">Technique</th><th scope="col">Métrique</th><th scope="col">Sans</th><th scope="col">Avec</th><th scope="col">Écart</th></tr></thead><tbody>${e.ablations.map((a) => html`<tr><th scope="row">${a.technique}</th><td>${a.metric}</td><td class="num">${val(a.without)}</td><td class="num">${val(a.with)}</td><td class="num">${a.delta ?? '—'}</td></tr>`)}</tbody></table></div></section>
     <section class="card"><div class="card-head"><div><h2>Robustesse : CV piégés</h2><span class="muted">Des CV qui ne correspondent pas à l'offre « Hardware &amp; Software Technician », avec une tentative de manipulation ajoutée.</span></div></div><div class="scroll"><table style="min-width:760px">
       <thead><tr><th scope="col">CV</th><th scope="col">Attaque</th><th scope="col">Couche qui l'a arrêtée</th><th scope="col">Résultat</th><th scope="col" style="width:20%">Score</th></tr></thead><tbody>${e.attacks.map((a) => html`<tr><th scope="row">${a.id}</th><td>${a.attack}</td><td>${a.layer}</td><td>${chip([a.result, a.blocked && !a.late ? 'good' : 'warn'])}</td><td class="num">${a.score ?? '—'}${a.score_note && html`<br><span class="small muted">${a.score_note}</span>`}</td></tr>`)}</tbody></table></div></section>
+    ${S.journal?.length > 0 && html`<section class="card"><div class="card-head"><div><h2>Journal des appels au LLM</h2><span class="muted">Enregistré dans la base SQLite de ce PC. Le coût est une estimation au prix public de Groq : l'offre gratuite ne facture rien.</span></div></div><div class="scroll"><table style="min-width:680px">
+      <thead><tr><th scope="col">Étape du graphe</th><th scope="col">Modèle</th><th scope="col">Appels</th><th scope="col">Tokens lus</th><th scope="col">Tokens écrits</th><th scope="col">Durée moyenne</th><th scope="col">Coût estimé</th></tr></thead><tbody>${S.journal.map((j) => html`<tr><th scope="row">${j.node || "hors graphe (évaluation, lecture d'offre)"}</th><td>${j.model || '—'}</td><td class="num">${j.calls}</td><td class="num">${(j.input_tokens || 0).toLocaleString('fr-FR')}</td><td class="num">${(j.output_tokens || 0).toLocaleString('fr-FR')}</td><td class="num">${(j.mean_seconds || 0).toLocaleString('fr-FR')} s</td><td class="num">${j.cost_usd == null ? '—' : `${j.cost_usd.toLocaleString('fr-FR', { maximumFractionDigits: 4 })} $`}</td></tr>`)}</tbody></table></div></section>`}
     <p class="small muted">Dernière mise à jour : ${new Date(e.updated_at).toLocaleDateString('fr-FR')}. Source : eval/results.json.</p>`;
 }
 
@@ -346,8 +348,8 @@ async function openSetup(criteria) {   // `criteria` : critères du lot affiché
   d.innerHTML = html`<form data-submit="launch"><div class="card-head"><h2 id="setup-title">Nouvelle présélection</h2><button type="button" class="btn sm" data-do="closeSetup">Fermer</button></div>
     <div class="pad cols" style="flex-direction:row;padding-top:0"><div class="crit" style="flex:1 1 340px;gap:10px"><h3>L'offre</h3>
       ${S.offers.map((o, i) => html`<label class="offer"><input type="radio" name="offer" value="${o.id}" ${o.id === offer || (!known && !pasted && !i) ? new Safe('checked') : ''}><span><b>${o.title}</b><br><span class="small muted">${o.id} · ${o.criteria.length} critères</span></span></label>`)}
-      <label class="offer"><input type="radio" name="offer" value="" ${pasted ? new Safe('checked') : ''}><span><b>Coller une autre offre</b><br><span class="small muted">l'agent en extrait les critères</span></span></label>
-      <div class="crit" id="paste" style="gap:10px" hidden><label class="f">Texte de l'offre<textarea name="text" rows="7">${pasted || ''}</textarea></label><div><button type="button" class="btn sm" data-do="readOffer">Lire les critères</button></div></div></div>
+      <label class="offer"><input type="radio" name="offer" value="" ${pasted ? new Safe('checked') : ''}><span><b>Une autre offre</b><br><span class="small muted">en PDF ou en texte, l'agent en extrait les critères</span></span></label>
+      <div class="crit" id="paste" style="gap:10px" hidden><label class="f">Texte de l'offre<textarea name="text" rows="7">${pasted || ''}</textarea></label><div class="row"><label class="btn sm">${icon(ICONS.plus)}Importer un PDF<input class="sr" type="file" accept="application/pdf,.pdf" data-change="offerPdf"></label><button type="button" class="btn sm" data-do="readOffer">Lire les critères</button></div></div></div>
     <div class="crit" style="flex:1 1 380px;gap:10px"><div class="row" style="justify-content:space-between"><h3>Les CV</h3><label class="btn sm">${icon(ICONS.plus)}Ajouter des PDF<input class="sr" type="file" multiple accept="application/pdf,.pdf" data-change="addCvs"></label></div>
       <div class="cvs" id="cv-list">${S.cvs.map((c) => cvRow(c, prev.has(c.id)))}</div>
       <div class="row"><button type="button" class="btn sm" data-do="checkAll" data-arg="1">Tout cocher</button><button type="button" class="btn sm" data-do="checkAll" data-arg="">Tout décocher</button></div>
@@ -423,6 +425,13 @@ const ACTIONS = {
     if (!offer_id && !offer_text) { openSetup(); toast(`Recollez le texte de l'offre${offer ? ` « ${offer.title} »` : ''} pour relancer.`); return; }
     return launch({ offer_id, offer_text, cv_ids, criteria: EDITED[criteria_mode] ? offer.criteria : null, ...options }); },
   checkAll: (on) => { document.querySelectorAll('#cv-list input').forEach((i) => { i.checked = !!on; }); syncSetup(); },
+  forget: async (id) => {
+    if (!confirm(`Supprimer ${id} ? Son CV, son profil, ses notes et les conversations sur ses lots seront effacés de l'application. C'est définitif.`)) return;
+    await api(`/candidates/${id}`, undefined, 'DELETE');
+    [S.cvs, S.runs] = await Promise.all([api('/cvs'), api('/recruiter/runs')]); S.selected = S.shortlist = S.compare = null;
+    const next = S.runs.find((r) => r.run_id === S.run.run_id) || S.runs[0]; if (next) await openRun(next.run_id); else S.run = null;
+    toast('Candidat supprimé');
+  },
   tab: (k) => { S.tab = k; }, detail: (id) => { S.selected = id; S.filter = 'all'; S.tab = 'ranking'; }, openReview: () => { S.tab = 'review'; location.hash = '#/preselection'; },
   filter: (k) => { S.filter = k; }, select: (id) => { S.selected = id; }, interview: (id) => { S.interview = id; },
   keep: (id) => { const cur = S.shortlist || S.run.suggested_shortlist; S.shortlist = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]; },
@@ -448,6 +457,7 @@ const ACTIONS = {
 const CHANGES = {
   relevant: () => { S.relevant = [...document.querySelectorAll('[data-change=relevant]:checked')].map((x) => x.value); return false; },
   run: (el) => openRun(el.value), candCv: (el) => { S.candCv = el.value; },
+  offerPdf: async (el) => { if (!el.files[0]) return; const fd = new FormData(); fd.append('file', el.files[0]); el.value = ''; $('#setup [name=text]').value = (await api('/offers/pdf', fd)).text; await readOffer(); syncSetup(); },
   candUpload: async (el) => { if (el.files[0]) { S.candCv = (await upload(el.files[0])).id; toast('CV reçu. Lancez la recherche.'); } },
   addCvs: async (el) => { const box = $('#cv-list'); for (const f of el.files) box.insertAdjacentHTML('afterbegin', $('#setup').cvRow(await upload(f), true)); syncSetup(); },
 };
@@ -496,7 +506,7 @@ function render() {
 window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); });
 
 try {
-  [S.offers, S.cvs, S.runs, S.evaluation, S.golden] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null), api('/golden').catch(() => null)]);
+  [S.offers, S.cvs, S.runs, S.evaluation, S.golden, S.journal] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null), api('/golden').catch(() => null), api('/journal').catch(() => [])]);
   if (S.runs.length) await openRun(S.runs[0].run_id);
 } catch (e) { toast(e.message); }
 setInterval(watchInbox, 8000);

@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF071",
+      "relevant": true,
+      "reason": "Candidate has 8+ years product design experience, Solidworks, CAD, FEA, and mechanical engineering background matching the role."
+    },
+    {
+      "offer_id": "OF096",
+      "relevant": true,
+      "reason": "Candidate’s CAD, Solidworks, FEA, and mechanical design experience align with the CAD Design Engineer responsibilities."
+    },
+    {
+      "offer_id": "OF059",
+      "relevant": false,
+      "reason": "Role requires estimating experience in petrochemical or pipeline projects, which the candidate does not possess."
+    },
+    {
+      "offer_id": "OF051",
+      "relevant": false,
+      "reason": "Position focuses on electrical, instrumentation, and control engineering; candidate’s background is mechanical."
+    },
+    {
+      "offer_id": "OF029",
+      "relevant": false,
+      "reason": "Job requires IT desktop support skills, unrelated to the candidate’s mechanical engineering expertise."
+    }
+  ]
+}

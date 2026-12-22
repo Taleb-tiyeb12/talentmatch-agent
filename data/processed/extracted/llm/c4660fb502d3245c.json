@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF142",
+      "relevant": true,
+      "reason": "Candidate has 21 years HR experience, including HR Generalist and HR Assistant roles, matching the HR Generalist position."
+    },
+    {
+      "offer_id": "OF145",
+      "relevant": true,
+      "reason": "Candidate’s HR background and payroll skill make them a realistic fit for a Payroll Specialist/HR Generalist role."
+    },
+    {
+      "offer_id": "OF141",
+      "relevant": true,
+      "reason": "Experience in advising managers on policy and handling employee relations aligns with the HR Advisor responsibilities."
+    },
+    {
+      "offer_id": "OF139",
+      "relevant": true,
+      "reason": "Candidate has recruiting and hiring experience, suitable for a Recruiter role."
+    },
+    {
+      "offer_id": "OF132",
+      "relevant": false,
+      "reason": "Candidate’s background is HR-focused, lacking accounting or bookkeeping experience required for an Accounting Clerk."
+    }
+  ]
+}

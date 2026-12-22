@@ -22,6 +22,9 @@ Docker Desktop doit être lancé. Depuis la racine du projet :
 docker compose -f n8n/docker-compose.yml up -d
 docker exec talentmatch-n8n n8n import:workflow --input=/workflows/candidatures.json
 docker exec talentmatch-n8n n8n publish:workflow --id=talentmatchCandid
+docker exec talentmatch-n8n n8n import:workflow --input=/workflows/recap-quotidien.json
+docker exec talentmatch-n8n n8n publish:workflow --id=talentmatchRecap0
+docker restart talentmatch-n8n
 ```
 
 Attendre une trentaine de secondes après la première commande, le temps que n8n démarre.
@@ -37,6 +40,9 @@ Ouvrir ensuite http://localhost:5678 et créer le compte propriétaire : il est 
      regroupées par offre et se valident dans **Présélection**, comme un lot habituel. Une page ouverte se met à jour en
      une dizaine de secondes. Après la validation, les candidatures suivantes ouvrent un nouveau lot ;
    - dans n8n, onglet **Data tables**, tableau **Candidatures**. La colonne `cv_id` est l'identifiant affiché dans l'application.
+
+**Bilan du jour :** le workflow « Récapitulatif quotidien » écrit chaque soir à 18 h une ligne dans le tableau **Recapitulatifs**
+(reçues, prioritaires, suspectes, en erreur, à valider), sans aucun nom. L'agent et Docker doivent être allumés à cette heure.
 
 Le même fichier déposé deux fois pour une offre n'apparaît qu'une fois dans le lot ouvert, mais il a deux lignes dans le tableau n8n.
 

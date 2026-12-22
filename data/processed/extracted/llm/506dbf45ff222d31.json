@@ -1,0 +1,57 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF010",
+      "match_score": 57,
+      "matched": [
+        "2 years professional hardware/helpdesk experience",
+        "Experience in hardware troubleshooting",
+        "Effectively communicate with co-workers both verbally and in writing",
+        "Ability to troubleshoot a wide range of software and hardware problems"
+      ],
+      "missing": [
+        "Windows network administration in a domain environment",
+        "Be on call one weekend per month for emergency support",
+        "Desire to develop software"
+      ],
+      "advice": "Obtain hands‑on experience or certification in Windows domain administration (e.g., Microsoft Certified: Windows Server Fundamentals) and be prepared for on‑call weekend duties."
+    },
+    {
+      "offer_id": "OF043",
+      "match_score": 80,
+      "matched": [
+        "Hardware troubleshooting",
+        "Network infrastructure support",
+        "Desktop software installation and configuration",
+        "End‑user training and assistance",
+        "Server‑room operations",
+        "Active Directory (LDAP) knowledge",
+        "Patch management",
+        "PC assembly and deployment"
+      ],
+      "missing": [
+        "Backup and storage system management",
+        "Telephony system support",
+        "Core line‑of‑business application provisioning",
+        "Site cabling infrastructure troubleshooting",
+        "Monitoring of communication systems"
+      ],
+      "advice": "Add experience with backup/storage solutions and telephony equipment (e.g., Cisco Unified Communications) to cover the remaining gaps."
+    },
+    {
+      "offer_id": "OF027",
+      "match_score": 40,
+      "matched": [
+        "1‑3 years of customer‑facing technical support",
+        "Knowledge of LDAP/Active Directory"
+      ],
+      "missing": [
+        "Strong knowledge of Microsoft Windows Server products",
+        "Strong knowledge of Microsoft IIS",
+        "Experience with Microsoft SQL Server/database fundamentals",
+        "2‑3 years experience in software product support environment"
+      ],
+      "advice": "Gain exposure to Microsoft Server technologies (Windows Server, IIS, SQL Server) through training or a role that involves supporting Microsoft‑based software products."
+    }
+  ]
+}

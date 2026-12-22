@@ -1,0 +1,38 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF071",
+      "match_score": 70,
+      "matched": [
+        "BS in Mechanical Engineering",
+        "Solidworks CAD experience",
+        "8 years product design experience",
+        "Mechanical aptitude demonstrated through leadership and design work",
+        "Experience with heavy equipment (oil field valves)"
+      ],
+      "missing": [
+        "Excellent written and verbal communication skills",
+        "Strong organizational and prioritization skills",
+        "Specific experience designing mechanical, hydraulic, and electrical systems for lift equipment",
+        "Explicit knowledge of heavy equipment service expectations"
+      ],
+      "advice": "Add concrete examples of your written/verbal communication and organizational abilities in your resume or cover letter, and highlight any transferable experience with lift or heavy equipment systems."
+    },
+    {
+      "offer_id": "OF096",
+      "match_score": 80,
+      "matched": [
+        "Solidworks, AutoCAD, ProE CAD skills",
+        "FEA experience (Ansys, Algore)",
+        "8 years mechanical product design experience",
+        "Experience creating detailed 3D drawings and documentation",
+        "Strong attention to detail demonstrated through testing and QA"
+      ],
+      "missing": [
+        "Direct experience with automotive/chassis or Formula SAE projects",
+        "Experience integrating mechanical design with electronic systems"
+      ],
+      "advice": "Showcase your CAD and FEA portfolio and, if possible, reference any related automotive or interdisciplinary projects; if none, state your willingness to quickly acquire chassis design knowledge."
+    }
+  ]
+}

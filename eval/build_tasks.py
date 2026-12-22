@@ -31,7 +31,7 @@ def main() -> None:
     rng = random.Random(42)
     index = {r["id"]: r for r in load_jsonl(PROCESSED_DIR / "cvs_index.jsonl")}
     tasks = []
-    for offer_id in ("OF020", "OF010"):
+    for offer_id in ("OF020", "OF010", "OF003"):
         cvs = list(SCREENING[offer_id])
         rng.shuffle(cvs)
         tasks += [{"id": f"screen/{offer_id}/{c}", "type": "screen", "offer_id": offer_id, "cv_id": c} for c in cvs]

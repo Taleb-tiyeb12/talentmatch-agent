@@ -1,0 +1,68 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF142",
+      "match_score": 75,
+      "matched": [
+        "HR administration",
+        "HR policies development",
+        "Employee handbook creation",
+        "Benefits administration",
+        "Employee relations management",
+        "Performance appraisal design",
+        "Recruitment and new hire orientation",
+        "Confidential personnel records handling"
+      ],
+      "missing": [
+        "HRIS management (e.g., HRIS system operation)",
+        "Conducting formal investigations",
+        "FMLA and ADA compliance knowledge",
+        "Healthcare industry experience"
+      ],
+      "advice": "Highlight any experience you have with HRIS tools or take a short online HRIS fundamentals course to demonstrate capability in system management."
+    },
+    {
+      "offer_id": "OF145",
+      "match_score": 60,
+      "matched": [
+        "Payroll scheduling and processing (general)",
+        "Recruitment and screening",
+        "New hire orientation",
+        "Benefits administration",
+        "Employee relations",
+        "Record keeping"
+      ],
+      "missing": [
+        "ADP or other payroll software operation",
+        "Bi‑weekly payroll processing",
+        "Payroll reconciliation and audit",
+        "Unemployment claims processing",
+        "State/Government quarterly reporting",
+        "I‑9 compliance and employment poster maintenance",
+        "Benefits communication to staff"
+      ],
+      "advice": "Obtain a basic certification or hands‑on training in ADP payroll processing to fill the technical payroll gap."
+    },
+    {
+      "offer_id": "OF141",
+      "match_score": 65,
+      "matched": [
+        "Employee relations advisory",
+        "Recruitment and selection",
+        "Performance management",
+        "Termination processes",
+        "Policy and handbook development",
+        "Coaching and employee counseling"
+      ],
+      "missing": [
+        "Compensation analysis and advice",
+        "Training and development program design",
+        "Labour relations expertise",
+        "Disability and attendance management",
+        "Interpretation of HR legislation and regulations",
+        "Senior advisory experience"
+      ],
+      "advice": "Develop a concise portfolio of cases where you advised on compensation or disciplinary matters to showcase advisory depth for senior HR advisor roles."
+    }
+  ]
+}

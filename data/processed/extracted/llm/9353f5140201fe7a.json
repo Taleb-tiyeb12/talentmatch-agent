@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF010",
+      "relevant": true,
+      "reason": "Candidate has >2 years of hardware and helpdesk experience, network and OS troubleshooting, and domain admin skills."
+    },
+    {
+      "offer_id": "OF005",
+      "relevant": false,
+      "reason": "Candidate lacks required 6-7 years of network engineering experience and specific routing/VoIP expertise."
+    },
+    {
+      "offer_id": "OF043",
+      "relevant": true,
+      "reason": "Candidate's experience in hardware, software troubleshooting, network infrastructure, and server room operations aligns with ICT Technician duties."
+    },
+    {
+      "offer_id": "OF117",
+      "relevant": false,
+      "reason": "Candidate does not meet language requirement (Russian fluency)."
+    },
+    {
+      "offer_id": "OF033",
+      "relevant": true,
+      "reason": "Candidate has AD, network, and support experience suitable for technical support tasks, though specific email hosting experience not listed."
+    }
+  ]
+}

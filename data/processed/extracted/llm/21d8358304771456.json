@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF107",
+      "relevant": true,
+      "reason": "Candidate has 10+ years sales and customer service experience, plus technical skills (HTML, C) that align with IT sales responsibilities."
+    },
+    {
+      "offer_id": "OF120",
+      "relevant": false,
+      "reason": "Job requires advanced digital printing operations; candidate lacks printing or machine operation experience."
+    },
+    {
+      "offer_id": "OF121",
+      "relevant": true,
+      "reason": "Candidate’s sales, customer service, and tech background fits a customer success role in software."
+    },
+    {
+      "offer_id": "OF042",
+      "relevant": false,
+      "reason": "Position demands .NET MVC development skills; candidate has no programming or .NET experience."
+    },
+    {
+      "offer_id": "OF105",
+      "relevant": false,
+      "reason": "UX design role requires specific UX experience; candidate has general design tools but no UX or eCommerce design background."
+    }
+  ]
+}

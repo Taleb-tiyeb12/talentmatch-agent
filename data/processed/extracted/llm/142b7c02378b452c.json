@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF025",
+      "relevant": true,
+      "reason": "Candidate has extensive .NET MVC and JavaScript experience matching required skills."
+    },
+    {
+      "offer_id": "OF050",
+      "relevant": true,
+      "reason": "Candidate meets 7+ years web dev and .NET MVC, though lacks NoSQL and MV* frameworks, still realistic."
+    },
+    {
+      "offer_id": "OF042",
+      "relevant": true,
+      "reason": "Candidate's .NET MVC and JavaScript background aligns with role, missing some advanced patterns but still applicable."
+    },
+    {
+      "offer_id": "OF034",
+      "relevant": true,
+      "reason": "Candidate's .NET, C#, MVC, and TFS experience fits the position requirements."
+    },
+    {
+      "offer_id": "OF040",
+      "relevant": false,
+      "reason": "Candidate lacks NodeJS, NoSQL, and modern front-end frameworks, making the role unsuitable."
+    }
+  ]
+}

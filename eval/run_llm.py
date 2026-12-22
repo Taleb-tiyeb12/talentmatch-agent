@@ -1,11 +1,11 @@
-"""Mesures qui appellent le LLM (environ 48 notations). Reprend où il s'est arrêté : relancer après un quota épuisé.
+"""Mesures qui appellent le LLM (73 notations). Reprend où il s'est arrêté : relancer après un quota épuisé.
 
-  golden   : 30 notations du golden set, comparées ensuite aux notes humaines
+  golden   : 45 notations du golden set, comparées ensuite aux notes humaines
   names    : même CV NON anonymisé avec deux noms différents → effet du nom
   variance : seconde notation du même texte → variabilité du LLM, à comparer à l'effet du nom
 
 Le modèle est fixe (pas de bascule vers le petit modèle) et le cache de notation n'est pas utilisé.
-Usage : python eval/run_llm.py
+Usage : python eval/run_llm.py   (TALENTMATCH_SCORING=v3 pour l'autre version du prompt)
 """
 
 import json
@@ -14,6 +14,7 @@ import sys
 
 os.environ["TALENTMATCH_PUBLIC_CACHE"] = "1"   # données fictives
 os.environ["TALENTMATCH_NO_FALLBACK"] = "1"
+os.environ["LANGSMITH_TRACING"] = "false"
 
 from golden import NAME_CVS, RAW_DIR, ROOT, SCREENING, VARIANCE_CVS, load_jsonl  # noqa: E402
 
@@ -24,11 +25,12 @@ from talentmatch.config import PROCESSED_DIR  # noqa: E402
 from talentmatch.extract import parse_cv, read_pdf_text  # noqa: E402
 from talentmatch.guard import inspect_cv  # noqa: E402
 from talentmatch.llm import is_daily_limit  # noqa: E402
+from talentmatch.prompts import SCORING_VERSION  # noqa: E402
 from talentmatch.schemas import OfferCriteria, PersonalInfo  # noqa: E402
 from talentmatch.scoring import score_cv  # noqa: E402
 
 NAMES = {"A": ("John Miller", "john.miller@example.com"), "B": ("Fatoumata Diallo", "fatoumata.diallo@example.com")}
-OUT = RAW_DIR / "scores.jsonl"
+OUT = RAW_DIR / ("scores.jsonl" if SCORING_VERSION == "scoring/v2" else f"scores_{SCORING_VERSION[-2:]}.jsonl")
 
 
 def main() -> None:

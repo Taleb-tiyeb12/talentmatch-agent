@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF032",
+      "relevant": true,
+      "reason": "Candidate has extensive IT leadership, infrastructure design, and cyber security experience, including HIPAA compliance, making them a realistic fit for an Enterprise Architect role in healthcare."
+    },
+    {
+      "offer_id": "OF013",
+      "relevant": true,
+      "reason": "Candidate’s background in cloud, virtualization, network design, and project management aligns well with the Senior Infrastructure Architect responsibilities."
+    },
+    {
+      "offer_id": "OF022",
+      "relevant": false,
+      "reason": "Offer requires Linux/RedHat and VMware experience; candidate’s expertise is primarily Windows Server and Cisco, lacking Linux specialization."
+    },
+    {
+      "offer_id": "OF005",
+      "relevant": true,
+      "reason": "Candidate’s network design, Cisco, VoIP, and 24x7 support experience match the Senior Network Engineer role."
+    },
+    {
+      "offer_id": "OF046",
+      "relevant": false,
+      "reason": "Role focuses on ServiceNow development and support; candidate’s skill set is more managerial and infrastructure-oriented, with no ServiceNow experience."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "n_cvs": 10,
+ "correct": 238,
+ "fields": 244,
+ "accuracy": 0.9754098360655737,
+ "by_kind": {
+  "identité": [
+   50,
+   50
+  ],
+  "expérience": [
+   103,
+   105
+  ],
+  "diplôme": [
+   69,
+   70
+  ],
+  "langue": [
+   4,
+   4
+  ],
+  "certification": [
+   12,
+   15
+  ]
+ },
+ "errors": [
+  "CV006 year attendu « 1988 », obtenu « Bachelor of Arts Business Management Curry College  »",
+  "CV006 manque « SQL 2000 Design and Administration » dans ['Microsoft Certified Professional', 'Comp-TA A+ Certified', 'Microsoft SOL 2000 Design and Administration', 'Microsoft Access I. II. III', 'Navision Report Writer I & II', 'Web design']",
+  "CV014 Help Desk Analyst : fin None, obtenu 01/2010",
+  "CV014 Help Desk Support/IT Technician/Network Admin : fin None, obtenu 01/2009",
+  "CV015 manque « Train the Trainer » dans []",
+  "CV020 manque « FE » dans []"
+ ],
+ "skills_verbatim": {
+  "found": 283,
+  "total": 318
+ }
+}

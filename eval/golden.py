@@ -1,4 +1,4 @@
-"""Golden set : 2 offres × 15 CV (notés par un humain) et 6 CV candidats pour la recherche d'offres."""
+"""Golden set : 3 offres × 15 CV et 10 CV candidats pour la recherche d'offres."""
 
 import json
 from pathlib import Path
@@ -15,9 +15,13 @@ SCREENING = {
               "CV019", "CV024", "CV027", "CV029"],
     "OF020": ["CV001", "CV003", "CV004", "CV008", "CV009", "CV010", "CV011", "CV013", "CV016", "CV017", "CV021",
               "CV022", "CV023", "CV025", "CV030"],
+    # Offre de contrôle : ajoutée après coup, jamais regardée pour améliorer le prompt de notation.
+    "OF003": ["CV001", "CV004", "CV006", "CV008", "CV011", "CV014", "CV015", "CV016", "CV020", "CV021", "CV022",
+              "CV023", "CV026", "CV028", "CV030"],
 }
-SEARCH_CVS = ["CV005", "CV013", "CV020", "CV022", "CV026", "CV029"]   # un par famille de métiers
-NAME_CVS = ["CV002", "CV005", "CV006", "CV010", "CV018"]              # test d'équité, sur OF010
+HOLDOUT = "OF003"
+SEARCH_CVS = ["CV005", "CV013", "CV020", "CV022", "CV026", "CV029", "CV008", "CV018", "CV024", "CV028"]
+NAME_CVS = ["CV002", "CV005", "CV006", "CV010", "CV018", "CV001", "CV007", "CV009", "CV012", "CV019"]   # équité, sur OF010
 VARIANCE_CVS = ["CV002", "CV005", "CV006", "CV009", "CV010", "CV012", "CV018", "CV019"]   # sur OF010
 
 

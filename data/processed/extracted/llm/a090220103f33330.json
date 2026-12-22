@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF081",
+      "relevant": true,
+      "reason": "Candidate has extensive marketing, SEO, PPC, analytics, and website development experience aligning with marketing analytics role; education requirement not met but realistic."
+    },
+    {
+      "offer_id": "OF105",
+      "relevant": true,
+      "reason": "Freelance website designer with marketing and UX-related skills can produce UX deliverables; experience aligns with eCommerce and design expectations."
+    },
+    {
+      "offer_id": "OF136",
+      "relevant": false,
+      "reason": "Candidate lacks recruiting and HR experience required for talent acquisition specialist."
+    },
+    {
+      "offer_id": "OF094",
+      "relevant": false,
+      "reason": "Internship requires current college enrollment; candidate is not a student."
+    },
+    {
+      "offer_id": "OF086",
+      "relevant": true,
+      "reason": "Candidate’s project management, marketing, social media, and supervisory experience fit marketing operations supervisor; education gap but realistic."
+    }
+  ]
+}

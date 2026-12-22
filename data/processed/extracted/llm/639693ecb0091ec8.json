@@ -1,0 +1,56 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF010",
+      "match_score": 65,
+      "matched": [
+        "2 years professional hardware/helpdesk experience",
+        "Experience in hardware troubleshooting",
+        "Ability to troubleshoot a wide range of software and hardware problems",
+        "Helpdesk and technical support experience"
+      ],
+      "missing": [
+        "Windows network administration in a domain environment",
+        "On‑call weekend support requirement",
+        "Desire to develop software",
+        "Demonstrated written and verbal communication skills"
+      ],
+      "advice": "Obtain hands‑on experience with Windows domain administration and be prepared to commit to on‑call weekend support to close the key gaps."
+    },
+    {
+      "offer_id": "OF043",
+      "match_score": 85,
+      "matched": [
+        "Hardware troubleshooting",
+        "Software troubleshooting\",\"Network infrastructure support",
+        "Server room operations",
+        "Installation, deployment and user training",
+        "Active Directory and Cisco Telephony knowledge",
+        "Helpdesk and customer service experience"
+      ],
+      "missing": [
+        "Specific experience with backup and storage systems",
+        "Detailed experience with core line‑of‑business applications"
+      ],
+      "advice": "Emphasize your server‑room and network infrastructure work, and be ready to discuss any exposure to backup/storage or quickly upskill in those areas."
+    },
+    {
+      "offer_id": "OF033",
+      "match_score": 55,
+      "matched": [
+        "Active Directory knowledge",
+        "Network/TCP‑IP troubleshooting",
+        "Helpdesk and customer service experience",
+        "Mobile device management (MobileIron)"
+      ],
+      "missing": [
+        "POP3/IMAP and SMTP email protocol knowledge",
+        "DNS configuration",
+        "Microsoft Exchange administration",
+        "Specific mobile application support",
+        "Formal client liaison communication experience"
+      ],
+      "advice": "Add or highlight experience with email protocols and Microsoft Exchange, and describe any mobile app support you’ve performed to strengthen your fit."
+    }
+  ]
+}

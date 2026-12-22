@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF005",
+      "relevant": false,
+      "reason": "The role requires IT network engineering expertise (e.g., LAN/WAN, Cisco VoIP) which the candidate does not possess."
+    },
+    {
+      "offer_id": "OF137",
+      "relevant": true,
+      "reason": "The candidate has extensive recruiting, hiring, and HR experience, making a transition to a senior headhunter role realistic, though specialized sourcing skills may need development."
+    },
+    {
+      "offer_id": "OF143",
+      "relevant": true,
+      "reason": "The candidate’s background in compliance, policy development, and HR operations aligns well with a senior compliance specialist position."
+    },
+    {
+      "offer_id": "OF145",
+      "relevant": true,
+      "reason": "The candidate has payroll processing, ADP experience, and HR generalist duties, matching the payroll specialist/HR generalist role."
+    },
+    {
+      "offer_id": "OF144",
+      "relevant": true,
+      "reason": "The candidate’s benefits administration, plan design, and vendor management experience fits the senior benefits analyst position."
+    }
+  ]
+}

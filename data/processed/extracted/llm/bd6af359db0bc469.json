@@ -1,0 +1,20 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF071",
+      "match_score": 70,
+      "matched": [
+        "Bachelor of Science in Mechanical Engineering",
+        "Solidworks CAD experience (8 years product design)",
+        "Mechanical design experience in oil field equipment",
+        "Strong parametric solid modeling experience"
+      ],
+      "missing": [
+        "Explicit evidence of excellent written and verbal communication skills",
+        "Explicit evidence of strong organizational and prioritization skills",
+        "Experience with hydraulic and electrical system design for lift equipment"
+      ],
+      "advice": "Add concrete examples of your communication abilities, organizational/priority management, and any hydraulic/electrical design work to your resume or cover letter to close the gaps."
+    }
+  ]
+}

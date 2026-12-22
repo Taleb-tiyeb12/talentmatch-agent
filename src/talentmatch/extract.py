@@ -10,15 +10,16 @@ from pathlib import Path
 
 import pymupdf
 
-from . import prompts
+from . import prompts, tracing
 from .config import cache_file
 from .llm import invoke_resilient
 from .schemas import CVProfile, OfferCriteria
 
 
 
-def read_pdf_text(path: str | Path) -> str:
-    with pymupdf.open(path) as doc:
+def read_pdf_text(source: str | Path | bytes) -> str:
+    """`source` : chemin du fichier ou contenu du PDF."""
+    with (pymupdf.open(stream=source, filetype="pdf") if isinstance(source, bytes) else pymupdf.open(source)) as doc:
         return "\n".join(page.get_text() for page in doc).strip()
 
 
@@ -68,8 +69,11 @@ def _extract(kind: str, schema, prompt, version: str, variables: dict, text: str
 
 
 def parse_cv(cv_text: str, fast: bool = True) -> tuple[CVProfile, dict]:
-    return _extract("cv", CVProfile, prompts.CV_EXTRACTION, prompts.CV_EXTRACTION_VERSION,
-                    {"cv_text": cv_text}, cv_text, fast)
+    with tracing.untraced():   # seul prompt qui contient l'identité du candidat
+        profile, meta = _extract("cv", CVProfile, prompts.CV_EXTRACTION, prompts.CV_EXTRACTION_VERSION,
+                                 {"cv_text": cv_text}, cv_text, fast)
+    tracing.remember(profile.personal)
+    return profile, meta
 
 
 def parse_offer(offer_text: str, fast: bool = False) -> tuple[OfferCriteria, dict]:

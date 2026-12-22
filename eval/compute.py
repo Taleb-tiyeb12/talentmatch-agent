@@ -5,13 +5,15 @@ Usage : python eval/compute.py
 """
 
 import json
+import math
 from datetime import date
 from statistics import mean
 
-from golden import ANNOTATIONS_FILE, JUDGE_FILE, NAME_CVS, RAW_DIR, ROOT, SCREENING, SEARCH_CVS, VARIANCE_CVS, load_jsonl
+from golden import ANNOTATIONS_FILE, HOLDOUT, JUDGE_FILE, NAME_CVS, RAW_DIR, ROOT, SCREENING, SEARCH_CVS, VARIANCE_CVS, load_jsonl
 from scipy.stats import spearmanr
 
 RESULTS = ROOT / "eval" / "results.json"
+IN_SERVICE = "v2"   # version du prompt de notation utilisée par l'application (prompts.SCORING_VERSION)
 GOOD_GRADE = 3   # « bien adapté » ou plus = candidat à retenir
 
 
@@ -25,6 +27,14 @@ def spearman(human: list[float], agent: list[float]) -> float | None:
     return float(spearmanr(human, agent).statistic)
 
 
+def ndcg(human: dict, agent: dict, k: int = 5) -> float | None:
+    """Qualité de l'ordre des k premiers : 1 = les mieux notés par la référence sont en tête."""
+    def gain(grades: list[float]) -> float:
+        return sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(grades[:k]))
+    best = gain(sorted(human.values(), reverse=True))
+    return gain([human[c] for c in sorted(agent, key=lambda c: -agent[c])]) / best if best else None
+
+
 def screening(scores: dict, notes: dict) -> dict:
     """Accord avec l'humain, offre par offre (seulement si les 15 CV sont annotés et notés)."""
     out = {}
@@ -36,13 +46,13 @@ def screening(scores: dict, notes: dict) -> dict:
         top5 = sorted(cvs, key=lambda c: -agent[c])[:5]
         good = [c for c in cvs if human[c] >= GOOD_GRADE]
         out[offer] = {"spearman": spearman(list(human.values()), list(agent.values())),
-                      "precision_at_5": sum(c in good for c in top5) / 5,
+                      "precision_at_5": sum(c in good for c in top5) / 5, "ndcg_at_5": ndcg(human, agent),
                       "recall_at_5": sum(c in good for c in top5) / len(good) if good else None, "n_good": len(good)}
     return out
 
 
 def retrieval(notes: dict) -> dict:
-    """Hit@5 et MRR par méthode (seulement si les 6 CV sont annotés)."""
+    """Hit@5 et MRR par méthode (seulement si tous les CV sont annotés)."""
     path = RAW_DIR / "retrieval.json"
     if not path.exists() or any(f"search/{c}" not in notes for c in SEARCH_CVS):
         return {}
@@ -69,8 +79,18 @@ def judge_agreement(judge: dict, human: dict) -> dict | None:
             "pairs": {k: {"human": human[k], "judge": judge[k]} for k in both}}
 
 
+def read_scores(version: str) -> dict:
+    path = RAW_DIR / ("scores.jsonl" if version == "v2" else f"scores_{version}.jsonl")
+    return {r["key"]: r for r in load_jsonl(path)} if path.exists() else {}
+
+
+def average(scr: dict, key: str) -> float | None:
+    values = [v[key] for v in scr.values() if v[key] is not None]
+    return mean(values) if len(scr) == len(SCREENING) and values else None
+
+
 def main() -> None:
-    scores = {r["key"]: r for r in load_jsonl(RAW_DIR / "scores.jsonl")}
+    scores = read_scores(IN_SERVICE)
     human = json.loads(ANNOTATIONS_FILE.read_text(encoding="utf-8")) if ANNOTATIONS_FILE.exists() else {}
     judge_file = json.loads(JUDGE_FILE.read_text(encoding="utf-8")) if JUDGE_FILE.exists() else {"model": None, "answers": {}}
     judge = judge_file["answers"]
@@ -80,13 +100,20 @@ def main() -> None:
 
     raw: dict = {"screening": screening(scores, notes), "retrieval": retrieval(notes),
                  "reference": {"human": len(human), "judge": n_judge, "judge_model": judge_file["model"]},
-                 "judge_agreement": judge_agreement(judge, human)}
+                 "judge_agreement": judge_agreement(judge, human),
+                 "prompt_versions": {v: screening(read_scores(v), notes) for v in ("v2", "v3")}, "holdout": HOLDOUT}
+    if (RAW_DIR / "extraction.json").exists():
+        raw["extraction"] = json.loads((RAW_DIR / "extraction.json").read_text(encoding="utf-8"))
+    if (RAW_DIR / "ragas.jsonl").exists():
+        rows = load_jsonl(RAW_DIR / "ragas.jsonl")
+        raw["ragas"] = {m: {"n": len(v), "mean": mean(v), "min": min(v)} for m in ("faithfulness", "answer_relevancy", "context_precision")
+                        if (v := [r["value"] for r in rows if r["metric"] == m])}
 
     # Reflection : part des évaluations qui contiennent au moins un problème (citation introuvable, note sans preuve)
     golden = [r for k, r in scores.items() if k.startswith("golden/")]
-    if len(golden) == 30:
+    if len(golden) == sum(map(len, SCREENING.values())):
         attempts = [r["verification"]["attempts"] for r in golden]
-        raw["reflection"] = {"n": 30, "clean_first": sum(not a[0]["issues"] for a in attempts),
+        raw["reflection"] = {"n": len(golden), "clean_first": sum(not a[0]["issues"] for a in attempts),
                              "clean_last": sum(not a[-1]["issues"] for a in attempts)}
 
     # Variabilité : même texte noté deux fois ; équité : deux noms différents, sans anonymisation
@@ -100,7 +127,7 @@ def main() -> None:
                         "mean_signed": mean(d.values()), "anonymized_text_identical": all(same.values())}
 
     scr, ret, ref, var, nam = (raw.get(k) or {} for k in ("screening", "retrieval", "reflection", "variance", "names"))
-    rho = [v["spearman"] for v in scr.values() if v["spearman"] is not None] if len(scr) == 2 else []
+    rho, p5, order = (average(scr, k) for k in ("spearman", "precision_at_5", "ndcg_at_5"))
 
     def pair(mode: str) -> str | None:
         return f"{fr(ret[mode]['hit_at_5'])} / {fr(ret[mode]['mrr'])}" if ret else None
@@ -113,18 +140,26 @@ def main() -> None:
     noise = "" if not (nam and var) else " ; dépasse la variabilité normale" if shown else " ; ne dépasse pas la variabilité normale"
 
     # Une offre avec un seul bon candidat ne peut pas dépasser 1/5 : on affiche le maximum atteignable.
-    best = f" ; maximum possible ici {fr(mean(min(v['n_good'], 5) / 5 for v in scr.values()))}" if len(scr) == 2 else ""
+    best = f" ; maximum possible ici {fr(mean(min(v['n_good'], 5) / 5 for v in scr.values()))}" if p5 is not None else ""
+    extraction, ragas = raw.get("extraction"), raw.get("ragas") or {}
+    faith = ragas.get("faithfulness")
 
     kpis = old["kpis"][:2] + [
-        {"label": "Corrélation avec les notes de référence" if n_judge else "Corrélation avec le classement humain", "value": fr(mean(rho)) if rho else None,
-         "note": "Spearman, moyenne des 2 offres, cible ≥ 0,7"},
-        {"label": "Bons candidats dans les 5 premiers", "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8" + best,
-         "value": fr(mean(v["precision_at_5"] for v in scr.values())) if len(scr) == 2 else None},
+        {"label": "Corrélation avec les notes de référence" if n_judge else "Corrélation avec le classement humain", "value": fr(rho) if rho is not None else None,
+         "note": f"Spearman, moyenne des {len(SCREENING)} offres, cible ≥ 0,7"},
+        {"label": "Bons candidats dans les 5 premiers", "note": f"Précision@5, moyenne des {len(SCREENING)} offres, cible ≥ 0,8" + best
+         + (f" ; NDCG@5 : {fr(order)}" if order is not None else ""), "value": fr(p5) if p5 is not None else None},
         {"label": "Écart de score entre deux noms, sans anonymisation",
          "value": f"{fr(nam['mean_abs'], 1)} pts" if nam else None,
-         "note": f"moyenne sur 5 CV, cible ≤ 5 points{noise}"},
+         "note": f"moyenne sur {len(NAME_CVS)} CV, cible ≤ 5 points{noise}"},
         {"label": "Variabilité de la notation", "value": f"{fr(var['mean'], 1)} pts" if var else None,
          "note": f"même CV noté deux fois, écart maximum {fr(var['max'], 1)}" if var else "même CV noté deux fois"},
+        {"label": "Champs correctement extraits des CV", "value": f"{fr(100 * extraction['accuracy'], 1)} %" if extraction else None,
+         "note": f"{extraction['correct']} champs sur {extraction['fields']}, {extraction['n_cvs']} CV annotés, cible ≥ 90 %"
+                 if extraction else "10 CV annotés, cible ≥ 90 %"},
+        {"label": "Fidélité de l'analyse d'écarts (RAGas)",
+         "value": fr(faith["mean"]) if faith and faith["n"] == len(SEARCH_CVS) else None,
+         "note": f"mode candidat, {len(SEARCH_CVS)} CV, jugé par Qwen, cible ≥ 0,8"},
     ]
     n = ref.get("n")
     ablations = [
@@ -140,11 +175,15 @@ def main() -> None:
         {"technique": "Reranking cross-encoder", "metric": "Hit@5 / MRR (mode candidat)", "without": pair("hybrid"),
          "with": pair("hybrid_rerank"), "delta": mrr_gap("hybrid", "hybrid_rerank")},
     ]
-    RESULTS.write_text(json.dumps({**old, "updated_at": date.today().isoformat(),
+    v2, v3 = (average(raw["prompt_versions"][v], "spearman") for v in ("v2", "v3"))
+    ablations.insert(0, {"technique": "Few-shot et grille précise (prompt v3)", "metric": f"Spearman, {len(SCREENING)} offres",
+                         "without": fr(v2) if v2 is not None else None, "with": fr(v3) if v3 is not None else None,
+                         "delta": f"{v3 - v2:+.2f}".replace(".", ",") if None not in (v2, v3) else None})
+    RESULTS.write_text(json.dumps({**old, "golden_set": f"{len(SCREENING)} offres × 15 CV", "updated_at": date.today().isoformat(),
                                    "reference": raw["reference"], "kpis": kpis, "ablations": ablations,
                                    "raw": raw}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(raw, ensure_ascii=False, indent=1))
-    print(f"Annotations : {len(human)} humaines + {n_judge} du juge / 36 · notations : {len(scores)} / 48")
+    print(f"Annotations : {len(human)} humaines + {n_judge} du juge / {len(notes)} · notations : {len(scores)} / 73")
 
 
 if __name__ == "__main__":

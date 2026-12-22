@@ -15,6 +15,7 @@ data/raw/*
 # Index et bases générés
 chroma_db/
 *.sqlite
+*.sqlite-*
 *.db
 
 # Divers
@@ -33,4 +34,4 @@ data/runs/
 # Résultats sur des CV personnels
 data/cache_prive/
 
-eval/raw/run.log
+eval/raw/*.log

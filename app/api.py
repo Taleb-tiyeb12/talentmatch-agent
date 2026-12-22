@@ -4,10 +4,11 @@ Lancer :  python app/api.py        (interface : http://localhost:8000, documenta
 """
 
 import json
+import shutil
 import sys
 import threading
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import uvicorn
@@ -21,9 +22,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from langgraph.types import Command  # noqa: E402
 
-from talentmatch.config import DATA_DIR, GOLDEN_DIR, PROCESSED_DIR  # noqa: E402
+from talentmatch import db, tracing  # noqa: E402
+from talentmatch.config import DATA_DIR, GOLDEN_DIR, PRIVATE_CACHE_DIR, PROCESSED_DIR  # noqa: E402
 from talentmatch.criteria import clean_criteria, edit_mode  # noqa: E402
-from talentmatch.extract import offer_to_text, parse_offer  # noqa: E402
+from talentmatch.extract import offer_to_text, parse_offer, read_pdf_text  # noqa: E402
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
 from talentmatch.graphs.recruiter import build_recruiter_graph, ranking_row  # noqa: E402
@@ -31,20 +33,20 @@ from talentmatch.llm import is_daily_limit, is_rate_limit  # noqa: E402
 from talentmatch.pipeline import evaluate_cv  # noqa: E402
 from talentmatch.rag import offers_by_id, search_offers, warm_up  # noqa: E402
 from talentmatch.ranking import add_rank_ranges, rank_candidates, suggest_shortlist  # noqa: E402
-from talentmatch.schemas import Criterion, OfferCriteria  # noqa: E402
+from talentmatch.schemas import Criterion, OfferCriteria, PersonalInfo  # noqa: E402
 
 UPLOAD_DIR = DATA_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-RUNS_DIR = DATA_DIR / "runs"      # un fichier JSON par lot analysé (conservé après un redémarrage)
-RUNS_DIR.mkdir(parents=True, exist_ok=True)
+OLD_RUNS_DIR = DATA_DIR / "runs"   # ancien stockage en JSON : importé dans SQLite au premier démarrage
 WEB_DIR = Path(__file__).resolve().parent / "web"
 EVAL_FILE = DATA_DIR.parent / "eval" / "results.json"
 MAX_PDF_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(title="TalentMatch Agent API",
               description="Assistant de recrutement : aide à la décision, la décision finale reste humaine.")
-recruiter_graph = build_recruiter_graph()
-candidate_graph = build_candidate_graph()
+MEMORY = db.checkpointer()         # état des graphes, conservé après un redémarrage
+recruiter_graph = build_recruiter_graph(MEMORY)
+candidate_graph = build_candidate_graph(MEMORY)
 RUNS: dict[str, dict] = {}         # lots du recruteur : run_id → données affichées (voir start_recruiter_run)
 CHATS: dict[str, dict] = {}        # run_id → {"agent", "session"}
 CANDIDATES: dict[str, dict] = {}   # recherches du mode candidat
@@ -102,7 +104,7 @@ def list_recruiter_offers():
 
 
 @app.get("/offers/search")
-def offers_search(q: str, top: int = 5, mode: str = "hybrid_rerank"):
+def offers_search(q: str, top: int = 5, mode: str = "hybrid"):
     return search_offers(q, top=top, mode=mode)
 
 
@@ -128,13 +130,18 @@ def cv_pdf(cv_id: str):
                         filename=f"{cv_id}.pdf")
 
 
-@app.post("/cvs/upload")
-async def upload_cv(file: UploadFile = File(...)):
+async def _read_pdf_upload(file: UploadFile) -> bytes:
     content = await file.read(MAX_PDF_BYTES + 1)
     if len(content) > MAX_PDF_BYTES:
         raise HTTPException(413, "Fichier trop lourd (10 Mo maximum)")
     if not content.startswith(b"%PDF"):
         raise HTTPException(400, "Seuls les fichiers PDF sont acceptés")
+    return content
+
+
+@app.post("/cvs/upload")
+async def upload_cv(file: UploadFile = File(...)):
+    content = await _read_pdf_upload(file)
     for p in UPLOAD_DIR.glob("*.pdf"):   # le même fichier envoyé deux fois garde le même identifiant
         if p.stat().st_size == len(content) and p.read_bytes() == content:
             return {"id": p.stem}
@@ -142,6 +149,41 @@ async def upload_cv(file: UploadFile = File(...)):
     (UPLOAD_DIR / f"{cv_id}.pdf").write_bytes(content)
     (UPLOAD_DIR / f"{cv_id}.txt").write_text(Path(file.filename or "cv.pdf").name[:80], encoding="utf-8")
     return {"id": cv_id}
+
+
+@app.delete("/candidates/{cv_id}")
+def delete_candidate(cv_id: str):
+    """Droit à l'effacement : retire le CV envoyé et tout ce que l'application en a gardé."""
+    if cv_catalog().get(cv_id, {}).get("source") != "upload":
+        raise HTTPException(404, "Seul un CV envoyé par l'utilisateur peut être supprimé")
+    with INBOX_LOCK:
+        runs = [r for r in RUNS.values() if cv_id in r["cv_ids"]]
+        if any(r["status"] in ("running", "deciding") for r in runs):
+            raise HTTPException(409, "Une analyse de ce CV est en cours. Réessayez quand elle est terminée.")
+        for run in runs:
+            for key, field in (("ranking", "id"), ("interviews", "candidate_id"), ("rejections", "candidate_id")):
+                run[key] = [x for x in run[key] if x[field] != cv_id]
+            for key in ("cv_ids", "suggested_shortlist", "shortlist"):
+                run[key] = run[key] and [c for c in run[key] if c != cv_id]
+            run.update(messages=[], drafts=[], progress={"done": len(run["cv_ids"]), "total": len(run["cv_ids"])})
+            add_rank_ranges(run["ranking"])
+            CHATS.pop(run["run_id"], None)
+            for thread in (run["run_id"], f"chat-{run['run_id']}"):   # l'état du graphe est reconstruit à la validation
+                MEMORY.delete_thread(thread)
+            (OLD_RUNS_DIR / f"{run['run_id']}.json").unlink(missing_ok=True)
+            if run["cv_ids"]:
+                _save(run)
+            else:   # le lot ne contenait que ce candidat
+                del RUNS[run["run_id"]]
+                db.delete_run(run["run_id"])
+        for job_id in [j for j, job in CANDIDATES.items() if job["cv_id"] == cv_id]:
+            del CANDIDATES[job_id]
+        db.delete_candidate(cv_id)
+        for folder in ("cv", "scoring", "llm", "guard"):   # profils et citations : simple cache, recalculable
+            shutil.rmtree(PRIVATE_CACHE_DIR / folder, ignore_errors=True)
+        for ext in ("pdf", "txt"):
+            (UPLOAD_DIR / f"{cv_id}.{ext}").unlink(missing_ok=True)
+    return {"deleted": cv_id, "runs_updated": len(runs)}
 
 
 def _error_message(e: Exception) -> str:
@@ -168,6 +210,19 @@ def extract_criteria(req: OfferText):
         raise HTTPException(503, _error_message(e)) from e
 
 
+@app.post("/offers/pdf")
+async def offer_from_pdf(file: UploadFile = File(...)):
+    """Texte d'une offre en PDF, à relire avant d'en extraire les critères."""
+    content = await _read_pdf_upload(file)
+    try:
+        text = await run_in_threadpool(read_pdf_text, content)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(400, "Ce PDF est illisible ou protégé") from e
+    if len(text) < 50:
+        raise HTTPException(400, "Ce PDF ne contient pas de texte (document scanné ?). Collez le texte de l'offre.")
+    return {"text": text}
+
+
 class RecruiterRunRequest(BaseModel):
     offer_id: str | None = None
     offer_text: str | None = None
@@ -183,7 +238,7 @@ def _config(run_id: str) -> dict:
 
 
 def _save(run: dict) -> None:
-    (RUNS_DIR / f"{run['run_id']}.json").write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+    db.save_run(run)
 
 
 def _new_run(offer_id: str | None, offer_text: str | None, cv_ids: list[str], options: dict) -> dict:
@@ -203,11 +258,17 @@ def _get_run(run_id: str) -> dict:
 
 def load_runs() -> None:
     """Recharge les lots enregistrés. Une analyse coupée par un arrêt du serveur est marquée en erreur."""
-    for p in RUNS_DIR.glob("*.json"):
-        run = json.loads(p.read_text(encoding="utf-8"))
+    runs = {r["run_id"]: r for r in db.load_runs()}
+    for p in OLD_RUNS_DIR.glob("*.json"):
+        if p.stem not in runs:
+            runs[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+            _save(runs[p.stem])
+    for run in runs.values():
         if run["status"] == "running":
             run.update(status="error", error="Analyse interrompue par un arrêt du serveur. Relancez-la : "
                                              "les CV déjà notés sont en cache.")
+        for r in run["ranking"]:
+            tracing.remember(PersonalInfo(name=r.get("name"), email=r.get("email")))
         add_rank_ranges(run["ranking"])   # lots enregistrés avant l'ajout des quasi-égalités
         RUNS[run["run_id"]] = run
 
@@ -307,6 +368,8 @@ def decide(run_id: str, decision: Decision):
     run.update(status="done", shortlist=out["shortlist"], interviews=out.get("interviews", []),
                rejections=out.get("rejections", []))
     _save(run)
+    db.journal("décision humaine", run_id=run_id, node="human_review",
+               detail=json.dumps({"proposés": run["suggested_shortlist"], "retenus": run["shortlist"]}, ensure_ascii=False))
     return run
 
 
@@ -322,10 +385,10 @@ def chat(run_id: str, msg: ChatMessage):
         raise HTTPException(409, "Ce lot n'est pas encore analysé")
     if run_id not in CHATS:
         session = {"offer": run["offer"], "ranking": run["ranking"], "drafts": run["drafts"]}
-        CHATS[run_id] = {"agent": build_chat_agent(session)}
+        CHATS[run_id] = {"agent": build_chat_agent(session, MEMORY)}
     try:
         res = CHATS[run_id]["agent"].invoke({"messages": [("user", msg.message)]},
-                                            {"configurable": {"thread_id": run_id}})
+                                            {"configurable": {"thread_id": f"chat-{run_id}"}})
     except Exception as e:  # noqa: BLE001
         raise HTTPException(503, _error_message(e)) from e
     last_user = max(i for i, m in enumerate(res["messages"]) if m.type == "human")
@@ -353,6 +416,8 @@ def _match(job: dict, cv_path: str) -> None:
         job["status"] = "done"
     except Exception as e:  # noqa: BLE001
         job.update(status="error", error=_error_message(e))
+    finally:
+        MEMORY.delete_thread(job["job_id"])   # le profil du candidat n'est pas conservé
 
 
 @app.post("/candidate/runs", status_code=202)
@@ -372,6 +437,12 @@ def get_candidate_match(job_id: str):
     if job_id not in CANDIDATES:
         raise HTTPException(404, "Recherche inconnue")
     return CANDIDATES[job_id]
+
+
+@app.get("/journal")
+def journal():
+    """Appels LLM par étape : nombre, tokens, coût estimé et durée moyenne."""
+    return db.journal_summary()
 
 
 # ─── Évaluation ─────────────────────────────────────────────────────
@@ -427,6 +498,7 @@ def annotate(a: Annotation):
 # ─── Point d'entrée pour n8n : un CV reçu → une évaluation ──────────
 def _add_to_inbox(offer_id: str, offer: dict, row: dict) -> str:
     """Range une candidature dans le lot ouvert de son offre (un nouveau lot si le précédent est validé)."""
+    row["received_at"] = datetime.now().isoformat(timespec="seconds")
     with INBOX_LOCK:
         run = next((r for r in list(RUNS.values()) if r.get("source") == "n8n" and r["offer_id"] == offer_id
                     and r["status"] == "waiting_for_review"), None)
@@ -439,7 +511,8 @@ def _add_to_inbox(offer_id: str, offer: dict, row: dict) -> str:
         run.update(ranking=ranking, cv_ids=cv_ids, suggested_shortlist=suggest_shortlist(ranking),
                    progress={"done": len(cv_ids), "total": len(cv_ids)},
                    updated_at=datetime.now().isoformat(timespec="seconds"))
-        CHATS.pop(run["run_id"], None)   # l'assistant doit relire le nouveau classement
+        CHATS.pop(run["run_id"], None)
+        MEMORY.delete_thread(f"chat-{run['run_id']}")   # l'assistant doit relire le nouveau classement
         _save(run)
         return run["run_id"]
 
@@ -472,6 +545,23 @@ async def screen(file: UploadFile = File(...), offer_id: str = Form(...)):
         "suspicious": bool(r["guard"] and r["guard"]["suspicious"]),
         "decision": "à valider par le recruteur",
     }
+
+
+@app.get("/recap")
+def recap(day: date | None = None):
+    """Bilan des candidatures reçues par n8n dans la journée, sans aucun nom (appelé chaque soir par n8n)."""
+    day = day or date.today()
+    offers, total = [], {"recues": 0, "prioritaires": 0, "suspectes": 0, "en_erreur": 0, "a_valider": 0}
+    for run in list(RUNS.values()):
+        rows = [r for r in run["ranking"] if (r.get("received_at") or "").startswith(day.isoformat())]
+        if not rows:
+            continue
+        n = {"recues": len(rows), "prioritaires": sum((r.get("score") or 0) >= 50 and not r.get("suspicious") for r in rows),
+             "suspectes": sum(bool(r.get("suspicious")) for r in rows), "en_erreur": sum(r.get("score") is None for r in rows),
+             "a_valider": len(rows) if run["status"] == "waiting_for_review" else 0}
+        total = {k: total[k] + n[k] for k in total}
+        offers.append(f"{run['offer']['title']} : {n['recues']}")
+    return {"jour": day.isoformat(), **total, "detail": " | ".join(offers) or "Aucune candidature reçue"}
 
 
 @app.post("/route")

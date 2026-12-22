@@ -1,0 +1,64 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF137",
+      "match_score": 40,
+      "matched": [
+        "Recruiting and hiring",
+        "Developing job descriptions and HR policies",
+        "Employee relations and coaching",
+        "Conducting new employee orientation"
+      ],
+      "missing": [
+        "Sourcing strategies",
+        "Candidate negotiations",
+        "Networking and talent pipeline development",
+        "Workforce planning with senior leadership",
+        "Independent sourcing with minimal supervision"
+      ],
+      "advice": "Build experience in proactive sourcing and talent networking, e.g., by leading a candidate pipeline project or completing a sourcing‑strategies certification."
+    },
+    {
+      "offer_id": "OF143",
+      "match_score": 62,
+      "matched": [
+        "HR policy development",
+        "Benefits administration",
+        "Employee relations",
+        "Payroll knowledge",
+        "General compliance experience"
+      ],
+      "missing": [
+        "In‑depth knowledge of California state and federal employment laws",
+        "Developing compliance programs",
+        "Conducting compliance research and best‑practice assimilation",
+        "Leading compliance initiatives",
+        "Partnering with business units for compliance"
+      ],
+      "advice": "Study California employment statutes and obtain a compliance‑focused credential (e.g., SHRM‑CP) to demonstrate the required legal expertise."
+    },
+    {
+      "offer_id": "OF145",
+      "match_score": 50,
+      "matched": [
+        "Payroll processing",
+        "Benefits administration",
+        "Recruiting and new hire orientation",
+        "HR policies and employee handbook development",
+        "Employee relations",
+        "Scheduling payroll"
+      ],
+      "missing": [
+        "ADP system experience",
+        "Bi‑weekly payroll processing",
+        "Salary increase and bonus processing",
+        "Payroll reconciliation",
+        "Unemployment claims processing",
+        "I‑9 compliance",
+        "Employment poster maintenance",
+        "Government regulations reporting"
+      ],
+      "advice": "Gain hands‑on experience with ADP (or similar) payroll software and the full payroll cycle, perhaps through a short‑term project or certification, to cover the technical gaps."
+    }
+  ]
+}

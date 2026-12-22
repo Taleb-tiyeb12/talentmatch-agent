@@ -1,0 +1,66 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF025",
+      "match_score": 50,
+      "matched": [
+        "15+ years commercial software development",
+        "Proficiency with C#",
+        "Experience with ASP.NET MVC",
+        "HTML/CSS/JavaScript/jQuery skills",
+        "Bachelor/Master in Computer Science",
+        "Experience with MVC architecture"
+      ],
+      "missing": [
+        "Experience with a JavaScript framework such as Knockout or similar",
+        "HTML5 specific experience",
+        "MVC3 specific experience",
+        "JSON handling",
+        "AJAX experience",
+        "Explicit Agile/Scrum methodology awareness",
+        "Demonstrated strong oral and written communication skills"
+      ],
+      "advice": "Gain experience with a modern JavaScript framework (e.g., Knockout, React) and learn JSON/AJAX to satisfy the front‑end requirements."
+    },
+    {
+      "offer_id": "OF050",
+      "match_score": 40,
+      "matched": [
+        "7+ years commercial web application development",
+        "Strong .NET server‑side experience",
+        "Bootstrap for responsive design",
+        "MVC architectural experience"
+      ],
+      "missing": [
+        "Experience with MV* JavaScript frameworks (Backbone, Angular, Knockout, etc.)",
+        "Experience with NoSQL databases such as MongoDB or ElasticSearch",
+        "Demonstrated strong collaboration and communication skills",
+        "Knowledge of enterprise architecture components (message queues, auto‑scaling VMs, enterprise DBs)",
+        "Cloud platform experience (Azure or AWS)",
+        "Agile/Scrum methodology experience",
+        "Test‑Driven Development experience",
+        "Design of UI/UX for single‑page applications"
+      ],
+      "advice": "Add a MV* JavaScript framework to your skill set and get familiar with NoSQL databases and a cloud platform (Azure or AWS) to close the major gaps."
+    },
+    {
+      "offer_id": "OF042",
+      "match_score": 60,
+      "matched": [
+        "Object‑oriented programming with C#",
+        "Front‑end development using HTML, CSS, JavaScript, jQuery",
+        "MVC/C# development experience",
+        "Automation of build/deployment tasks",
+        "Problem‑solving experience leading migration projects"
+      ],
+      "missing": [
+        "Experience with Service‑Oriented Architecture tools such as NServiceBus",
+        "Domain‑Driven Design or CQRS knowledge",
+        "CSS preprocessors like SASS or LESS",
+        "Explicit statement of passion for software craft",
+        "Demonstrated strong written and verbal communication skills"
+      ],
+      "advice": "Learn a SOA tool (e.g., NServiceBus) and a CSS preprocessor (SASS/LESS) to align with the required technology stack."
+    }
+  ]
+}

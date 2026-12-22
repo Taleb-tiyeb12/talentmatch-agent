@@ -62,7 +62,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 
 **Écran :** Évaluation.
 
-> Les cinq attaques testées sont bloquées et toutes les citations sont vérifiées. Mais la corrélation avec la référence est de 0,55 pour une cible de 0,7, et cette référence vient surtout d'un LLM juge. Un même CV peut aussi varier de huit points en moyenne. TalentMatch est donc une aide à la lecture, pas un outil de décision. Merci.
+> Les cinq attaques testées sont bloquées et toutes les citations sont vérifiées. Mais la corrélation avec la référence est de 0,63 pour une cible de 0,7, et cette référence vient surtout d'un LLM juge. Un même CV peut aussi varier de huit points en moyenne. TalentMatch est donc une aide à la lecture, pas un outil de décision. Merci.
 
 ## Si quelque chose bloque
 
@@ -77,7 +77,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 
 - **Pourquoi LangGraph et pas un simple prompt ?** Pour contrôler les étapes : traitement en parallèle, boucle de correction limitée à deux essais et pause pour la validation humaine.
 - **Comment évitez-vous les hallucinations ?** Python vérifie que les citations existent. Cela ne prouve pas que la note est juste.
-- **Pourquoi 0,55 seulement ?** L'échantillon est petit, la notation varie, et l'agent fait de vraies erreurs, comme CV019 classé premier. La référence vient surtout d'un LLM, donc le chiffre lui-même est incertain.
+- **Pourquoi 0,63 seulement ?** L'échantillon est petit, la notation varie, et l'agent fait de vraies erreurs, comme CV019 classé premier. La référence vient surtout d'un LLM, donc le chiffre lui-même est incertain.
 - **L'anonymisation supprime-t-elle les biais ?** Elle empêche le nom d'agir sur la note. Une école ou des dates peuvent encore donner des indices.
-- **Le reranking est-il utile ?** Aucun gain n'a été mesuré sur 6 CV. C'est trop peu pour conclure.
+- **Le reranking est-il utile ?** Non : sur 10 CV, il classe moins bien les offres (Hit@5 de 0,70 contre 0,90). L'application ne l'utilise donc plus.
 - **Que feriez-vous ensuite ?** Une annotation humaine complète, puis trois notations par CV en gardant la médiane.

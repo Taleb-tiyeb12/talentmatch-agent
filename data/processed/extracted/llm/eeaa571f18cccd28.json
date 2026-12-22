@@ -1,0 +1,41 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF107",
+      "match_score": 70,
+      "matched": [
+        "Sales experience",
+        "Client consulting",
+        "Strong interpersonal and communication skills",
+        "Merchandising standards",
+        "Handling point‑of‑sale transactions",
+        "Project planning and status updates",
+        "Customer service"
+      ],
+      "missing": [
+        "Cold‑calling experience",
+        "In‑depth knowledge of specialized IT products",
+        "Experience in information‑technology industry"
+      ],
+      "advice": "Add cold‑calling practice and highlight any technical product knowledge or consider a short IT‑focused certification to strengthen your fit for the Account Manager role."
+    },
+    {
+      "offer_id": "OF121",
+      "match_score": 65,
+      "matched": [
+        "10+ years of customer‑service experience",
+        "Strong communication skills",
+        "Handling customer issues and follow‑up",
+        "Data entry and record‑keeping",
+        "Project management and planning"
+      ],
+      "missing": [
+        "Explicit analytical/problem‑solving examples",
+        "Deep technical product knowledge",
+        "Experience developing training materials",
+        "Willingness/experience with >20% travel"
+      ],
+      "advice": "Create concrete examples of analytical problem solving and any training you’ve delivered, and be ready to discuss travel flexibility to improve your suitability for the Customer Success Specialist position."
+    }
+  ]
+}

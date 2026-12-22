@@ -1,0 +1,39 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF107",
+      "match_score": 70,
+      "matched": [
+        "Approach and identify customer needs promptly and accurately (client consulting on computing and network needs)",
+        "Communicate clearly (strong interpersonal and communication skills)",
+        "Provide specialist advice and expertise (consulted on computing/network needs)",
+        "Customer Service skills",
+        "Team leadership, planning and project management experience"
+      ],
+      "missing": [
+        "Cold calling to sign up new clients",
+        "Researching and utilizing knowledge of highly technical products",
+        "Recording details on Special Orders and handling follow‑up queries",
+        "Experience with specialized merchandise requiring unique technical knowledge"
+      ],
+      "advice": "Complete a short course on cold‑calling techniques and study the specific IT products offered by the company to build the required technical product knowledge."
+    },
+    {
+      "offer_id": "OF123",
+      "match_score": 65,
+      "matched": [
+        "Customer Service skills",
+        "Sales experience (POS transactions, merchandising)",
+        "Ability to meet sales goals (project management, planning)",
+        "Strong communication skills"
+      ],
+      "missing": [
+        "Inbound call center experience",
+        "Telecommunications product knowledge",
+        "Experience making suggestive sales offers during calls",
+        "Familiarity with call‑center scripts and metrics"
+      ],
+      "advice": "Enroll in an inbound call‑center sales training program or shadow a current representative to gain hands‑on experience with call handling and telecom product basics."
+    }
+  ]
+}

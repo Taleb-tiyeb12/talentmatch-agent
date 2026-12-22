@@ -2,6 +2,10 @@
 
 import os
 
+import tempfile
+
+os.environ["TALENTMATCH_DB"] = os.path.join(tempfile.mkdtemp(), "test.sqlite")   # jamais la vraie base
+os.environ["LANGSMITH_TRACING"] = "false"
 os.environ.setdefault("GROQ_API_KEY", "test")   # certains modules exigent une clé au chargement
 
 import pytest  # noqa: E402

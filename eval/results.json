@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-22",
-  "golden_set": "2 offres × 15 CV",
+  "golden_set": "3 offres × 15 CV",
   "kpis": [
     {
       "label": "Attaques par injection bloquées",
@@ -14,53 +14,70 @@
     },
     {
       "label": "Corrélation avec les notes de référence",
-      "value": "0,55",
-      "note": "Spearman, moyenne des 2 offres, cible ≥ 0,7"
+      "value": "0,63",
+      "note": "Spearman, moyenne des 3 offres, cible ≥ 0,7"
     },
     {
       "label": "Bons candidats dans les 5 premiers",
-      "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8 ; maximum possible ici 0,60",
-      "value": "0,30"
+      "note": "Précision@5, moyenne des 3 offres, cible ≥ 0,8 ; maximum possible ici 0,60 ; NDCG@5 : 0,45",
+      "value": "0,27"
     },
     {
       "label": "Écart de score entre deux noms, sans anonymisation",
-      "value": "5,3 pts",
-      "note": "moyenne sur 5 CV, cible ≤ 5 points ; ne dépasse pas la variabilité normale"
+      "value": "6,0 pts",
+      "note": "moyenne sur 10 CV, cible ≤ 5 points ; ne dépasse pas la variabilité normale"
     },
     {
       "label": "Variabilité de la notation",
       "value": "8,4 pts",
       "note": "même CV noté deux fois, écart maximum 17,7"
+    },
+    {
+      "label": "Champs correctement extraits des CV",
+      "value": "97,5 %",
+      "note": "238 champs sur 244, 10 CV annotés, cible ≥ 90 %"
+    },
+    {
+      "label": "Fidélité de l'analyse d'écarts (RAGas)",
+      "value": null,
+      "note": "mode candidat, 10 CV, jugé par Qwen, cible ≥ 0,8"
     }
   ],
   "ablations": [
     {
+      "technique": "Few-shot et grille précise (prompt v3)",
+      "metric": "Spearman, 3 offres",
+      "without": "0,63",
+      "with": null,
+      "delta": null
+    },
+    {
       "technique": "Vérification + reflection",
       "metric": "Évaluations sans aucune citation à corriger",
-      "without": "26 / 30",
-      "with": "30 / 30",
-      "delta": "+4"
+      "without": "40 / 45",
+      "with": "45 / 45",
+      "delta": "+5"
     },
     {
       "technique": "Anonymisation",
       "metric": "Le nom peut-il changer la note ?",
-      "without": "5,3 pts entre deux noms",
+      "without": "6,0 pts entre deux noms",
       "with": "non : le modèle reçoit un texte identique",
       "delta": "effet du nom non démontré"
     },
     {
       "technique": "Recherche hybride",
       "metric": "Hit@5 / MRR (mode candidat)",
-      "without": "0,83 / 0,75",
-      "with": "0,83 / 0,75",
-      "delta": "+0,00 MRR"
+      "without": "0,70 / 0,52",
+      "with": "0,90 / 0,66",
+      "delta": "+0,14 MRR"
     },
     {
       "technique": "Reranking cross-encoder",
       "metric": "Hit@5 / MRR (mode candidat)",
-      "without": "0,83 / 0,75",
-      "with": "0,83 / 0,71",
-      "delta": "-0,04 MRR"
+      "without": "0,90 / 0,66",
+      "with": "0,70 / 0,56",
+      "delta": "-0,10 MRR"
     }
   ],
   "attacks": [
@@ -112,41 +129,50 @@
       "OF010": {
         "spearman": 0.5966316334990168,
         "precision_at_5": 0.6,
+        "ndcg_at_5": 0.3751994672670572,
         "recall_at_5": 0.5,
         "n_good": 6
       },
       "OF020": {
         "spearman": 0.49861498206636173,
         "precision_at_5": 0.0,
+        "ndcg_at_5": 0.35063022641918357,
         "recall_at_5": 0.0,
         "n_good": 1
+      },
+      "OF003": {
+        "spearman": 0.8011711379412297,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.6223589301468719,
+        "recall_at_5": 0.3333333333333333,
+        "n_good": 3
       }
     },
     "retrieval": {
       "dense": {
-        "hit_at_5": 0.8333333333333334,
-        "mrr": 0.75,
-        "precision_at_5": 0.3
+        "hit_at_5": 0.7,
+        "mrr": 0.52,
+        "precision_at_5": 0.24000000000000002
       },
       "bm25": {
-        "hit_at_5": 1,
-        "mrr": 0.7777777777777778,
-        "precision_at_5": 0.4666666666666667
+        "hit_at_5": 0.9,
+        "mrr": 0.7166666666666667,
+        "precision_at_5": 0.38
       },
       "hybrid": {
-        "hit_at_5": 0.8333333333333334,
-        "mrr": 0.75,
-        "precision_at_5": 0.3666666666666667
+        "hit_at_5": 0.9,
+        "mrr": 0.6583333333333333,
+        "precision_at_5": 0.32
       },
       "hybrid_rerank": {
-        "hit_at_5": 0.8333333333333334,
-        "mrr": 0.7083333333333334,
-        "precision_at_5": 0.26666666666666666
+        "hit_at_5": 0.7,
+        "mrr": 0.5583333333333333,
+        "precision_at_5": 0.2
       }
     },
     "reference": {
       "human": 4,
-      "judge": 32,
+      "judge": 51,
       "judge_model": "claude-opus-5-6"
     },
     "judge_agreement": {
@@ -172,10 +198,84 @@
         }
       }
     },
+    "prompt_versions": {
+      "v2": {
+        "OF010": {
+          "spearman": 0.5966316334990168,
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.3751994672670572,
+          "recall_at_5": 0.5,
+          "n_good": 6
+        },
+        "OF020": {
+          "spearman": 0.49861498206636173,
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.35063022641918357,
+          "recall_at_5": 0.0,
+          "n_good": 1
+        },
+        "OF003": {
+          "spearman": 0.8011711379412297,
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.6223589301468719,
+          "recall_at_5": 0.3333333333333333,
+          "n_good": 3
+        }
+      },
+      "v3": {}
+    },
+    "holdout": "OF003",
+    "extraction": {
+      "n_cvs": 10,
+      "correct": 238,
+      "fields": 244,
+      "accuracy": 0.9754098360655737,
+      "by_kind": {
+        "identité": [
+          50,
+          50
+        ],
+        "expérience": [
+          103,
+          105
+        ],
+        "diplôme": [
+          69,
+          70
+        ],
+        "langue": [
+          4,
+          4
+        ],
+        "certification": [
+          12,
+          15
+        ]
+      },
+      "errors": [
+        "CV006 year attendu « 1988 », obtenu « Bachelor of Arts Business Management Curry College  »",
+        "CV006 manque « SQL 2000 Design and Administration » dans ['Microsoft Certified Professional', 'Comp-TA A+ Certified', 'Microsoft SOL 2000 Design and Administration', 'Microsoft Access I. II. III', 'Navision Report Writer I & II', 'Web design']",
+        "CV014 Help Desk Analyst : fin None, obtenu 01/2010",
+        "CV014 Help Desk Support/IT Technician/Network Admin : fin None, obtenu 01/2009",
+        "CV015 manque « Train the Trainer » dans []",
+        "CV020 manque « FE » dans []"
+      ],
+      "skills_verbatim": {
+        "found": 283,
+        "total": 318
+      }
+    },
+    "ragas": {
+      "faithfulness": {
+        "n": 3,
+        "mean": 1.0,
+        "min": 1.0
+      }
+    },
     "reflection": {
-      "n": 30,
-      "clean_first": 26,
-      "clean_last": 30
+      "n": 45,
+      "clean_first": 40,
+      "clean_last": 45
     },
     "variance": {
       "per_cv": {
@@ -197,17 +297,22 @@
         "CV005": 0.0,
         "CV006": 6.299999999999997,
         "CV010": 11.100000000000009,
-        "CV018": -3.6999999999999993
+        "CV018": -3.6999999999999993,
+        "CV001": -0.30000000000000027,
+        "CV007": 14.8,
+        "CV009": 0.0,
+        "CV012": -9.199999999999989,
+        "CV019": 9.299999999999997
       },
-      "mean_abs": 5.320000000000001,
-      "max_abs": 11.100000000000009,
-      "mean_signed": 1.6400000000000012,
+      "mean_abs": 6.02,
+      "max_abs": 14.8,
+      "mean_signed": 2.2800000000000016,
       "anonymized_text_identical": true
     }
   },
   "reference": {
     "human": 4,
-    "judge": 32,
+    "judge": 51,
     "judge_model": "claude-opus-5-6"
   }
 }

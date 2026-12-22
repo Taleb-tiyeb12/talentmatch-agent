@@ -50,7 +50,7 @@ Projet-Agent-Recrutement/
 ├── app/                  API FastAPI (api.py) + interface web (web/)
 ├── n8n/                  workflow n8n + docker-compose
 ├── eval/                 scripts et résultats d'évaluation
-├── notebooks/            expérimentations
+├── notebooks/            expérimentations, exécutées et lisibles sur GitHub
 └── tests/                tests automatiques, sans appel au LLM
 ```
 
@@ -78,17 +78,17 @@ Une seule commande, depuis la racine du projet :
 
 Les modèles de recherche se chargent en arrière-plan au démarrage (environ 40 secondes) : la page « Trouver des offres »
 est plus lente pendant ce temps. Les résultats déjà calculés sont dans le cache (`data/processed/extracted/`), donc la
-démo sur le lot d'exemple ne consomme presque aucun appel LLM. Les lots analysés sont enregistrés dans `data/runs/`
-et restent disponibles après un redémarrage.
+démo sur le lot d'exemple ne consomme presque aucun appel LLM. Les lots analysés, le journal des
+appels et la mémoire de l'assistant sont dans une base SQLite locale (`talentmatch.sqlite`), conservée après un redémarrage.
 
 | Page | Ce qu'on y fait |
 |---|---|
 | Vue d'ensemble | Indicateurs du lot, scores, exigences qui manquent le plus, état des offres |
-| Présélection | Choisir une offre et des CV, modifier les critères et les poids, lire le classement justifié et ses quasi-égalités, ouvrir un CV pour vérifier une citation, valider la shortlist, relire les questions et les brouillons d'e-mails |
+| Présélection | Choisir une offre (ou l'importer en PDF) et des CV, modifier les critères et les poids, lire le classement justifié et ses quasi-égalités, ouvrir un CV pour vérifier une citation, valider la shortlist, relire les questions et les brouillons d'e-mails |
 | Comparateur | Comparer jusqu'à trois candidats critère par critère |
 | Assistant | Poser des questions sur le lot à un agent ReAct qui choisit ses outils |
 | Trouver des offres | Mode candidat : offres adaptées à un CV, écarts, lettre de motivation relue par l'agent |
-| Évaluation | Résultats mesurés (`eval/results.json`) ; ce qui n'est pas encore mesuré est indiqué comme tel |
+| Évaluation | Résultats mesurés (`eval/results.json`) et journal des appels au LLM ; ce qui n'est pas encore mesuré est indiqué comme tel |
 
 ## Tests
 
@@ -102,16 +102,30 @@ du recruteur dans l'API, avec une notation simulée.
 
 ## Confidentialité
 
-Le jeu de données fourni est fictif. Pour un CV réel : le fichier et les résultats restent sur le PC, dans des dossiers
-ignorés par Git (`data/uploads/`, `data/runs/`, `data/cache_prive/`). Le texte du CV est en revanche envoyé à Groq pour
+Le jeu de données fourni est fictif. Pour un CV réel : le fichier et les résultats restent sur le PC, dans des fichiers
+ignorés par Git (`data/uploads/`, `data/cache_prive/`, `talentmatch.sqlite`). Le bouton « Supprimer ce candidat » les efface. Le texte du CV est en revanche envoyé à Groq pour
 l'extraction, avant l'anonymisation, qui protège l'étape de notation.
+
+## Traces LangSmith et recherche web (facultatif)
+
+Les deux services ont une offre gratuite. Ajouter dans `.env`, puis relancer l'application :
+
+```
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=lsv2_... # https://smith.langchain.com > Settings > API Keys
+LANGSMITH_ENDPOINT=...    # seulement si le compte n'est pas dans la région US (voir .env.example)
+TAVILY_API_KEY=...        # https://app.tavily.com
+```
+
+L'extraction du CV n'est jamais tracée, et les données personnelles connues sont masquées dans les autres traces.
 
 ## Automatisation n8n
 
 Un formulaire reçoit les candidatures, l'agent les note, n8n les trie et les inscrit dans un tableau de suivi.
 Elles apparaissent aussi dans l'application, où le recruteur valide la shortlist.
+Un second workflow écrit le bilan du jour à 18 h.
 Installation et utilisation : [`n8n/README.md`](n8n/README.md).
 
 ## Stack
 
-Groq (LLM) · LangChain · LangGraph · Chroma + BM25 + cross-encoder · sentence-transformers · FastAPI · HTML/CSS/JS · n8n · LangSmith
+Groq (LLM) · LangChain · LangGraph · Chroma + BM25 · sentence-transformers · FastAPI · HTML/CSS/JS · SQLite · RAGas · LangSmith · n8n

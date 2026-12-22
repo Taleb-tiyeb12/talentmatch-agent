@@ -1,0 +1,62 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF081",
+      "match_score": 40,
+      "matched": [
+        "SEO",
+        "PPC",
+        "Analytics"
+      ],
+      "missing": [
+        "SEM",
+        "Google Analytics",
+        "KISSmetrics",
+        "MixPanel",
+        "Conversion rate optimization",
+        "Inbound traffic generation",
+        "Funnel optimization",
+        "Viral marketing",
+        "Analytical/data‑driven approach"
+      ],
+      "advice": "Obtain hands‑on experience with Google Analytics (or similar) and document any conversion‑rate optimization projects to demonstrate the required analytics expertise."
+    },
+    {
+      "offer_id": "OF105",
+      "match_score": 20,
+      "matched": [
+        "Website Development",
+        "Analytics",
+        "Content Development"
+      ],
+      "missing": [
+        "UX deliverables (wireframes, prototypes, mockups)",
+        "User research and usability testing",
+        "Information architecture (personas, user journeys, site maps)",
+        "Content strategy and architecture",
+        "UX mentorship/training",
+        "Conversion optimization for eCommerce",
+        "2+ years dedicated UX design experience"
+      ],
+      "advice": "Build a UX portfolio that includes wireframes, prototypes, and usability test reports; consider taking a short UX design course to cover the missing deliverables."
+    },
+    {
+      "offer_id": "OF086",
+      "match_score": 70,
+      "matched": [
+        "Account Manager role (managerial experience)",
+        "Owner / Senior Business Consultant (leadership)",
+        "Stakeholder coordination with contractors and buyers",
+        "Social Media familiarity",
+        "Planning and budgeting skills",
+        "Project coordination (procurement, logistics)",
+        "Analytical/problem‑solving skills"
+      ],
+      "missing": [
+        "Explicit 2+ years as assistant manager/supervisor (title)",
+        "Fluency in written and spoken Chinese"
+      ],
+      "advice": "Add a brief statement about any exposure to Chinese language or commit to a language course, and clarify your supervisory titles in your résumé to align with the assistant‑manager requirement."
+    }
+  ]
+}

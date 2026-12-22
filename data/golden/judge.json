@@ -64,6 +64,37 @@
    "OF123",
    "OF132",
    "OF149"
+  ],
+  "screen/OF003/CV016": 3,
+  "screen/OF003/CV020": 0,
+  "screen/OF003/CV008": 2,
+  "screen/OF003/CV023": 0,
+  "screen/OF003/CV022": 2,
+  "screen/OF003/CV030": 0,
+  "screen/OF003/CV004": 3,
+  "screen/OF003/CV028": 0,
+  "screen/OF003/CV014": 1,
+  "screen/OF003/CV015": 1,
+  "screen/OF003/CV006": 1,
+  "screen/OF003/CV001": 1,
+  "screen/OF003/CV026": 0,
+  "screen/OF003/CV021": 2,
+  "screen/OF003/CV011": 3,
+  "search/CV008": [
+   "OF005",
+   "OF013",
+   "OF031"
+  ],
+  "search/CV018": [
+   "OF010"
+  ],
+  "search/CV024": [
+   "OF141",
+   "OF142"
+  ],
+  "search/CV028": [
+   "OF126",
+   "OF127"
   ]
  },
  "reasons": {
@@ -102,6 +133,26 @@
   "search/CV020": "Ingénieur mécanique avec environ 8 ans de conception produit, SolidWorks, ProE et FEA : les postes de conception mécanique correspondent, même si OF096 est plutôt junior. Les postes IT, électriques, recrutement, sécurité ou estimation exigent une expérience absente du CV.",
   "search/CV022": "Longue expérience en création de sites, SEO/PPC, réseaux sociaux et gestion de comptes clients : les postes de marketing digital, réseaux sociaux et web design sont accessibles. Les postes de recrutement, de développement .NET, de direction marketing ou exigeant le chinois ne conviennent pas.",
   "search/CV026": "Expérience de généraliste RH et de recrutement avec une licence en RH : les postes de HR Generalist et de Recruiter sont réalistes. Les autres exigent une spécialisation (paie ADP, avantages sociaux, conformité) ou une séniorité RH non démontrée.",
-  "search/CV029": "Expérience en vente, service client, impression/courrier, caisse et saisie de données : les postes débutants de service client, vente, saisie et bureau conviennent. Les postes techniques, UX ou exigeant des outils précis de numérisation ou du support technique confirmé ne correspondent pas."
- }
+  "search/CV029": "Expérience en vente, service client, impression/courrier, caisse et saisie de données : les postes débutants de service client, vente, saisie et bureau conviennent. Les postes techniques, UX ou exigeant des outils précis de numérisation ou du support technique confirmé ne correspondent pas.",
+  "screen/OF003/CV016": "CAPM et membre PMI, gestion de programmes et de clients, un peu de marketing ; profil surtout IT.",
+  "screen/OF003/CV020": "Ingénieur mécanique, aucun projet numérique.",
+  "screen/OF003/CV008": "A dirigé des projets IT et des prestataires, sans certification ni marketing numérique.",
+  "screen/OF003/CV023": "Dessinateur CAO et représentant commercial.",
+  "screen/OF003/CV022": "Solide marketing numérique et sites web, mais pas de gestion de projet formelle.",
+  "screen/OF003/CV030": "Profil vente et transport aérien.",
+  "screen/OF003/CV004": "A géré des projets web et des équipes de chefs de projet, diplôme en marketing ; sans certification.",
+  "screen/OF003/CV028": "Comptable débutant.",
+  "screen/OF003/CV014": "Réseaux et support ; gestion de prestataires seulement.",
+  "screen/OF003/CV015": "Formation ; un poste de chef de projet ancien, hors numérique.",
+  "screen/OF003/CV006": "Administrateur systèmes, quelques projets web et ERP.",
+  "screen/OF003/CV001": "Débutant, un site web et un peu de marketing.",
+  "screen/OF003/CV026": "Ressources humaines.",
+  "screen/OF003/CV021": "Gère des projets d'e-learning, sans certification ni marketing numérique.",
+  "screen/OF003/CV011": "Certifié PMP, chef de projet logiciel confirmé ; sans marketing numérique.",
+  "search/CV008": "Réseaux, centres de données et direction technique.",
+  "search/CV018": "Technicien avec bases réseau et matériel ; les autres postes demandent un autre métier.",
+  "search/CV024": "Généraliste RH avec MBA ; paie ADP et recrutement senior non couverts.",
+  "search/CV028": "Comptable débutant : analyste junior et comptes clients."
+ },
+ "note": "Lot 2 (offre OF003 et 4 CV de recherche) : noté sans regarder les scores de l'agent, sauf CV001 et CV004 sur OF003, dont le score avait été vu dans un journal d'exécution avant la notation."
 }

@@ -5,7 +5,8 @@ Il ne peut qu'écrire des BROUILLONS d'e-mails : aucun outil n'envoie quoi que c
 """
 
 import json
-from typing import Literal
+import os
+from typing import Any, Literal
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelFallbackMiddleware
@@ -32,7 +33,7 @@ CHAT_SYSTEM = (
 )
 
 
-def build_chat_agent(session: dict):
+def build_chat_agent(session: dict, checkpointer: Any | None = None):
     """`session` = {"offer": {...}, "ranking": [...], "drafts": [...]} (résultat du graphe recruteur)."""
     ranking = session.get("ranking", [])
     by_id = {r["id"]: r for r in ranking}
@@ -89,6 +90,14 @@ def build_chat_agent(session: dict):
         return json.dumps(search_offers(query, top=5), ensure_ascii=False)
 
     @tool
+    def web_search(query: str) -> str:
+        """Search the web for public information about a company or a technology. Never search for a person."""
+        from tavily import TavilyClient
+        res = TavilyClient().search(query, max_results=3)
+        return json.dumps([{"title": r["title"], "url": r["url"], "content": r["content"][:500]}
+                           for r in res.get("results", [])], ensure_ascii=False)
+
+    @tool
     def draft_email(candidate_id: str, subject: str, body: str) -> str:
         """Create an email DRAFT for a candidate. The draft is saved for the recruiter; it is never sent."""
         r = by_id.get(candidate_id.strip().upper(), {})
@@ -99,7 +108,9 @@ def build_chat_agent(session: dict):
 
     tools = [get_offer, get_ranking, get_candidate, compare_candidates, find_candidates_with_skill,
              search_job_offers, draft_email]
-    return create_agent(get_llm(), tools, system_prompt=CHAT_SYSTEM, checkpointer=InMemorySaver(),
+    if os.getenv("TAVILY_API_KEY"):
+        tools.append(web_search)
+    return create_agent(get_llm(), tools, system_prompt=CHAT_SYSTEM, checkpointer=checkpointer or InMemorySaver(),
                         middleware=[ModelFallbackMiddleware(get_llm(fast=True))])   # si le quota du 120b est épuisé
 
 

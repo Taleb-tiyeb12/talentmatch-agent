@@ -1,0 +1,51 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF095",
+      "match_score": 70,
+      "matched": [
+        "Regular contact with clients",
+        "Manage complex digital projects",
+        "Social media expertise",
+        "Sales and marketing experience"
+      ],
+      "missing": [
+        "Bachelor's Degree education",
+        "Counseling/consulting experience"
+      ],
+      "advice": "Obtain a bachelor's degree or highlight equivalent experience to satisfy the education requirement."
+    },
+    {
+      "offer_id": "OF105",
+      "match_score": 45,
+      "matched": [
+        "2+ years of website development experience",
+        "E‑commerce related website projects"
+      ],
+      "missing": [
+        "Explicit UX design experience (wireframes, prototypes, user research)",
+        "Information architecture skills (personas, user journeys, site maps)",
+        "Formal UX deliverables and portfolio"
+      ],
+      "advice": "Develop a portfolio showcasing UX deliverables such as wireframes, prototypes, and user research to demonstrate UX expertise."
+    },
+    {
+      "offer_id": "OF081",
+      "match_score": 60,
+      "matched": [
+        "SEO knowledge",
+        "PPC experience",
+        "General analytics understanding",
+        "Inbound traffic generation concepts"
+      ],
+      "missing": [
+        "Bachelor's Degree education",
+        "Proficiency with Google Analytics, KISSmetrics, MixPanel",
+        "SEM experience",
+        "Conversion rate optimization expertise",
+        "Viral marketing experience"
+      ],
+      "advice": "Gain proficiency with Google Analytics or similar tools and consider obtaining a relevant certification to meet tool-specific requirements."
+    }
+  ]
+}

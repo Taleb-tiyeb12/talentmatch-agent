@@ -1,12 +1,16 @@
 """Configuration centrale : chemins, variables d'environnement et fabrique de LLM."""
 
 import os
+from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+from . import tracing
+
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
+tracing.setup()   # ici et pas dans l'API : aucun script ne peut envoyer de trace sans le masquage
 
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -15,7 +19,7 @@ GOLDEN_DIR = DATA_DIR / "golden"
 CHROMA_DIR = ROOT / "chroma_db"
 PUBLIC_CACHE_DIR = PROCESSED_DIR / "extracted"   # publié sur GitHub : jeu de données fictif uniquement
 PRIVATE_CACHE_DIR = DATA_DIR / "cache_prive"     # ignoré par Git : CV envoyés par les utilisateurs
-DB_PATH = ROOT / "talentmatch.sqlite"
+DB_PATH = Path(os.getenv("TALENTMATCH_DB", ROOT / "talentmatch.sqlite"))
 
 LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
 LLM_MODEL_FAST = os.getenv("LLM_MODEL_FAST", "openai/gpt-oss-20b")
@@ -34,6 +38,12 @@ def cache_file(kind: str, name: str) -> Path:
     return PRIVATE_CACHE_DIR / kind / name
 
 
+@lru_cache(maxsize=1)
+def _journal():
+    from .db import JournalHandler
+    return JournalHandler()
+
+
 def get_llm(fast: bool = False, temperature: float = 0.0):
     """Renvoie un chat model Groq. `fast=True` pour les tâches simples (routage, traduction)."""
     from langchain_groq import ChatGroq
@@ -43,5 +53,6 @@ def get_llm(fast: bool = False, temperature: float = 0.0):
     return ChatGroq(
         model=LLM_MODEL_FAST if fast else LLM_MODEL,
         temperature=temperature,
+        callbacks=[_journal()],
         max_retries=2,
     )

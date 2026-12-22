@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF010",
+      "relevant": true,
+      "reason": "Candidate has 9+ years of IT support experience, hardware and network troubleshooting, Windows domain knowledge, and on-call readiness, matching the role’s requirements."
+    },
+    {
+      "offer_id": "OF117",
+      "relevant": false,
+      "reason": "The role requires fluency in Russian, which the candidate does not possess."
+    },
+    {
+      "offer_id": "OF043",
+      "relevant": true,
+      "reason": "Candidate’s education (BSc MIS) exceeds the minimum, and skills in hardware, network infrastructure, server room operations, and VDI align with the ICT Technician responsibilities."
+    },
+    {
+      "offer_id": "OF027",
+      "relevant": true,
+      "reason": "Candidate has substantial customer-facing support experience and knowledge of Windows Server, Active Directory, and network infrastructure, making the role realistically applicable despite lacking explicit SQL or IIS experience."
+    },
+    {
+      "offer_id": "OF022",
+      "relevant": false,
+      "reason": "The position requires Linux and VMware expertise, which the candidate does not have."
+    }
+  ]
+}

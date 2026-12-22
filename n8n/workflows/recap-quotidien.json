@@ -1,0 +1,83 @@
+{
+  "id": "talentmatchRecap0",
+  "name": "TalentMatch - Récapitulatif quotidien",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [ { "field": "days", "daysInterval": 1, "triggerAtHour": 18, "triggerAtMinute": 0 } ] } },
+      "id": "5c1c0b1e-0b1a-4b57-9d0e-2f6f1c7a1001",
+      "name": "Chaque jour à 18 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Recapitulatifs",
+        "columns": {
+          "column": [
+            { "name": "jour", "type": "string" },
+            { "name": "recues", "type": "number" },
+            { "name": "prioritaires", "type": "number" },
+            { "name": "suspectes", "type": "number" },
+            { "name": "en_erreur", "type": "number" },
+            { "name": "a_valider", "type": "number" },
+            { "name": "detail", "type": "string" }
+          ]
+        },
+        "options": { "createIfNotExists": true }
+      },
+      "id": "5c1c0b1e-0b1a-4b57-9d0e-2f6f1c7a1002",
+      "name": "Tableau des bilans (créé si absent)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": { "url": "http://host.docker.internal:8000/recap", "options": { "timeout": 30000 } },
+      "id": "5c1c0b1e-0b1a-4b57-9d0e-2f6f1c7a1003",
+      "name": "Demander le bilan (agent TalentMatch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": { "__rl": true, "mode": "name", "value": "Recapitulatifs" },
+        "columns": { "mappingMode": "autoMapInputData", "value": null, "matchingColumns": [], "schema": [] },
+        "options": {}
+      },
+      "id": "5c1c0b1e-0b1a-4b57-9d0e-2f6f1c7a1004",
+      "name": "Inscrire le bilan",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "width": 600,
+        "height": 180,
+        "content": "## TalentMatch : récapitulatif quotidien\nChaque soir, l'agent compte les candidatures reçues dans la journée : prioritaires, suspectes, en erreur, à valider. Le bilan est inscrit dans le tableau **Recapitulatifs**, sans aucun nom de candidat."
+      },
+      "id": "5c1c0b1e-0b1a-4b57-9d0e-2f6f1c7a1005",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 60]
+    }
+  ],
+  "connections": {
+    "Chaque jour à 18 h": { "main": [[ { "node": "Tableau des bilans (créé si absent)", "type": "main", "index": 0 } ]] },
+    "Tableau des bilans (créé si absent)": { "main": [[ { "node": "Demander le bilan (agent TalentMatch)", "type": "main", "index": 0 } ]] },
+    "Demander le bilan (agent TalentMatch)": { "main": [[ { "node": "Inscrire le bilan", "type": "main", "index": 0 } ]] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Africa/Nouakchott" },
+  "active": false,
+  "pinData": {}
+}

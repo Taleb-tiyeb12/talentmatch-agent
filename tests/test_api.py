@@ -7,7 +7,7 @@ import api as web
 import pytest
 from fastapi.testclient import TestClient
 
-from talentmatch import pipeline
+from talentmatch import config, db, pipeline
 from talentmatch.schemas import CVProfile
 
 NOTES = {"CV001": 9, "CV002": 6, "CV003": 1}
@@ -29,7 +29,7 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "inspect_cv", lambda t, p: (t, type("G", (), {"to_dict": lambda self: {}})()))
     monkeypatch.setattr(pipeline, "parse_cv", lambda t: (profile, {}))
     monkeypatch.setattr(pipeline, "score_cv", score_cv)
-    monkeypatch.setattr(web, "RUNS_DIR", tmp_path)            # ne touche pas aux lots de l'utilisateur
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "test.sqlite")   # ne touche pas aux lots de l'utilisateur
     monkeypatch.setattr(web, "RUNS", {})
     (tmp_path / "uploads").mkdir()
     monkeypatch.setattr(web, "UPLOAD_DIR", tmp_path / "uploads")
@@ -139,3 +139,69 @@ def test_application_after_a_decision_opens_a_new_batch(client):
     assert done.status_code == 200 and len(done.json()["rejections"]) == 1
     deposit(client, b"two")
     assert sorted((r["status"], len(r["cv_ids"])) for r in inbox(client)) == [("done", 1), ("waiting_for_review", 1)]
+
+
+def test_runs_and_decisions_are_stored_in_sqlite(client):
+    out = run(client)
+    client.post(f"/recruiter/runs/{out['run_id']}/decision", json={"shortlist": []})
+    assert db.load_runs() == [client.get(f"/recruiter/runs/{out['run_id']}").json()]
+    with db.connect() as con:
+        rows = con.execute("SELECT candidate_id, status FROM evaluations ORDER BY score DESC").fetchall()
+        assert [tuple(r) for r in rows] == [(c, "écarté") for c in NOTES]
+        assert con.execute("SELECT event, run_id FROM journal").fetchall()[0][:] == ("décision humaine", out["run_id"])
+
+
+def test_paused_graph_survives_a_restart(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "recruiter_graph", web.build_recruiter_graph(db.checkpointer()))
+    out = run(client)
+    fresh = db.checkpointer()   # nouvelle connexion au même fichier, comme après un redémarrage
+    monkeypatch.setattr(web, "OLD_RUNS_DIR", tmp_path / "none")
+    monkeypatch.setattr(web, "RUNS", {})
+    monkeypatch.setattr(web, "recruiter_graph", web.build_recruiter_graph(fresh))
+    web.load_runs()
+    assert web.recruiter_graph.get_state(web._config(out["run_id"])).next == ("human_review",)
+    done = client.post(f"/recruiter/runs/{out['run_id']}/decision", json={"shortlist": []})
+    assert done.status_code == 200 and len(done.json()["rejections"]) == 3
+
+
+def pdf(text: str) -> bytes:
+    import pymupdf
+    doc = pymupdf.open()
+    doc.new_page().insert_text((50, 50), text)
+    return doc.tobytes()
+
+
+def test_offer_can_be_imported_as_pdf(client):
+    text = "Title: Support Technician. Requirements: two years of helpdesk experience."
+    r = client.post("/offers/pdf", files={"file": ("offre.pdf", pdf(text))})
+    assert r.status_code == 200 and "helpdesk" in r.json()["text"]
+    assert client.post("/offers/pdf", files={"file": ("scan.pdf", pdf(""))}).status_code == 400
+    assert client.post("/offers/pdf", files={"file": ("cassé.pdf", b"%PDF-1.4 rien")}).status_code == 400
+    assert client.post("/offers/pdf", files={"file": ("a.txt", b"texte")}).status_code == 400
+
+
+def test_candidate_can_be_erased(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "PRIVATE_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(web, "OLD_RUNS_DIR", tmp_path / "old")
+    (tmp_path / "cache" / "cv").mkdir(parents=True)
+    a, b = (client.post("/cvs/upload", files={"file": (f"{n}.pdf", pdf(n))}).json()["id"] for n in ("anne", "bob"))
+    both, alone = run(client, cv_ids=[a, b]), run(client, cv_ids=[a])
+    assert client.delete("/candidates/CV001").status_code == 404   # jeu de données : protégé
+    assert client.delete(f"/candidates/{a}").json() == {"deleted": a, "runs_updated": 2}
+    left = client.get(f"/recruiter/runs/{both['run_id']}").json()
+    assert [r["id"] for r in left["ranking"]] == [b] and a not in str(left)
+    assert client.get(f"/recruiter/runs/{alone['run_id']}").status_code == 404
+    assert not (web.UPLOAD_DIR / f"{a}.pdf").exists() and not (tmp_path / "cache" / "cv").exists()
+    with db.connect() as con:
+        dump = "\n".join(con.iterdump())
+    assert a not in dump and b in dump
+    # Le lot restant peut toujours être validé
+    assert client.post(f"/recruiter/runs/{both['run_id']}/decision", json={"shortlist": []}).status_code == 200
+
+
+def test_daily_recap_counts_applications_without_names(client):
+    assert client.get("/recap").json()["detail"] == "Aucune candidature reçue"
+    client.post("/screen", data={"offer_id": "OF010"}, files={"file": ("anne.pdf", pdf("anne"))})
+    r = client.get("/recap").json()
+    assert (r["recues"], r["a_valider"], r["en_erreur"]) == (1, 1, 0) and "Test" not in str(r)
+    assert client.get("/recap", params={"day": "2020-01-01"}).json()["recues"] == 0

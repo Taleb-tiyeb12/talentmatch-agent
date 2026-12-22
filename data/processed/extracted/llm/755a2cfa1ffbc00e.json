@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF107",
+      "relevant": true,
+      "reason": "Candidate has 10+ years sales experience, customer service, merchandising, and POS skills suitable for account management role."
+    },
+    {
+      "offer_id": "OF021",
+      "relevant": false,
+      "reason": "Candidate lacks required advanced technical architecture experience and advanced degree."
+    },
+    {
+      "offer_id": "OF121",
+      "relevant": false,
+      "reason": "Candidate does not have specific customer success or technical product experience required."
+    },
+    {
+      "offer_id": "OF123",
+      "relevant": true,
+      "reason": "Candidate meets sales and customer service requirements for entry-level inbound sales role."
+    },
+    {
+      "offer_id": "OF079",
+      "relevant": false,
+      "reason": "Candidate lacks sufficient web development experience and required degree."
+    }
+  ]
+}

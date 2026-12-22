@@ -113,6 +113,10 @@ Les candidatures notées apparaissent aussi dans l'application, regroupées par 
 
 *Présélection : le classement à gauche, les notes et leurs citations à droite. Le CV piégé ATK04 est signalé comme suspect.*
 
+![Validation de la shortlist](captures/validation.png)
+
+*Onglet Validation : l'agent propose, le recruteur décide. Un bouton ouvre chaque CV pour vérifier une citation dans son contexte.*
+
 ![Critères et poids modifiables](captures/criteres.png)
 
 *Fenêtre de lancement : les critères proposés par l'agent, que le recruteur peut modifier avant la notation.*

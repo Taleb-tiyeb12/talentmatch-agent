@@ -36,7 +36,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 
 ### 1:15 – 1:40 · La décision humaine
 
-**Écran :** dans la shortlist proposée, retirer **CV009** → **Valider 4 candidat(s)** (environ 5 secondes la première fois). Montrer les questions d'entretien.
+**Écran :** onglet **Validation**, cliquer sur « Retenu » pour **CV009** afin de le retirer → **Valider 4 candidat(s)** (environ 5 secondes la première fois). L'onglet **Entretiens et e-mails** s'ouvre seul : montrer les questions d'entretien.
 
 > Le graphe est en pause : rien ne continue sans moi. Je retire un candidat et je valide. L'agent prépare alors des questions d'entretien et des e-mails, uniquement en brouillon.
 

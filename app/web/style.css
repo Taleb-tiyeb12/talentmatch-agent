@@ -110,9 +110,12 @@ tr.on { background: var(--accent-wash); }
 .crit .bar { height: 4px; } .crit q { quotes: "« " " »"; font-style: italic; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
 .review { background: var(--ink); color: #fff; border-radius: 12px; padding: 20px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 .review p { font-size: 13px; color: #C9D3E0; } .review > div:first-child { display: flex; flex-direction: column; gap: 10px; flex: 1 1 420px; }
-.toggle { min-height: 40px; padding: 0 14px; border-radius: 999px; font: 600 13px var(--body); cursor: pointer; background: transparent; border: 1px solid #4A5A73; color: #C9D3E0; }
-.toggle[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--ink); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; flex: none; }
+.tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 16px; min-height: 56px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 12px/1.4 var(--body); white-space: nowrap; cursor: pointer; }
+.tabs b { font-size: 14px; } .tabs button:hover b, .tabs [aria-current] b { color: var(--ink); } .tabs [aria-current] { border-bottom-color: var(--accent); }
+.tabs .todo-tab { color: var(--warn); font-weight: 600; }
 .person { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--field); background: #fff; font: 600 13px var(--body); color: var(--ink); cursor: pointer; }
+.person:disabled { cursor: default; } .person, td .btn { white-space: nowrap; }
 .person[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
 ol.q { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 summary { cursor: pointer; font-weight: 600; min-height: 32px; }

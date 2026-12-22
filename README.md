@@ -84,7 +84,7 @@ et restent disponibles après un redémarrage.
 | Page | Ce qu'on y fait |
 |---|---|
 | Vue d'ensemble | Indicateurs du lot, scores, exigences qui manquent le plus, état des offres |
-| Présélection | Choisir une offre et des CV, modifier les critères et les poids, lire le classement justifié et ses quasi-égalités, valider la shortlist, relire les questions et les brouillons d'e-mails |
+| Présélection | Choisir une offre et des CV, modifier les critères et les poids, lire le classement justifié et ses quasi-égalités, ouvrir un CV pour vérifier une citation, valider la shortlist, relire les questions et les brouillons d'e-mails |
 | Comparateur | Comparer jusqu'à trois candidats critère par critère |
 | Assistant | Poser des questions sur le lot à un agent ReAct qui choisit ses outils |
 | Trouver des offres | Mode candidat : offres adaptées à un CV, écarts, lettre de motivation relue par l'agent |

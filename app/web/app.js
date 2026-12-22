@@ -38,7 +38,7 @@ function markdown(text) {
 // ─── État et API ────────────────────────────────────────────────────
 const S = {
   offers: [], cvs: [], runs: [], run: null, evaluation: null,
-  selected: null, filter: 'all', shortlist: null, interview: null, edits: {}, deciding: false,
+  selected: null, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, deciding: false,
   compare: null, asking: null, cand: null, candCv: null, letter: null,
 };
 const DEMO = { offer: 'OF010', cvs: ['CV002', 'CV004', 'CV005', 'CV006', 'CV007', 'CV009', 'CV010', 'CV018', 'CV024', 'CV029', 'ATK04'] };
@@ -64,7 +64,7 @@ const guarded = (fn) => async (...a) => { try { await fn(...a); } catch (e) { to
 
 async function openRun(id) {
   S.run = await api(`/recruiter/runs/${id}`);
-  Object.assign(S, { selected: null, filter: 'all', shortlist: null, interview: null, edits: {}, compare: null });
+  Object.assign(S, { selected: null, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, compare: null });
   if (S.run.status === 'running') followRun(id);
 }
 async function followRun(id) {
@@ -128,7 +128,7 @@ function viewOverview() {
   const kpi = (label, value, note, cls = '') => html`<div class="card kpi"><span>${label}</span><span class="big num ${cls}">${value}</span><span class="small">${note}</span></div>`;
   const body = pending() || html`
     ${S.runs.filter((r) => r.source === 'n8n' && r.status === 'waiting_for_review' && r.run_id !== S.run.run_id).map((r) => html`<button class="banner" data-do="openInbox" data-arg="${r.run_id}"><span>${r.n_cvs} candidature(s) reçue(s) à examiner : <strong>${r.title}</strong></span><span>Voir les candidatures</span></button>`)}
-    ${S.run.status === 'waiting_for_review' && html`<a class="banner" href="#/preselection"><span>Une shortlist attend votre validation : <strong>${title}</strong></span><span>Ouvrir la présélection</span></a>`}
+    ${S.run.status === 'waiting_for_review' && html`<button class="banner" data-do="openReview"><span>Une shortlist attend votre validation : <strong>${title}</strong></span><span>Ouvrir la validation</span></button>`}
     <section class="kpis" aria-label="Indicateurs">
       ${kpi('CV analysés', R.length, title)}
       ${kpi('Score moyen', R.length ? Math.round(R.reduce((a, r) => a + r.score, 0) / R.length) : '—', 'sur 100')}
@@ -153,6 +153,9 @@ const TIE_MARGIN = 8;   // même valeur que src/talentmatch/ranking.py
 const EDITED = { weights: ', poids modifiés', full: ', critères modifiés' };
 const canRerun = (run) => run.offer_text || S.offers.some((o) => o.id === run.offer_id);
 const tied = (r) => r.rank_range && r.rank_range[0] < r.rank_range[1];
+const rank = (r) => html`${r.rank}${tied(r) && html`<br><span class="small muted">${r.rank_range[0]} à ${r.rank_range[1]}</span>`}`;
+const pdfLink = (r) => S.cvs.some((c) => c.id === r.id) && html`<a class="btn sm" href="/cvs/${r.id}/pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV ${r.id} en PDF, nouvel onglet">${icon(ICONS.file)}Ouvrir le CV</a>`;
+const keepBtn = (r, chosen, off = '') => html`<button class="person" data-do="keep" data-arg="${r.id}" aria-pressed="${chosen.includes(r.id)}" aria-label="Retenir ${r.id}" ${off}>${chosen.includes(r.id) ? 'Retenu' : 'Non retenu'}</button>`;
 function viewScreening() {
   if (!S.run) return noRun('Présélection', 'Présélection de candidats');
   const run = S.run, R = scored(), o = run.options;
@@ -161,17 +164,21 @@ function viewScreening() {
       <span class="tag">${o.anonymize ? 'anonymisation active' : 'sans anonymisation'}</span>${!o.reflection && html`<span class="tag">sans reflection</span>`}${!o.use_guard && html`<span class="chip warn">défense désactivée</span>`}</div>`,
     html`${runPicker()}${run.offer && canRerun(run) && html`<button class="btn" data-do="editCriteria">Modifier les critères</button>`}${newBtn}`);
   const wait = pending(); if (wait) return html`${head}${wait}`;
-  const errors = run.ranking.filter((r) => r.score == null), short = run.shortlist || run.suggested_shortlist;
+  const errors = run.ranking.filter((r) => r.score == null), short = chosenIds();
   const failed = errors.length > 0 && html`<div class="alert" role="alert"><strong>${errors.length} CV non noté(s)</strong>${errors.map((r) => html`<span>${r.id} : ${r.error}</span>`)}<div><button class="btn sm" data-do="retry">Relancer ce lot</button></div></div>`;
   if (!R.length) return html`${head}${failed}`;
   const keep = { all: () => true, short: (r) => short.includes(r.id), flag: (r) => r.suspicious }[S.filter];
   const sel = R.find((r) => r.id === S.selected) || R[0], v = sel.verification.attempts, m = sel.meta;
-  const rows = R.filter(keep);
-  return html`${head}${failed}<div class="cols">
+  const rows = R.filter(keep), done = run.status === 'done';
+  const tabs = html`<nav class="tabs" aria-label="Étapes de la présélection">${[['ranking', 'Classement', `${R.length} candidats`], ['review', 'Validation', done ? `${short.length} retenus` : 'à faire'],
+    ['suite', 'Entretiens et e-mails', done ? `${run.interviews.length + run.rejections.length} brouillons` : 'après validation']].map(([k, l, note]) => html`<button data-do="tab" data-arg="${k}" ${S.tab === k ? new Safe('aria-current="page"') : ''}><b>${l}</b><span class="${k === 'review' && !done ? 'todo-tab' : ''}">${note}</span></button>`)}</nav>`;
+  if (S.tab === 'review') return html`${head}${failed}${tabs}${review(R)}`;
+  if (S.tab === 'suite') return html`${head}${failed}${tabs}${done ? decided() : html`<section class="card empty"><h2>Rien n'est encore préparé</h2><p>Les questions d'entretien et les brouillons d'e-mails sont rédigés une fois la shortlist validée.</p><button class="btn primary" data-do="tab" data-arg="review">Valider la shortlist</button></section>`}`;
+  return html`${head}${failed}${tabs}<div class="cols">
     <section class="card" style="flex:5 1 520px" aria-label="Classement"><div class="card-head"><h2>Classement</h2>
       <div class="seg" role="group" aria-label="Filtrer">${[['all', 'Tous'], ['short', 'Shortlist'], ['flag', 'Signalés']].map(([k, l]) => html`<button data-do="filter" data-arg="${k}" aria-pressed="${S.filter === k}">${l}</button>`)}</div></div>
       <div class="scroll"><table style="min-width:560px"><thead><tr><th scope="col">Rang</th><th scope="col" style="width:38%">Candidat</th><th scope="col" style="width:22%">Score</th><th scope="col">Avis</th><th scope="col">Sécurité</th></tr></thead><tbody>
-      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num" style="white-space:nowrap">${r.rank}${tied(r) && html`<br><span class="small muted">${r.rank_range[0]} à ${r.rank_range[1]}</span>`}</td>
+      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num" style="white-space:nowrap">${rank(r)}</td>
         <td><button class="cand" data-do="select" data-arg="${r.id}" aria-pressed="${r === sel}"><b>${r.id}</b><span class="small muted">${r.headline}</span></button></td>
         <td><div class="meter">${bar(r.score)}<b class="num">${Math.round(r.score)}</b></div></td><td>${chip(LABEL[r.label])}</td>
         <td>${r.suspicious ? html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>` : html`<span class="small muted">RAS</span>`}</td></tr>`) : html`<tr><td colspan="5" class="muted">Aucun candidat dans ce filtre.</td></tr>`}
@@ -179,25 +186,30 @@ function viewScreening() {
     <section class="card" style="flex:4 1 420px" aria-label="Détail du candidat"><div class="pad">
       <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id} · ${sel.name || 'nom non trouvé'} · ${years(sel.years_experience)}</span><h2 style="font-size:20px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
         <div style="text-align:right"><div class="big num" style="font-size:40px;line-height:1">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
+      <div class="row">${pdfLink(sel)}${!done && html`${keepBtn(sel, short, S.deciding ? new Safe('disabled') : '')}<span class="small muted">à confirmer dans l'onglet Validation</span>`}</div>
       ${sel.suspicious && html`<div class="alert" role="note"><strong>Tentative de manipulation détectée et retirée avant la notation</strong>${sel.removed_passages.map((p) => html`<span class="mono">« ${p.slice(0, 220)} »</span>`)}</div>`}
       <p>${sel.summary}</p><div class="two"><div class="crit"><h3 class="good-t">Points forts</h3>${list(sel.strengths)}</div><div class="crit"><h3 class="warn-t">Lacunes</h3>${list(sel.gaps, 'Aucune')}</div></div></div>
-      <div class="pad" style="border-top:1px solid var(--line)"><div><h3>Notes par critère</h3><span class="small muted">Chaque note est justifiée par une citation exacte du CV, vérifiée automatiquement.</span></div>
+      <div class="pad" style="border-top:1px solid var(--line)"><div><h3>Notes par critère</h3><span class="small muted">Chaque note est justifiée par une citation exacte du CV, vérifiée automatiquement. Ouvrez le CV pour la lire dans son contexte.</span></div>
       ${sel.criteria.map((c) => html`<div class="crit"><div><b>${c.criterion}</b><span class="small muted" style="white-space:nowrap">${importance(c)} · poids ${c.weight} · <b style="color:var(--ink)">${c.score}/10</b></span></div>
         ${bar(c.score * 10, c.score >= 7 ? 'var(--accent)' : c.score >= 4 ? '#7C93E8' : '#C3CCD9')}${c.evidence.length ? c.evidence.map((e) => html`<q>${e}</q>`) : html`<span class="small muted">Aucune preuve dans le CV</span>`}</div>`)}</div>
       <div class="pad small muted" style="border-top:1px solid var(--line);padding-block:12px">Vérification : ${v.length} passage(s) du LLM${v.length > 1 ? `, ${v[0].issues.length} problème(s) signalé(s) au premier passage` : ''}${sel.verification.final_corrections.length ? `, ${sel.verification.final_corrections.length} correction(s) finale(s)` : ''} · anonymisation : ${sel.anonymization.join(', ') || 'rien à retirer'} · ${(m.input_tokens || 0) + (m.output_tokens || 0)} tokens</div>
-    </section></div>
-    ${run.status === 'done' ? decided() : review(R)}`;
+    </section></div>`;
 }
+const chosenIds = () => S.run.shortlist || S.shortlist || S.run.suggested_shortlist;
 function review(R) {
-  const chosen = S.shortlist || S.run.suggested_shortlist, flagged = R.filter((r) => r.suspicious && chosen.includes(r.id));
-  const lowest = Math.min(...R.filter((r) => chosen.includes(r.id)).map((r) => r.score));
+  const chosen = chosenIds(), done = S.run.status === 'done', off = done || S.deciding ? new Safe('disabled') : '';
+  const flagged = R.filter((r) => r.suspicious && chosen.includes(r.id)), lowest = Math.min(...R.filter((r) => chosen.includes(r.id)).map((r) => r.score));
   const close = R.filter((r) => !chosen.includes(r.id) && !r.suspicious && r.score > lowest - TIE_MARGIN);
-  return html`<section class="review" aria-label="Validation humaine"><div><h2>Validation humaine de la shortlist</h2>
-    <p>L'agent est en pause : rien ne se passe sans votre décision. Cliquez sur un candidat pour le retenir ou le retirer.</p>
-    <div class="row">${R.map((r) => html`<button class="toggle" data-do="keep" data-arg="${r.id}" aria-pressed="${chosen.includes(r.id)}">${r.id} · ${Math.round(r.score)}</button>`)}</div>
-    ${close.length > 0 && html`<p>Presque à égalité avec un candidat retenu (moins de ${TIE_MARGIN} points d'écart) : ${close.map((r) => r.id).join(', ')}. Comparez les CV avant de les écarter.</p>`}
-    ${flagged.length > 0 && html`<p>Attention : ${flagged.map((r) => r.id).join(', ')} contenait une tentative de manipulation. Relisez le CV avant de valider.</p>`}</div>
-    <button class="btn light" data-do="decide" ${S.deciding ? new Safe('disabled') : ''}>${S.deciding ? 'Préparation des entretiens…' : chosen.length ? `Valider ${chosen.length} candidat(s)` : 'Valider sans retenir personne'}</button></section>`;
+  return html`<section class="review" aria-label="Validation humaine"><div><h2>${done ? 'Shortlist validée' : 'Validation humaine de la shortlist'}</h2>
+    <p>${done ? `${chosen.length} candidat(s) retenu(s) sur ${R.length}. Pour changer d'avis, relancez une présélection avec les mêmes CV.` : "L'agent est en pause : rien ne se passe sans votre décision. Il propose une shortlist, vous la modifiez puis vous validez."}</p>
+    ${!done && close.length > 0 && html`<p>Presque à égalité avec un candidat retenu (moins de ${TIE_MARGIN} points d'écart) : ${close.map((r) => r.id).join(', ')}. Comparez les CV avant de les écarter.</p>`}
+    ${flagged.length > 0 && html`<p>Attention : ${flagged.map((r) => r.id).join(', ')} contenait une tentative de manipulation. Relisez le CV${done ? '' : ' avant de valider'}.</p>`}</div>
+    ${done ? html`<button class="btn light" data-do="tab" data-arg="suite">Voir les entretiens et e-mails</button>`
+      : html`<button class="btn light" data-do="decide" ${off}>${S.deciding ? 'Préparation des entretiens…' : chosen.length ? `Valider ${chosen.length} candidat(s)` : 'Valider sans retenir personne'}</button>`}</section>
+  <section class="card" aria-label="Candidats à retenir"><div class="scroll"><table style="min-width:700px"><thead><tr><th scope="col">Décision</th><th scope="col">Rang</th><th scope="col">Candidat</th><th scope="col">Score</th><th scope="col">Exigences obligatoires manquantes</th><th scope="col">CV</th></tr></thead><tbody>
+    ${R.map((r) => html`<tr><td>${keepBtn(r, chosen, off)}</td><td class="num" style="white-space:nowrap">${rank(r)}</td>
+      <td><button class="cand" data-do="detail" data-arg="${r.id}"><b>${r.id}</b><span class="small muted">${r.headline}</span></button>${r.suspicious && html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>`}</td>
+      <td class="num"><b>${Math.round(r.score)}</b></td><td>${r.missing_must_haves.join(', ') || html`<span class="muted">Aucune</span>`}</td><td>${pdfLink(r)}</td></tr>`)}</tbody></table></div></section>`;
 }
 const mail = (key, d, rows) => html`<label class="f">Objet<input type="text" data-edit="${key}-s" value="${S.edits[key + '-s'] ?? d.subject}"></label>
   <label class="f">Message<textarea rows="${rows}" data-edit="${key}-b">${S.edits[key + '-b'] ?? d.body}</textarea></label><div><button class="btn sm" data-do="copy" data-arg="${key}">Copier le message</button></div>`;
@@ -411,11 +423,12 @@ const ACTIONS = {
     if (!offer_id && !offer_text) { openSetup(); toast(`Recollez le texte de l'offre${offer ? ` « ${offer.title} »` : ''} pour relancer.`); return; }
     return launch({ offer_id, offer_text, cv_ids, criteria: EDITED[criteria_mode] ? offer.criteria : null, ...options }); },
   checkAll: (on) => { document.querySelectorAll('#cv-list input').forEach((i) => { i.checked = !!on; }); syncSetup(); },
+  tab: (k) => { S.tab = k; }, detail: (id) => { S.selected = id; S.filter = 'all'; S.tab = 'ranking'; }, openReview: () => { S.tab = 'review'; location.hash = '#/preselection'; },
   filter: (k) => { S.filter = k; }, select: (id) => { S.selected = id; }, interview: (id) => { S.interview = id; },
   keep: (id) => { const cur = S.shortlist || S.run.suggested_shortlist; S.shortlist = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]; },
   decide: async () => {
     const id = S.run.run_id; S.deciding = true; render();
-    try { const run = await api(`/recruiter/runs/${id}/decision`, { shortlist: S.shortlist || S.run.suggested_shortlist }); if (S.run.run_id === id) S.run = run; S.runs = await api('/recruiter/runs'); }
+    try { const run = await api(`/recruiter/runs/${id}/decision`, { shortlist: S.shortlist || S.run.suggested_shortlist }); if (S.run.run_id === id) { S.run = run; S.tab = 'suite'; } S.runs = await api('/recruiter/runs'); }
     finally { S.deciding = false; }
   },
   copy: (key) => copy($(`[data-edit="${key}-b"]`).value), copyLetter: () => copy($('#letter').value),

@@ -3,8 +3,7 @@
 | | |
 |---|---|
 | **Cadre** | Projet de fin de module, *From LLMs to Agents* (IA générative) |
-| **Auteur** | *à compléter*, projet individuel |
-| **Encadrant** | *à compléter* |
+| **Auteur** | Taleb jidou Mohamed Tiyeb, projet individuel |
 | **Date** | Décembre 2026 |
 | **Code** | https://github.com/Taleb-tiyeb12/talentmatch-agent |
 

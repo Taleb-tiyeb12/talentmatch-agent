@@ -5,8 +5,7 @@
 | | |
 |---|---|
 | **Cadre** | Projet de fin de module — *From LLMs to Agents* (IA générative) |
-| **Auteur** | *à compléter* — projet individuel |
-| **Encadrant** | *à compléter* |
+| **Auteur** | Taleb jidou Mohamed Tiyeb — projet individuel |
 | **Version** | v0.3 — cadrage validé (solo, 1 semaine, double mode, Kaggle, données en anglais) |
 | **Date** | 20/12/2026 |
 | **Rendu** | Fin de semaine — un dépôt Git contenant le code, ce cahier des charges et la démo |

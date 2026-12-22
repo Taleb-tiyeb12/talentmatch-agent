@@ -15,3 +15,10 @@ les 5 premiers résultats de chaque méthode de recherche (pooling, ordre mélan
 
 **Limites :** un seul annotateur, petit échantillon, CV anglais uniquement. Pour l'offre OF010, l'annotateur avait déjà vu
 les scores de certains CV dans l'application avant d'annoter ; l'offre OF020 n'a pas ce biais.
+
+## Faire annoter par quelqu'un d'autre
+
+1. `python eval/annotation_externe.py creer` produit `eval/annotation-a-envoyer.html`, un fichier unique à envoyer.
+   Il s'ouvre dans un navigateur, sans installation ni connexion, et ne contient aucun score de l'agent.
+2. La personne répond, puis renvoie le fichier `reponses.json` téléchargé à la fin.
+3. `python eval/annotation_externe.py importer chemin\vers\reponses.json`, puis `python eval/compute.py`.

@@ -64,6 +64,12 @@ et restent disponibles après un redémarrage.
 | Trouver des offres | Mode candidat : offres adaptées à un CV, écarts, lettre de motivation relue par l'agent |
 | Évaluation | Résultats mesurés (`eval/results.json`) ; ce qui n'est pas encore mesuré est indiqué comme tel |
 
+## Confidentialité
+
+Le jeu de données fourni est fictif. Pour un CV réel : le fichier et les résultats restent sur le PC, dans des dossiers
+ignorés par Git (`data/uploads/`, `data/runs/`, `data/cache_prive/`). Le texte du CV est en revanche envoyé à Groq pour
+l'extraction, avant l'anonymisation, qui protège l'étape de notation.
+
 ## Automatisation n8n
 
 Un formulaire reçoit les candidatures, l'agent les note, n8n les trie et les inscrit dans un tableau de suivi.

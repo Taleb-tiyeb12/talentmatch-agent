@@ -29,3 +29,6 @@ data/runs/
 
 # Réglages locaux
 .claude/
+
+# Résultats sur des CV personnels
+data/cache_prive/

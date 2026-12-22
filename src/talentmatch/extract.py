@@ -11,11 +11,10 @@ from pathlib import Path
 import pymupdf
 
 from . import prompts
-from .config import PROCESSED_DIR
+from .config import cache_file
 from .llm import invoke_resilient
 from .schemas import CVProfile, OfferCriteria
 
-CACHE_DIR = PROCESSED_DIR / "extracted"
 
 
 def read_pdf_text(path: str | Path) -> str:
@@ -40,7 +39,7 @@ def offer_to_text(offer: dict) -> str:
 
 def _cache_path(kind: str, text: str, version: str) -> Path:
     digest = hashlib.sha256(f"{version}\n{text}".encode()).hexdigest()[:16]
-    return CACHE_DIR / kind / f"{digest}.json"
+    return cache_file(kind, f"{digest}.json")
 
 
 def _extract(kind: str, schema, prompt, version: str, variables: dict, text: str, fast: bool):

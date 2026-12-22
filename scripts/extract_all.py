@@ -8,10 +8,12 @@ Usage  : python scripts/extract_all.py [--offers-only]
 """
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
+os.environ["TALENTMATCH_PUBLIC_CACHE"] = "1"   # jeu de données fictif : le cache peut être publié
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from talentmatch.config import PROCESSED_DIR  # noqa: E402

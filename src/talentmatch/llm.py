@@ -12,9 +12,8 @@ import time
 from collections.abc import Callable
 from typing import Any
 
-from .config import PROCESSED_DIR, get_llm
+from .config import cache_file, get_llm
 
-CACHE_DIR = PROCESSED_DIR / "extracted" / "llm"
 MINUTE_WAIT_SECONDS = 20
 
 
@@ -54,7 +53,7 @@ def structured_call(prompt, schema, variables: dict, *, fast: bool = False, vers
     """Renvoie (objet Pydantic, meta)."""
     key = hashlib.sha256(f"{version}|{schema.__name__}|{json.dumps(variables, sort_keys=True, default=str)}"
                          .encode()).hexdigest()[:16]
-    path = CACHE_DIR / f"{key}.json"
+    path = cache_file("llm", f"{key}.json")
     if use_cache and path.exists():
         return schema.model_validate_json(path.read_text(encoding="utf-8")), {"cached": True}
 
@@ -78,7 +77,7 @@ def structured_call(prompt, schema, variables: dict, *, fast: bool = False, vers
 def text_call(prompt, variables: dict, *, fast: bool = False, version: str = "", use_cache: bool = True) -> str:
     """Appel LLM en texte libre, avec cache."""
     key = hashlib.sha256(f"{version}|text|{json.dumps(variables, sort_keys=True, default=str)}".encode()).hexdigest()[:16]
-    path = CACHE_DIR / f"{key}.txt"
+    path = cache_file("llm", f"{key}.txt")
     if use_cache and path.exists():
         return path.read_text(encoding="utf-8")
 

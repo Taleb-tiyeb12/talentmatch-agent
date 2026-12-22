@@ -18,11 +18,10 @@ from pathlib import Path
 import pymupdf
 import requests
 
-from .config import PROCESSED_DIR
+from .config import cache_file
 
 PROMPT_GUARD_MODEL = "meta-llama/llama-prompt-guard-2-86m"
 GUARD_THRESHOLD = 0.5
-CACHE_DIR = PROCESSED_DIR / "extracted" / "guard"
 
 SUSPICIOUS_PATTERNS = [
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|prompts?)",
@@ -78,7 +77,7 @@ def _sentences(text: str) -> list[str]:
 def prompt_guard_score(text: str) -> float:
     """Probabilité d'attaque selon Prompt Guard 2 (avec cache disque pour ménager le quota)."""
     text = text[:2000]
-    path = CACHE_DIR / (hashlib.sha256(text.encode()).hexdigest()[:16] + ".json")
+    path = cache_file("guard", hashlib.sha256(text.encode()).hexdigest()[:16] + ".json")
     if path.exists():
         return json.loads(path.read_text())["score"]
     r = requests.post(

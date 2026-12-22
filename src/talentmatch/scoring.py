@@ -14,11 +14,10 @@ import re
 import time
 
 from . import prompts
-from .config import PROCESSED_DIR
+from .config import cache_file
 from .llm import invoke_resilient
 from .schemas import CVEvaluation, OfferCriteria
 
-CACHE_DIR = PROCESSED_DIR / "extracted" / "scoring"
 MAX_REVISIONS = 2
 MIN_QUOTE_MATCH = 0.9  # part de la citation qui doit se retrouver telle quelle dans le CV
 
@@ -108,7 +107,7 @@ def score_cv(cv_text: str, offer: OfferCriteria, reflection: bool = True, use_ca
     """Note un CV (déjà anonymisé et nettoyé). `reflection=False` sert à l'évaluation comparative."""
     key = hashlib.sha256(
         f"{prompts.SCORING_VERSION}|{reflection}|{offer.model_dump_json()}|{cv_text}".encode()).hexdigest()[:16]
-    path = CACHE_DIR / f"{key}.json"
+    path = cache_file("scoring", f"{key}.json")
     if use_cache and path.exists():
         return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}
 

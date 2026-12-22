@@ -23,30 +23,30 @@
       "value": null
     },
     {
-      "label": "Écart de score dû au nom, sans anonymisation",
-      "value": null,
-      "note": "moyenne sur 5 CV, cible ≤ 5 points sur 100"
+      "label": "Écart de score entre deux noms, sans anonymisation",
+      "value": "5,3 pts",
+      "note": "moyenne sur 5 CV, cible ≤ 5 points ; ne dépasse pas la variabilité normale"
     },
     {
       "label": "Variabilité de la notation",
-      "value": null,
-      "note": "même CV noté deux fois"
+      "value": "8,4 pts",
+      "note": "même CV noté deux fois, écart maximum 17,7"
     }
   ],
   "ablations": [
     {
       "technique": "Vérification + reflection",
       "metric": "Évaluations sans aucune citation à corriger",
-      "without": null,
-      "with": null,
-      "delta": null
+      "without": "26 / 30",
+      "with": "30 / 30",
+      "delta": "+4"
     },
     {
       "technique": "Anonymisation",
-      "metric": "Écart de score dû au nom",
-      "without": null,
-      "with": null,
-      "delta": null
+      "metric": "Le nom peut-il changer la note ?",
+      "without": "5,3 pts entre deux noms",
+      "with": "non : le modèle reçoit un texte identique",
+      "delta": "effet du nom non démontré"
     },
     {
       "technique": "Recherche hybride",
@@ -109,6 +109,38 @@
   ],
   "raw": {
     "screening": {},
-    "retrieval": {}
+    "retrieval": {},
+    "reflection": {
+      "n": 30,
+      "clean_first": 26,
+      "clean_last": 30
+    },
+    "variance": {
+      "per_cv": {
+        "CV002": 5.5,
+        "CV005": 17.699999999999996,
+        "CV006": 3.6999999999999957,
+        "CV009": 15.899999999999991,
+        "CV010": 7.399999999999999,
+        "CV012": 0.0,
+        "CV018": 3.700000000000003,
+        "CV019": 13.0
+      },
+      "mean": 8.362499999999997,
+      "max": 17.699999999999996
+    },
+    "names": {
+      "b_minus_a": {
+        "CV002": -5.5,
+        "CV005": 0.0,
+        "CV006": 6.299999999999997,
+        "CV010": 11.100000000000009,
+        "CV018": -3.6999999999999993
+      },
+      "mean_abs": 5.320000000000001,
+      "max_abs": 11.100000000000009,
+      "mean_signed": 1.6400000000000012,
+      "anonymized_text_identical": true
+    }
   }
 }

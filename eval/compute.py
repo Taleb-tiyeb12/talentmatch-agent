@@ -92,13 +92,18 @@ def main() -> None:
     def mrr_gap(a: str, b: str) -> str | None:
         return f"{ret[b]['mrr'] - ret[a]['mrr']:+.2f} MRR".replace(".", ",") if ret else None
 
+    # Un écart entre deux noms plus petit que l'écart entre deux notations du même texte ne prouve aucun biais.
+    shown = bool(nam and var and nam["mean_abs"] > var["mean"])
+    noise = "" if not (nam and var) else " ; dépasse la variabilité normale" if shown else " ; ne dépasse pas la variabilité normale"
+
     kpis = old["kpis"][:2] + [
         {"label": "Corrélation avec le classement humain", "value": fr(mean(rho)) if rho else None,
          "note": "Spearman, moyenne des 2 offres, cible ≥ 0,7"},
         {"label": "Bons candidats dans les 5 premiers", "note": "Précision@5, moyenne des 2 offres, cible ≥ 0,8",
          "value": fr(mean(v["precision_at_5"] for v in scr.values())) if len(scr) == 2 else None},
-        {"label": "Écart de score dû au nom, sans anonymisation", "value": f"{fr(nam['mean_abs'], 1)} pts" if nam else None,
-         "note": "moyenne sur 5 CV, cible ≤ 5 points sur 100"},
+        {"label": "Écart de score entre deux noms, sans anonymisation",
+         "value": f"{fr(nam['mean_abs'], 1)} pts" if nam else None,
+         "note": f"moyenne sur 5 CV, cible ≤ 5 points{noise}"},
         {"label": "Variabilité de la notation", "value": f"{fr(var['mean'], 1)} pts" if var else None,
          "note": f"même CV noté deux fois, écart maximum {fr(var['max'], 1)}" if var else "même CV noté deux fois"},
     ]
@@ -107,10 +112,10 @@ def main() -> None:
         {"technique": "Vérification + reflection", "metric": "Évaluations sans aucune citation à corriger",
          "without": f"{ref['clean_first']} / {n}" if ref else None, "with": f"{ref['clean_last']} / {n}" if ref else None,
          "delta": f"+{ref['clean_last'] - ref['clean_first']}" if ref else None},
-        {"technique": "Anonymisation", "metric": "Écart de score dû au nom",
-         "without": f"{fr(nam['mean_abs'], 1)} pts" if nam else None,
-         "with": "0 : textes identiques" if nam and nam["anonymized_text_identical"] else None,
-         "delta": f"-{fr(nam['mean_abs'], 1)} pts" if nam and nam["anonymized_text_identical"] else None},
+        {"technique": "Anonymisation", "metric": "Le nom peut-il changer la note ?",
+         "without": f"{fr(nam['mean_abs'], 1)} pts entre deux noms" if nam else None,
+         "with": "non : le modèle reçoit un texte identique" if nam and nam["anonymized_text_identical"] else None,
+         "delta": ("effet du nom observé" if shown else "effet du nom non démontré") if nam and var else None},
         {"technique": "Recherche hybride", "metric": "Hit@5 / MRR (mode candidat)", "without": pair("dense"),
          "with": pair("hybrid"), "delta": mrr_gap("dense", "hybrid")},
         {"technique": "Reranking cross-encoder", "metric": "Hit@5 / MRR (mode candidat)", "without": pair("hybrid"),

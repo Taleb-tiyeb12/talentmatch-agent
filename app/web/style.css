@@ -89,6 +89,7 @@ label.f { font-size: 12px; font-weight: 600; color: var(--ink-3); display: flex;
 .kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
 .kpi .big { font-size: 32px; line-height: 1.25; } .kpi .big:not(.good-t, .warn-t, .todo) { color: var(--ink); } .kpi .todo, .todo { color: #6B778A; } .kpi .todo { font-size: 24px; line-height: 40px; }
 .banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 12px; background: var(--ink); color: #fff; text-decoration: none; }
+button.banner { border: 0; font: inherit; text-align: left; cursor: pointer; }
 .banner span:last-child { font-size: 13px; font-weight: 600; color: #C9D3E0; }
 .score-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 32px; gap: 12px; align-items: center; font-size: 13px; }
 .score-row b:last-child { text-align: right; } .score-row .bar { height: 14px; border-radius: 4px; }

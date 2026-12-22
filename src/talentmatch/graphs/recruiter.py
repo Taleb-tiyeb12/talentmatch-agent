@@ -19,11 +19,8 @@ from .. import prompts
 from ..extract import parse_offer
 from ..llm import structured_call
 from ..pipeline import evaluate_cv
-from ..ranking import rank_candidates
+from ..ranking import rank_candidates, suggest_shortlist
 from ..schemas import InterviewPlan, OfferCriteria
-
-SHORTLIST_MIN_SCORE = 50
-SHORTLIST_MAX = 5
 
 
 class RecruiterState(TypedDict, total=False):
@@ -69,9 +66,14 @@ def evaluate_cv_node(state: WorkerState) -> dict:
                         base_offer=OfferCriteria(**base) if base else None)
     except Exception as e:  # noqa: BLE001 — un CV en erreur ne bloque pas le lot
         return {"results": [{"id": cv_id, "error": str(e)[:300], "score": None}]}
+    return {"results": [ranking_row(cv_id, r)]}
+
+
+def ranking_row(cv_id: str, r: dict) -> dict:
+    """Ligne du classement à partir du résultat de `evaluate_cv` (graphe et candidatures reçues par n8n)."""
     ev = r["evaluation"]
     guard = r["guard"] or {}
-    return {"results": [{
+    return {
         "id": cv_id,
         "name": r["profile"]["personal"].get("name"),          # affichage seulement, jamais vu par la notation
         "email": r["profile"]["personal"].get("email"),
@@ -83,7 +85,7 @@ def evaluate_cv_node(state: WorkerState) -> dict:
         "suspicious": guard.get("suspicious", False), "removed_passages": guard.get("removed_passages", []),
         "anonymization": r["anonymization"],
         "verification": ev["verification"], "meta": ev["meta"],
-    }]}
+    }
 
 
 def rank(state: RecruiterState) -> dict:
@@ -92,9 +94,7 @@ def rank(state: RecruiterState) -> dict:
 
 def human_review(state: RecruiterState) -> dict:
     """Pause du graphe : le recruteur valide ou modifie la shortlist (aucune décision automatique)."""
-    suggested = [r["id"] for r in state["ranking"]
-                 if r.get("score") is not None and r["score"] >= SHORTLIST_MIN_SCORE and not r["suspicious"]
-                 ][:SHORTLIST_MAX]
+    suggested = suggest_shortlist(state["ranking"])
     decision = interrupt({
         "type": "shortlist_review",
         "message": "Validez la shortlist proposée (ou modifiez-la). Les CV signalés 'suspicious' demandent une relecture.",

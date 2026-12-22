@@ -1,6 +1,7 @@
 """Parcours du recruteur dans l'API et le graphe, avec une notation simulée."""
 
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import api as web
 import pytest
@@ -19,7 +20,7 @@ def client(monkeypatch, tmp_path):
     def score_cv(text, offer, reflection=True):
         calls.append([c.name for c in offer.criteria])
         details = [{"criterion": c.name, "importance": c.importance, "weight": c.weight, "evidence": ["x"],
-                    "justification": "", "score": NOTES[text] if i == 0 else 5} for i, c in enumerate(offer.criteria)]
+                    "justification": "", "score": NOTES.get(text, 7) if i == 0 else 5} for i, c in enumerate(offer.criteria)]
         return {**pipeline.reweight({"criteria": details}, offer), "strengths": [], "gaps": [], "summary": "",
                 "confidence": 1, "verification": {}, "meta": {}}
 
@@ -30,6 +31,8 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "score_cv", score_cv)
     monkeypatch.setattr(web, "RUNS_DIR", tmp_path)            # ne touche pas aux lots de l'utilisateur
     monkeypatch.setattr(web, "RUNS", {})
+    (tmp_path / "uploads").mkdir()
+    monkeypatch.setattr(web, "UPLOAD_DIR", tmp_path / "uploads")
     c = TestClient(web.app)
     c.calls = calls
     return c
@@ -87,3 +90,52 @@ def test_nothing_is_decided_without_the_recruiter(client):
     assert done["status"] == "done" and len(done["rejections"]) == 3
     assert all("not sent" in r["draft_email"]["status"] for r in done["rejections"])
     assert client.post(url, json={"shortlist": []}).status_code == 409
+
+
+def deposit(client, content, offer="OF010"):
+    return client.post("/screen", files={"file": ("cv.pdf", b"%PDF " + content)}, data={"offer_id": offer})
+
+
+def inbox(client):
+    return [client.get(f"/recruiter/runs/{r['run_id']}").json() for r in client.get("/recruiter/runs").json()
+            if r["source"] == "n8n"]
+
+
+def test_n8n_applications_are_grouped_by_offer(client):
+    ids = [deposit(client, c).json()["cv_id"] for c in (b"one", b"two")]
+    deposit(client, b"three", "OF020")
+    runs = {r["offer_id"]: r for r in inbox(client)}
+    assert sorted(runs["OF010"]["cv_ids"]) == sorted(ids) and len(runs["OF020"]["cv_ids"]) == 1
+    assert runs["OF010"]["status"] == "waiting_for_review" and runs["OF010"]["shortlist"] is None
+
+
+def test_same_file_sent_twice_appears_once(client):
+    assert deposit(client, b"one").json()["cv_id"] == deposit(client, b"one").json()["cv_id"]
+    assert [len(r["ranking"]) for r in inbox(client)] == [1]
+
+
+def test_simultaneous_applications_are_all_kept(client):
+    with ThreadPoolExecutor(6) as pool:
+        codes = list(pool.map(lambda i: deposit(client, b"cv%d" % i).status_code, range(12)))
+    assert codes == [200] * 12
+    assert [len(r["ranking"]) for r in inbox(client)] == [12]
+
+
+def test_failed_application_is_visible_then_replaced(client, monkeypatch):
+    def quota(*a, **k):
+        raise RuntimeError("panne")
+    with monkeypatch.context() as m:
+        m.setattr(web, "evaluate_cv", quota)
+        assert deposit(client, b"one").status_code == 503
+    assert inbox(client)[0]["ranking"][0]["error"] == "panne"
+    deposit(client, b"one")
+    assert [r["score"] is not None for r in inbox(client)[0]["ranking"]] == [True]
+
+
+def test_application_after_a_decision_opens_a_new_batch(client):
+    deposit(client, b"one")
+    run_id = inbox(client)[0]["run_id"]
+    done = client.post(f"/recruiter/runs/{run_id}/decision", json={"shortlist": []})
+    assert done.status_code == 200 and len(done.json()["rejections"]) == 1
+    deposit(client, b"two")
+    assert sorted((r["status"], len(r["cv_ids"])) for r in inbox(client)) == [("done", 1), ("waiting_for_review", 1)]

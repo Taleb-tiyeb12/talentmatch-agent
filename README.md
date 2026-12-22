@@ -109,6 +109,7 @@ l'extraction, avant l'anonymisation, qui protège l'étape de notation.
 ## Automatisation n8n
 
 Un formulaire reçoit les candidatures, l'agent les note, n8n les trie et les inscrit dans un tableau de suivi.
+Elles apparaissent aussi dans l'application, où le recruteur valide la shortlist.
 Installation et utilisation : [`n8n/README.md`](n8n/README.md).
 
 ## Stack

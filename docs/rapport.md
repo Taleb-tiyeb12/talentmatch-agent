@@ -105,6 +105,8 @@ Chaque offre est indexée en un seul bloc, car elle fait environ 2 400 caractèr
 
 Le candidat dépose son CV dans un formulaire. n8n appelle l'agent, puis classe la candidature : à examiner en priorité, à examiner, CV suspect ou à retraiter. Il l'inscrit ensuite dans un tableau avec un brouillon d'accusé de réception. Si l'agent est éteint, la candidature n'est pas perdue : elle est marquée « À retraiter ».
 
+Les candidatures notées apparaissent aussi dans l'application, regroupées par offre. Le recruteur y lit les notes et les citations, puis valide la shortlist comme pour un lot habituel.
+
 ### 3.4 Interface
 
 ![Présélection : classement et notes justifiées](captures/preselection.png)

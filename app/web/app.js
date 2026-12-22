@@ -77,6 +77,19 @@ async function followRun(id) {
   }
 }
 
+// Candidatures déposées dans le formulaire n8n : elles arrivent pendant que la page est ouverte.
+async function watchInbox() {
+  if (document.hidden || S.deciding || S.asking) return;
+  const runs = await api('/recruiter/runs').catch(() => null); if (!runs) return;
+  const known = new Map(S.runs.map((r) => [r.run_id, r.updated_at]));
+  const fresh = runs.filter((r) => r.source === 'n8n' && known.get(r.run_id) !== r.updated_at);
+  if (!fresh.length) return;
+  S.runs = runs; S.cvs = await api('/cvs').catch(() => S.cvs);
+  const id = S.run?.run_id;
+  if (fresh.some((r) => r.run_id === id)) { const run = await api(`/recruiter/runs/${id}`).catch(() => null); if (run && S.run.run_id === id) S.run = run; }
+  toast(`Nouvelle candidature reçue : ${fresh[0].title}`); render();
+}
+
 // ─── Aides d'affichage ──────────────────────────────────────────────
 const LABEL = { 'strong match': ['Bonne adéquation', 'good'], 'possible match': ['Adéquation possible', 'maybe'], 'weak match': ['Faible adéquation', ''] };
 const STATUS = { running: ['analyse en cours', 'good'], waiting_for_review: ['à valider', 'maybe'], deciding: ['validation en cours', 'good'], done: ['validée', 'good'], error: ['en erreur', 'warn'] };
@@ -90,7 +103,7 @@ const list = (items, none = 'Aucun') => html`<ul class="list">${items?.length ? 
 const top = (eyebrow, title, extra, right) => html`<header class="top"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${extra}</div><div class="row">${right}</div></header>`;
 const newBtn = html`<button class="btn primary" data-do="setup">Nouvelle présélection${icon(ICONS.arrow)}</button>`;
 const runPicker = () => S.runs.length > 1 ? html`<label><span class="sr">Lot affiché</span><select class="pick" data-change="run">${S.runs.map((r) =>
-  html`<option value="${r.run_id}" ${r.run_id === S.run?.run_id ? new Safe('selected') : ''}>${r.title} · ${r.n_cvs} CV · ${time(r.created_at)}</option>`)}</select></label>` : '';
+  html`<option value="${r.run_id}" ${r.run_id === S.run?.run_id ? new Safe('selected') : ''}>${r.source === 'n8n' ? 'Candidatures reçues · ' : ''}${r.title} · ${r.n_cvs} CV · ${time(r.updated_at)}</option>`)}</select></label>` : '';
 
 function noRun(eyebrow, title) {
   return html`${top(eyebrow, title)}<section class="card empty"><h2>Aucun lot analysé pour l'instant</h2>
@@ -114,6 +127,7 @@ function viewOverview() {
   const missing = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const kpi = (label, value, note, cls = '') => html`<div class="card kpi"><span>${label}</span><span class="big num ${cls}">${value}</span><span class="small">${note}</span></div>`;
   const body = pending() || html`
+    ${S.runs.filter((r) => r.source === 'n8n' && r.status === 'waiting_for_review' && r.run_id !== S.run.run_id).map((r) => html`<button class="banner" data-do="openInbox" data-arg="${r.run_id}"><span>${r.n_cvs} candidature(s) reçue(s) à examiner : <strong>${r.title}</strong></span><span>Voir les candidatures</span></button>`)}
     ${S.run.status === 'waiting_for_review' && html`<a class="banner" href="#/preselection"><span>Une shortlist attend votre validation : <strong>${title}</strong></span><span>Ouvrir la présélection</span></a>`}
     <section class="kpis" aria-label="Indicateurs">
       ${kpi('CV analysés', R.length, title)}
@@ -142,7 +156,7 @@ const tied = (r) => r.rank_range && r.rank_range[0] < r.rank_range[1];
 function viewScreening() {
   if (!S.run) return noRun('Présélection', 'Présélection de candidats');
   const run = S.run, R = scored(), o = run.options;
-  const head = top(run.offer_id ? `Présélection · offre ${run.offer_id}` : 'Présélection · offre collée', run.offer?.title || "Lecture de l'offre",
+  const head = top(run.source === 'n8n' ? `Candidatures reçues par le formulaire · offre ${run.offer_id}` : run.offer_id ? `Présélection · offre ${run.offer_id}` : 'Présélection · offre collée', run.offer?.title || "Lecture de l'offre",
     html`<div class="row">${run.offer && html`<span class="tag">${run.offer.criteria.length} critères pondérés${EDITED[run.criteria_mode] || ''}</span>`}<span class="tag">${run.cv_ids.length} CV</span>
       <span class="tag">${o.anonymize ? 'anonymisation active' : 'sans anonymisation'}</span>${!o.reflection && html`<span class="tag">sans reflection</span>`}${!o.use_guard && html`<span class="chip warn">défense désactivée</span>`}</div>`,
     html`${runPicker()}${run.offer && canRerun(run) && html`<button class="btn" data-do="editCriteria">Modifier les critères</button>`}${newBtn}`);
@@ -387,7 +401,7 @@ const copy = async (text) => { await navigator.clipboard.writeText(text); toast(
 const ACTIONS = {
   task: (i) => { S.task = +i; S.relevant = null; }, grade: (k) => saveAnnotation({ task_id: currentTask().id, grade: +k }),
   saveSearch: () => saveAnnotation({ task_id: currentTask().id, relevant: [...document.querySelectorAll('[data-change=relevant]:checked')].map((x) => x.value) }),
-  setup: () => openSetup(), editCriteria: () => openSetup(S.run.offer.criteria), readOffer: async () => { await readOffer(); syncSetup(); },
+  openInbox: async (id) => { await openRun(id); location.hash = '#/preselection'; }, setup: () => openSetup(), editCriteria: () => openSetup(S.run.offer.criteria), readOffer: async () => { await readOffer(); syncSetup(); },
   addCriterion: () => { if (document.querySelectorAll('.crit-row').length >= 12) { toast('12 critères au maximum.'); return; }
     $('#crit-list').insertAdjacentHTML('beforeend', critRow({ name: '', description: '', importance: 'nice_to_have', weight: 3, category: 'other' })); $('#crit-list').lastElementChild.querySelector('input').focus(); syncSetup(); },
   dropCriterion: (_, el) => { el.closest('.crit-row').remove(); syncSetup(); $('[data-do=addCriterion]').focus(); }, resetCriteria: () => { drawCriteria($('#setup').offer.criteria); syncSetup(); },
@@ -472,4 +486,5 @@ try {
   [S.offers, S.cvs, S.runs, S.evaluation, S.golden] = await Promise.all([api('/offers/recruiter'), api('/cvs'), api('/recruiter/runs'), api('/evaluation').catch(() => null), api('/golden').catch(() => null)]);
   if (S.runs.length) await openRun(S.runs[0].run_id);
 } catch (e) { toast(e.message); }
+setInterval(watchInbox, 8000);
 render();

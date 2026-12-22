@@ -9,6 +9,7 @@ flowchart LR
     S -->|score de 50 ou plus| O[À examiner en priorité]
     S --> E[À examiner]
     X & O & E & R --> L[Ligne + brouillon d'accusé] --> D[(Tableau Candidatures)]
+    A -.-> V[Candidatures reçues<br/>dans l'application]
 ```
 
 Aucun e-mail n'est envoyé, aucun candidat n'est refusé et le score n'est jamais montré au candidat : le recruteur décide.
@@ -31,7 +32,15 @@ Ouvrir ensuite http://localhost:5678 et créer le compte propriétaire : il est 
 
 1. Lancer l'agent : `.venv\Scripts\python app\api.py`
 2. Déposer un CV : http://localhost:5678/form/candidature
-3. Lire le résultat dans n8n : onglet **Data tables**, tableau **Candidatures**. La colonne `cv_id` permet de retrouver le CV dans la présélection de l'application.
+3. Lire le résultat :
+   - dans l'application (http://localhost:8000), la page **Vue d'ensemble** annonce les candidatures reçues. Elles sont
+     regroupées par offre et se valident dans **Présélection**, comme un lot habituel. Une page ouverte se met à jour en
+     une dizaine de secondes. Après la validation, les candidatures suivantes ouvrent un nouveau lot ;
+   - dans n8n, onglet **Data tables**, tableau **Candidatures**. La colonne `cv_id` est l'identifiant affiché dans l'application.
+
+Le même fichier déposé deux fois pour une offre n'apparaît qu'une fois dans le lot ouvert, mais il a deux lignes dans le tableau n8n.
+
+Si l'agent était allumé, une candidature non notée apparaît aussi dans l'application, avec l'erreur.
 
 Une ligne « À retraiter » signifie que l'agent était éteint ou que le quota Groq était épuisé : le CV est à déposer de nouveau
 (l'erreur exacte est dans la colonne `erreur`).
@@ -46,5 +55,6 @@ Une ligne « À retraiter » signifie que l'agent était éteint ou que le quota
 | CV022, jamais noté (sans cache) | 16,7 : à examiner, traité en 4 s |
 | Agent éteint | À retraiter, erreur enregistrée |
 | Trois candidatures en même temps | Trois lignes inscrites |
+| Trois candidatures en même temps (22/12/2026) | Trois candidats dans le même lot de l'application |
 
 Arrêter n8n : `docker compose -f n8n/docker-compose.yml down` (les données sont conservées ; l'option `-v` les efface).

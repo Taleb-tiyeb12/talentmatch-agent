@@ -1,4 +1,4 @@
-from talentmatch.ranking import rank_candidates
+from talentmatch.ranking import rank_candidates, suggest_shortlist
 
 
 def r(id, score, missing=()):
@@ -20,3 +20,9 @@ def test_rank_ranges_show_near_ties():
 
 def test_no_candidate():
     assert rank_candidates([]) == []
+
+
+def test_shortlist_never_suggests_a_flagged_or_weak_candidate():
+    ranking = [{"id": f"C{i}", "score": s, "suspicious": i == 0} for i, s in enumerate([95, 90, 80, 70, 60, 55, 52, 49, None])]
+    assert suggest_shortlist(ranking) == ["C1", "C2", "C3", "C4", "C5"]
+    assert suggest_shortlist(ranking[6:]) == ["C6"]

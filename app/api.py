@@ -26,11 +26,11 @@ from talentmatch.criteria import clean_criteria, edit_mode  # noqa: E402
 from talentmatch.extract import offer_to_text, parse_offer  # noqa: E402
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
-from talentmatch.graphs.recruiter import build_recruiter_graph  # noqa: E402
+from talentmatch.graphs.recruiter import build_recruiter_graph, ranking_row  # noqa: E402
 from talentmatch.llm import is_daily_limit, is_rate_limit  # noqa: E402
 from talentmatch.pipeline import evaluate_cv  # noqa: E402
 from talentmatch.rag import offers_by_id, search_offers, warm_up  # noqa: E402
-from talentmatch.ranking import add_rank_ranges  # noqa: E402
+from talentmatch.ranking import add_rank_ranges, rank_candidates, suggest_shortlist  # noqa: E402
 from talentmatch.schemas import Criterion, OfferCriteria  # noqa: E402
 
 UPLOAD_DIR = DATA_DIR / "uploads"
@@ -48,6 +48,7 @@ candidate_graph = build_candidate_graph()
 RUNS: dict[str, dict] = {}         # lots du recruteur : run_id → données affichées (voir start_recruiter_run)
 CHATS: dict[str, dict] = {}        # run_id → {"agent", "session"}
 CANDIDATES: dict[str, dict] = {}   # recherches du mode candidat
+INBOX_LOCK = threading.Lock()      # n8n peut envoyer plusieurs candidatures en même temps
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -134,6 +135,9 @@ async def upload_cv(file: UploadFile = File(...)):
         raise HTTPException(413, "Fichier trop lourd (10 Mo maximum)")
     if not content.startswith(b"%PDF"):
         raise HTTPException(400, "Seuls les fichiers PDF sont acceptés")
+    for p in UPLOAD_DIR.glob("*.pdf"):   # le même fichier envoyé deux fois garde le même identifiant
+        if p.stat().st_size == len(content) and p.read_bytes() == content:
+            return {"id": p.stem}
     cv_id = f"UP{uuid.uuid4().hex[:6].upper()}"
     (UPLOAD_DIR / f"{cv_id}.pdf").write_bytes(content)
     (UPLOAD_DIR / f"{cv_id}.txt").write_text(Path(file.filename or "cv.pdf").name[:80], encoding="utf-8")
@@ -180,6 +184,15 @@ def _config(run_id: str) -> dict:
 
 def _save(run: dict) -> None:
     (RUNS_DIR / f"{run['run_id']}.json").write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _new_run(offer_id: str | None, offer_text: str | None, cv_ids: list[str], options: dict) -> dict:
+    return {"run_id": uuid.uuid4().hex[:8], "created_at": datetime.now().isoformat(timespec="seconds"),
+            "offer_id": offer_id, "offer_text": offer_text, "offer": None,
+            "criteria_mode": "none", "cv_ids": cv_ids, "options": options,
+            "status": "running", "error": None, "progress": {"done": 0, "total": len(cv_ids)},
+            "ranking": [], "suggested_shortlist": [], "shortlist": None, "interviews": [], "rejections": [],
+            "messages": [], "drafts": []}
 
 
 def _get_run(run_id: str) -> dict:
@@ -240,13 +253,8 @@ def start_recruiter_run(req: RecruiterRunRequest):
     unknown = [c for c in cv_ids if c not in cat]
     if unknown:
         raise HTTPException(404, f"CV inconnus : {unknown}")
-    run = {"run_id": uuid.uuid4().hex[:8], "created_at": datetime.now().isoformat(timespec="seconds"),
-           "offer_id": req.offer_id, "offer_text": None if req.offer_id else req.offer_text, "offer": None,
-           "criteria_mode": "none", "cv_ids": cv_ids,
-           "options": {"anonymize": req.anonymize, "reflection": req.reflection, "use_guard": req.use_guard},
-           "status": "running", "error": None, "progress": {"done": 0, "total": len(cv_ids)},
-           "ranking": [], "suggested_shortlist": [], "shortlist": None, "interviews": [], "rejections": [],
-           "messages": [], "drafts": []}
+    run = _new_run(req.offer_id, None if req.offer_id else req.offer_text, cv_ids,
+                   {"anonymize": req.anonymize, "reflection": req.reflection, "use_guard": req.use_guard})
     RUNS[run["run_id"]] = run
     _save(run)
     threading.Thread(target=_analyse, args=(run, req, [cat[c]["path"] for c in cv_ids]), daemon=True).start()
@@ -257,8 +265,9 @@ def start_recruiter_run(req: RecruiterRunRequest):
 def list_runs():
     """Lots analysés, du plus récent au plus ancien."""
     return [{"run_id": r["run_id"], "created_at": r["created_at"], "offer_id": r["offer_id"], "status": r["status"],
-             "title": (r["offer"] or {}).get("title") or "Offre en cours de lecture", "n_cvs": len(r["cv_ids"])}
-            for r in sorted(RUNS.values(), key=lambda r: r["created_at"], reverse=True)]
+             "title": (r["offer"] or {}).get("title") or "Offre en cours de lecture", "n_cvs": len(r["cv_ids"]),
+             "source": r.get("source"), "updated_at": r.get("updated_at") or r["created_at"]}
+            for r in sorted(list(RUNS.values()), key=lambda r: r.get("updated_at") or r["created_at"], reverse=True)]
 
 
 @app.get("/recruiter/runs/{run_id}")
@@ -274,14 +283,16 @@ class Decision(BaseModel):
 def decide(run_id: str, decision: Decision):
     """Validation humaine : reprend le graphe avec la shortlist choisie par le recruteur."""
     run = _get_run(run_id)
-    if run["status"] != "waiting_for_review":
-        raise HTTPException(409, "Ce lot n'attend pas de validation")
+    with INBOX_LOCK:   # une candidature qui arrive pendant la validation ouvre un nouveau lot
+        if run["status"] != "waiting_for_review":
+            raise HTTPException(409, "Ce lot n'attend pas de validation")
+        run["status"] = "deciding"
     scored = {r["id"] for r in run["ranking"] if r.get("score") is not None}
     unknown = [c for c in decision.shortlist if c not in scored]
     if unknown:
+        run["status"] = "waiting_for_review"
         raise HTTPException(400, f"Candidats absents du classement : {unknown}")
     config = _config(run_id)
-    run["status"] = "deciding"
     try:
         if not recruiter_graph.get_state(config).next:
             # Le serveur a redémarré : on remet le graphe en pause au même endroit, sans rien recalculer.
@@ -414,20 +425,46 @@ def annotate(a: Annotation):
 
 
 # ─── Point d'entrée pour n8n : un CV reçu → une évaluation ──────────
+def _add_to_inbox(offer_id: str, offer: dict, row: dict) -> str:
+    """Range une candidature dans le lot ouvert de son offre (un nouveau lot si le précédent est validé)."""
+    with INBOX_LOCK:
+        run = next((r for r in list(RUNS.values()) if r.get("source") == "n8n" and r["offer_id"] == offer_id
+                    and r["status"] == "waiting_for_review"), None)
+        if run is None:
+            run = _new_run(offer_id, None, [], {"anonymize": True, "reflection": True, "use_guard": True})
+            run.update(source="n8n", offer=offer, status="waiting_for_review")
+            RUNS[run["run_id"]] = run
+        ranking = rank_candidates([r for r in run["ranking"] if r["id"] != row["id"]] + [row])
+        cv_ids = [r["id"] for r in ranking]
+        run.update(ranking=ranking, cv_ids=cv_ids, suggested_shortlist=suggest_shortlist(ranking),
+                   progress={"done": len(cv_ids), "total": len(cv_ids)},
+                   updated_at=datetime.now().isoformat(timespec="seconds"))
+        CHATS.pop(run["run_id"], None)   # l'assistant doit relire le nouveau classement
+        _save(run)
+        return run["run_id"]
+
+
 @app.post("/screen")
 async def screen(file: UploadFile = File(...), offer_id: str = Form(...)):
-    """Évalue un CV envoyé (PDF) pour une offre. Réponse compacte, prête pour un tableur."""
+    """Évalue un CV envoyé (PDF) pour une offre et l'ajoute aux candidatures reçues, visibles dans la présélection.
+
+    Réponse compacte, prête pour un tableur."""
     up = await upload_cv(file)
     path = UPLOAD_DIR / f"{up['id']}.pdf"
+    offer = None
     try:   # dans un thread : l'interface reste disponible pendant la notation
-        r = await run_in_threadpool(lambda: evaluate_cv(path, OfferCriteria(**_offer(offer_id, None))))
+        offer = await run_in_threadpool(_offer, offer_id, None)
+        r = await run_in_threadpool(evaluate_cv, path, OfferCriteria(**offer))
     except HTTPException:
         raise
     except Exception as e:  # noqa: BLE001
+        if offer:   # le recruteur voit aussi les candidatures qui n'ont pas pu être notées
+            _add_to_inbox(offer_id, offer, {"id": up["id"], "error": _error_message(e), "score": None})
         raise HTTPException(503, _error_message(e)) from e
+    run_id = _add_to_inbox(offer_id, offer, ranking_row(up["id"], r))
     ev = r["evaluation"]
     return {
-        "cv_id": up["id"], "offer_id": offer_id,
+        "cv_id": up["id"], "offer_id": offer_id, "run_id": run_id,
         "name": r["profile"]["personal"].get("name"), "email": r["profile"]["personal"].get("email"),
         "headline": r["profile"]["headline"], "score": ev["score"], "label": ev["label"],
         "missing_must_haves": ", ".join(ev["missing_must_haves"]),

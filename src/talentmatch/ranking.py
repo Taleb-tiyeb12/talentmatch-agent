@@ -4,6 +4,9 @@
 # cette marge ne permet pas de dire qu'un candidat est meilleur qu'un autre.
 TIE_MARGIN = 8
 
+SHORTLIST_MIN_SCORE = 50
+SHORTLIST_MAX = 5
+
 
 def add_rank_ranges(ranking: list[dict]) -> None:
     """Ajoute à chaque candidat noté les rangs possibles compte tenu de la marge, par exemple [2, 5]."""
@@ -22,3 +25,9 @@ def rank_candidates(results: list[dict]) -> list[dict]:
         r["rank"] = i
     add_rank_ranges(ok)
     return ok + [r for r in results if r.get("score") is None]
+
+
+def suggest_shortlist(ranking: list[dict]) -> list[str]:
+    """Proposition faite au recruteur : jamais un CV signalé, jamais plus de SHORTLIST_MAX candidats."""
+    return [r["id"] for r in ranking
+            if r.get("score") is not None and r["score"] >= SHORTLIST_MIN_SCORE and not r["suspicious"]][:SHORTLIST_MAX]

@@ -23,7 +23,7 @@ les 5 premiers résultats de chaque méthode de recherche (pooling, ordre mélan
 `gpt-oss-120b` ; l'effet du nom est comparé à la variabilité normale du LLM ; le prompt v3 est écrit à partir des erreurs
 sur OF010 et OF020 seulement, et OF003 sert de contrôle.
 
-## Résultats du 22/12/2026 (prompt v2)
+## Résultats du 23/12/2026 (prompt v2)
 
 | Mesure | OF010 (technicien) | OF020 (.NET) | OF003 (contrôle) | Moyenne | Cible |
 |---|---|---|---|---|---|
@@ -45,6 +45,9 @@ sur OF010 et OF020 seulement, et OF003 sert de contrôle.
   vient donc d'un désaccord sur un seul CV.
 - **Accord humain-juge :** 2 notes identiques sur 4, et des écarts de 3 et 2 points sur les deux autres. Quatre notes ne
   suffisent pas pour valider le juge.
+- **RAGas (mode candidat, 10 CV, juge Qwen) :** fidélité 0,93 (cible ≥ 0,8), pertinence de la réponse 0,58, précision du
+  contexte 0,61. Le juge refuse 5 affirmations sur 93, dont 3 pour CV018. Les verdicts sont dans `raw/ragas.jsonl`.
+- **Prompt v3 :** pas encore évalué (6 notations sur 73).
 - **Reranking :** il dégrade la recherche, l'application ne l'utilise donc plus. L'écart entre BM25 et l'hybride (un MRR un peu
   meilleur pour BM25) est trop petit pour conclure sur 10 CV.
 

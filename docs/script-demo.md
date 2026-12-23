@@ -1,6 +1,6 @@
 # Script de la démo (3 minutes)
 
-Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du temps sert aux clics et aux attentes. Les temps d'attente ont été mesurés le 22/12/2026.
+Texte à dire : environ 300 mots, soit un peu plus de 2 minutes. Le reste du temps sert aux clics et aux attentes. Les temps d'attente ont été mesurés le 23/12/2026, avec les réponses en cache.
 
 ## Avant d'enregistrer
 
@@ -12,7 +12,8 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
    - http://localhost:5678, connecté, sur **Data tables → Candidatures**
 4. Désactiver la traduction automatique du navigateur et les notifications. Fermer les onglets personnels.
 5. Avoir sous la main le PDF `data/processed/cvs/CV002.pdf`. **Ne pas utiliser de vrai CV** : la vidéo sera publique.
-6. Faire une répétition complète. Elle garde les résultats en cache et rend l'enregistrement plus fluide.
+6. Fermer les programmes inutiles : avec 8 Go de mémoire, l'application, Docker et l'enregistreur suffisent à remplir le PC. Attendre que le formulaire n8n s'ouvre, il répond 404 pendant son démarrage.
+7. Faire une répétition complète. Elle garde les résultats en cache et rend l'enregistrement plus fluide.
 
 ## Déroulé
 
@@ -24,7 +25,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 
 ### 0:20 – 0:45 · Lancer une présélection
 
-**Écran :** Présélection → **Nouvelle présélection**. Garder l'offre « Hardware & Software Technician » et les 11 CV déjà cochés → **Analyser les candidats** (environ 2 secondes).
+**Écran :** Présélection → **Nouvelle présélection**. Garder l'offre « Hardware & Software Technician » et les 11 CV déjà cochés → **Analyser les candidats** (environ 5 secondes).
 
 > Je choisis une offre et onze CV. LangGraph lance un worker par CV. Chaque CV est nettoyé, anonymisé, puis noté critère par critère. Ici, les notes étaient déjà en cache. Sans cache, il faut environ vingt secondes par CV.
 
@@ -62,7 +63,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 
 **Écran :** Évaluation.
 
-> Les cinq attaques testées sont bloquées et toutes les citations sont vérifiées. Mais la corrélation avec la référence est de 0,63 pour une cible de 0,7, et cette référence vient surtout d'un LLM juge. Un même CV peut aussi varier de huit points en moyenne. TalentMatch est donc une aide à la lecture, pas un outil de décision. Merci.
+> Les cinq attaques testées sont bloquées et toutes les citations sont vérifiées. En mode candidat, la fidélité mesurée par RAGas est de 0,93. Mais la corrélation avec la référence est de 0,63 pour une cible de 0,7, et cette référence vient surtout d'un LLM juge. Un même CV peut aussi varier de huit points en moyenne. TalentMatch est donc une aide à la lecture, pas un outil de décision. Merci.
 
 ## Si quelque chose bloque
 
@@ -78,6 +79,7 @@ Texte à dire : environ 290 mots, soit un peu plus de 2 minutes. Le reste du tem
 - **Pourquoi LangGraph et pas un simple prompt ?** Pour contrôler les étapes : traitement en parallèle, boucle de correction limitée à deux essais et pause pour la validation humaine.
 - **Comment évitez-vous les hallucinations ?** Python vérifie que les citations existent. Cela ne prouve pas que la note est juste.
 - **Pourquoi 0,63 seulement ?** L'échantillon est petit, la notation varie, et l'agent fait de vraies erreurs, comme CV019 classé premier. La référence vient surtout d'un LLM, donc le chiffre lui-même est incertain.
+- **Que mesure RAGas ?** Si l'analyse des écarts est prouvée par le CV et l'offre : 0,93 sur 10 CV. Le juge refuse 5 affirmations sur 93, surtout quand l'agent déduit une compétence d'un simple mot-clé.
 - **L'anonymisation supprime-t-elle les biais ?** Elle empêche le nom d'agir sur la note. Une école ou des dates peuvent encore donner des indices.
 - **Le reranking est-il utile ?** Non : sur 10 CV, il classe moins bien les offres (Hit@5 de 0,70 contre 0,90). L'application ne l'utilise donc plus.
 - **Que feriez-vous ensuite ?** Une annotation humaine complète, puis trois notations par CV en gardant la médiane.

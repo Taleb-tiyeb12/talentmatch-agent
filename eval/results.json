@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "golden_set": "3 offres × 15 CV",
   "kpis": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "label": "Fidélité de l'analyse d'écarts (RAGas)",
-      "value": null,
+      "value": "0,93",
       "note": "mode candidat, 10 CV, jugé par Qwen, cible ≥ 0,8"
     }
   ],
@@ -267,9 +267,19 @@
     },
     "ragas": {
       "faithfulness": {
-        "n": 3,
-        "mean": 1.0,
-        "min": 1.0
+        "n": 10,
+        "mean": 0.9347222222222222,
+        "min": 0.625
+      },
+      "answer_relevancy": {
+        "n": 10,
+        "mean": 0.5804520956615804,
+        "min": 0.5355050808424356
+      },
+      "context_precision": {
+        "n": 10,
+        "mean": 0.6144444444046574,
+        "min": 0.0
       }
     },
     "reflection": {

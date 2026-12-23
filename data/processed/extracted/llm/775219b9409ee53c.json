@@ -1,0 +1,39 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF010",
+      "match_score": 63,
+      "matched": [
+        "2 years professional hardware / helpdesk experience or college degree",
+        "Experience in hardware troubleshooting",
+        "Effectively communicate with co‑workers both verbally and in writing",
+        "Ability to troubleshoot a wide range of software and hardware problems"
+      ],
+      "missing": [
+        "Windows network administration in a domain environment",
+        "Be on call one weekend per month for emergency support",
+        "Desire to develop software",
+        "Knowledge of broader software/hardware troubleshooting standards"
+      ],
+      "advice": "Emphasize your hardware troubleshooting and communication experience in your resume and be ready to discuss willingness to handle weekend on‑call support."
+    },
+    {
+      "offer_id": "OF005",
+      "match_score": 40,
+      "matched": [
+        "Effective verbal and written communication skills",
+        "Strong Leadership skills",
+        "Problem solving skills",
+        "Minimum 6‑7 years of overall professional experience"
+      ],
+      "missing": [
+        "Bachelor’s Degree in Electrical & Electronics Engineering, Computer Science, Information Technology, or equivalent",
+        "Good knowledge, understanding, and work experience in LAN/WAN/WLAN Data network technologies",
+        "Voice Telecom and Routing expertise",
+        "Cisco VoIP technology & IP Telephony experience",
+        "Flexibility for weekend and after‑hours outage resolution"
+      ],
+      "advice": "Gain or highlight any LAN/WAN, Cisco, or VoIP experience (e.g., certifications or projects) to close the technical gaps and consider additional training to meet the degree requirement."
+    }
+  ]
+}

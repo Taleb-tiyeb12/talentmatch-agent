@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF126",
+      "relevant": true,
+      "reason": "Candidate has extensive finance and budgeting experience, including financial modeling and cost analysis, which aligns with the analyst role in acquisitions and finance. The role focuses on asset management and financial analysis, areas where the candidate’s background is directly applicable."
+    },
+    {
+      "offer_id": "OF026",
+      "relevant": false,
+      "reason": "The role requires deep IT and functional analysis experience, including UML and business process modeling, which are not covered in the candidate’s finance-focused background."
+    },
+    {
+      "offer_id": "OF013",
+      "relevant": false,
+      "reason": "This position demands advanced IT infrastructure and architecture skills, which are outside the candidate’s accounting and finance expertise."
+    },
+    {
+      "offer_id": "OF003",
+      "relevant": false,
+      "reason": "The role focuses on digital project management and marketing, requiring specific project management certifications and digital marketing experience that the candidate does not possess."
+    },
+    {
+      "offer_id": "OF030",
+      "relevant": false,
+      "reason": "The position is a technology consulting role requiring senior project and account management experience in software development, not aligned with the candidate’s finance background."
+    }
+  ]
+}

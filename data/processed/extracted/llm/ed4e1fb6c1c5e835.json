@@ -1,0 +1,24 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF142",
+      "match_score": 70,
+      "matched": [
+        "Developed personnel policies, SOPs, and employee handbooks",
+        "Facilitated new‑hire orientations",
+        "Managed recruitment strategy and employee recruitment",
+        "Handled leave administration and compensation",
+        "Performed HR metrics and HRMS reporting (HRIS management)",
+        "Managed employee relations and grievance handling",
+        "Conducted performance appraisal related tasks (KPI/KRA)"
+      ],
+      "missing": [
+        "Mid‑Senior level experience (only ~2 years)",
+        "Healthcare industry experience",
+        "Specific experience with FMLA and ADA compliance",
+        "Conducting formal investigations (not explicitly shown)"
+      ],
+      "advice": "Gain experience in healthcare HR and deepen knowledge of FMLA/ADA compliance to meet senior‑level expectations."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF004",
+      "relevant": false,
+      "reason": "Candidate has only 1.9 years of HR experience and basic programming skills; the role requires 12+ years of deep technical engineering experience and advanced hardware/software knowledge."
+    },
+    {
+      "offer_id": "OF147",
+      "relevant": false,
+      "reason": "The role focuses on data conversion, database manipulation, and HR/payroll system integration; the candidate lacks demonstrated data conversion or database development experience."
+    },
+    {
+      "offer_id": "OF142",
+      "relevant": true,
+      "reason": "Candidate’s HR background, MBA in HR, and 1.9 years of HR executive experience align closely with the HR Generalist responsibilities."
+    },
+    {
+      "offer_id": "OF057",
+      "relevant": false,
+      "reason": "The position demands 10+ years of iOS leadership and deep iOS technical expertise, which the candidate does not possess."
+    },
+    {
+      "offer_id": "OF080",
+      "relevant": false,
+      "reason": "The role requires frontend development, JavaScript, HTML/CSS, and product management experience, none of which are evident in the candidate’s profile."
+    }
+  ]
+}

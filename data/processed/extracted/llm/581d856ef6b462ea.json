@@ -1,0 +1,25 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF126",
+      "match_score": 80,
+      "matched": [
+        "Develop and maintain financial models",
+        "Budgeting and forecast preparation",
+        "Cost-saving initiatives",
+        "Financial reporting and analysis",
+        "Attention to detail and critical thinking",
+        "Excel and MS Office proficiency",
+        "Experience with budgeting/modeling and expense planning"
+      ],
+      "missing": [
+        "Direct commercial real estate or property portfolio experience",
+        "Investor relations coordination",
+        "Process improvement implementation with property managers",
+        "Presentation of recommendations to investment committees",
+        "Specific real estate financial modeling tools"
+      ],
+      "advice": "Highlight any transferable finance skills and consider obtaining a short course or certification in commercial real‑estate financial modeling to address the lack of direct property‑focused experience."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF010",
+      "relevant": true,
+      "reason": "Candidate has extensive hardware, networking, and Oracle experience, plus 22+ years in engineering technician roles, matching the hardware/helpdesk focus and network administration duties."
+    },
+    {
+      "offer_id": "OF004",
+      "relevant": false,
+      "reason": "Position requires a BS/BS+12 years or higher technical degree and deep expertise in MACsec/FCoE, high‑speed networking, and C/C++ programming, which the candidate lacks."
+    },
+    {
+      "offer_id": "OF064",
+      "relevant": false,
+      "reason": "Job demands a CS/engineering degree, software engineering experience, and distributed systems knowledge; candidate’s background is manufacturing/engineering technician, not software development."
+    },
+    {
+      "offer_id": "OF036",
+      "relevant": false,
+      "reason": "Role needs specific Windows server support and end‑user support experience; candidate’s résumé does not demonstrate these Windows‑centric support skills."
+    },
+    {
+      "offer_id": "OF005",
+      "relevant": true,
+      "reason": "Candidate’s 22+ years of networking, router, and network systems experience, plus supervisory roles, align with senior network engineer responsibilities, even though a formal degree is missing."
+    }
+  ]
+}

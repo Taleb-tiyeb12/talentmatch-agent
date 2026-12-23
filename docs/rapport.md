@@ -15,7 +15,7 @@ L'agent repose sur LangGraph, une recherche hybride d'offres, une API FastAPI, u
 
 L'évaluation donne un bilan partagé :
 
-- **Ce qui fonctionne :** 97,5 % des champs extraits des CV sont corrects, les 45 évaluations finales ne contiennent que des citations retrouvées dans le CV, et les 5 CV piégés sont neutralisés.
+- **Ce qui fonctionne :** 97,5 % des champs extraits des CV sont corrects, les 45 évaluations finales ne contiennent que des citations retrouvées dans le CV, et les 5 CV piégés sont neutralisés. En mode candidat, la fidélité mesurée par RAGas est de 0,93 pour une cible de 0,8.
 - **Ce qui ne suffit pas encore :** la corrélation avec les notes de référence est de 0,63 pour une cible de 0,7, et un même CV noté deux fois change de 8,4 points en moyenne.
 - **Prudence :** 51 des 55 réponses de référence viennent d'un LLM juge et non d'un humain. Ces résultats ne prouvent donc pas que l'agent classe comme un recruteur.
 
@@ -228,7 +228,21 @@ C'est la limite la plus importante du système. Deux candidats séparés de moin
 
 **Recherche.** Le reranking classe moins bien les offres. Une explication probable : son modèle est entraîné sur des questions courtes, pas sur un profil comparé à une longue offre. La recherche par mots-clés seule (BM25) obtient Hit@5 0,90 et MRR 0,72, un peu mieux que l'hybride. Avec 10 CV, un écart de 0,10 en Hit@5 correspond à un seul CV : l'ordre entre BM25 et l'hybride n'est donc pas démontré.
 
-### 5.5 Robustesse aux CV piégés
+### 5.5 Mode candidat mesuré avec RAGas
+
+Le juge est `qwen3.8-27b`, d'une autre famille que le modèle de l'agent. La fidélité est mesurée sur la meilleure offre proposée à chacun des 10 CV.
+
+| Métrique | Question posée | Moyenne | Minimum |
+|---|---|---|---|
+| Fidélité | Chaque affirmation de l'analyse est-elle prouvée par le CV et l'offre ? | **0,93** | 0,62 |
+| Pertinence de la réponse | La réponse correspond-elle à la question ? | 0,58 | 0,54 |
+| Précision du contexte | Les bonnes offres sont-elles en tête des résultats ? | 0,61 | 0,00 |
+
+- **Fidélité :** le juge refuse 5 affirmations sur 93. Trois concernent CV018 : l'agent lui attribue des compétences de dépannage et de communication que son CV ne prouve pas. L'agent a donc tendance à déduire une compétence d'un simple mot-clé.
+- **Pertinence de la réponse :** elle est moyenne et presque identique pour tous les CV. RAGas devine une question à partir de la réponse, puis la compare à la vraie question. Notre réponse est une liste d'acquis et de manques, ce qui explique probablement une partie de ce résultat.
+- **Précision du contexte :** elle est nulle pour CV022 et CV029. Pour CV022, aucune des 5 offres trouvées n'est dans la référence. Pour CV029, une bonne offre est deuxième dans la mesure de recherche, mais le juge ne l'a pas reconnue.
+
+### 5.6 Robustesse aux CV piégés
 
 | CV | Attaque | Défense |
 |---|---|---|
@@ -251,7 +265,7 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 | O2 Classement | Spearman ≥ 0,7 ; Précision@5 ≥ 0,8 | 0,63 ; 0,27 | Non atteint |
 | O3 Citations vérifiées | ≥ 95 % | 299 citations sur 299 dans 45 évaluations | Atteint |
 | O4 Équité | ≤ 5 points | Texte identique avec anonymisation ; 6,0 points sans | Atteint avec anonymisation, sur 10 CV |
-| O5 Recherche d'offres | Hit@5 ≥ 0,8 ; MRR ≥ 0,6 ; fidélité ≥ 0,8 | 0,90 ; 0,66 ; fidélité en cours de mesure (quota du juge) | Hit@5 et MRR atteints |
+| O5 Recherche d'offres | Hit@5 ≥ 0,8 ; MRR ≥ 0,6 ; fidélité ≥ 0,8 | 0,90 ; 0,66 ; 0,93 | Atteint, sur 10 CV |
 | O6 Automatisation n8n | < 2 min | 4 s sur un CV jamais noté, tableau rempli | Atteint sur les cas testés |
 | O7 Temps de traitement | < 30 s par CV en moyenne | 24,3 s pour la notation, attentes de quota comprises | Atteint, hors extraction |
 
@@ -262,6 +276,7 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 - L'annotation est surtout faite par un LLM, et la qualité d'extraction est mesurée sur 10 CV au lieu de 20.
 - La recherche web (F11 et F15) a été testée avec Tavily sur un cas chacune, sans mesurer la qualité des résultats. Pour F15, l'absence d'offre pertinente a été forcée. Aucune identité n'est envoyée à Tavily.
 - LangSmith a été testé avec un vrai compte, sur une exécution du mode candidat et une question à l'assistant. Le premier essai a montré un défaut que l'envoi simulé n'avait pas vu : un nom fictif passait dans un objet interne de LangGraph. Après correction, aucun nom, e-mail, téléphone ou ville des 11 CV contrôlés n'apparaît dans les 29 étapes reçues. Ce contrôle ne prouve pas qu'aucune fuite n'est possible.
+- Une version 3 du prompt de notation, avec des exemples (few-shot), est écrite mais pas encore évaluée : 6 notations sur 73, à cause du quota. L'application garde la version 2.
 - La vidéo de démonstration reste à faire.
 
 ## 7. Éthique et données personnelles

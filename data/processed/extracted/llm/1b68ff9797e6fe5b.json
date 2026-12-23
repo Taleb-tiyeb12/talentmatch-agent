@@ -1,0 +1,29 @@
+{
+  "grades": [
+    {
+      "offer_id": "OF007",
+      "relevant": false,
+      "reason": "Candidate lacks Oracle Apps development experience and specific technical skills (SQL/PLSQL, OAF, OBIEE) required for the Oracle Apps Techno-Functional Consultant role."
+    },
+    {
+      "offer_id": "OF005",
+      "relevant": false,
+      "reason": "Candidate’s networking experience is limited to short consulting engagements and does not demonstrate the depth of LAN/WAN/WLAN, Cisco VoIP, or 6‑7 years of IT service delivery needed for a Senior Network Engineer."
+    },
+    {
+      "offer_id": "OF018",
+      "relevant": false,
+      "reason": "Candidate has no Java or backend development experience, making the Software Engineer‑JAVA position unrealistic for this profile."
+    },
+    {
+      "offer_id": "OF010",
+      "relevant": false,
+      "reason": "Candidate’s background focuses on engineering and manufacturing rather than helpdesk/hardware support; lacks the required 2‑year helpdesk or Windows network administration experience."
+    },
+    {
+      "offer_id": "OF013",
+      "relevant": false,
+      "reason": "Candidate does not possess the senior infrastructure architecture or design experience required for a Senior Infrastructure Architect role."
+    }
+  ]
+}

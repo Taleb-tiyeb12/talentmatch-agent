@@ -1,0 +1,45 @@
+{
+  "analyses": [
+    {
+      "offer_id": "OF032",
+      "match_score": 85,
+      "matched": [
+        "Experience in health care/health insurance industry (HIPAA compliance)",
+        "Master's Degree"
+      ],
+      "missing": [],
+      "advice": "Add a concise bullet in your resume that explicitly mentions your health‑care experience, e.g., \"Managed HIPAA‑compliant IT systems for county human services programs\"."
+    },
+    {
+      "offer_id": "OF013",
+      "match_score": 70,
+      "matched": [
+        "Bachelor's Degree",
+        "Technical leadership",
+        "Solution design and architecture",
+        "RFP/RFQ response experience",
+        "Network design and implementation",
+        "Cloud environments design & implementation"
+      ],
+      "missing": [
+        "Experience with virtualization technologies (e.g., VMware)",
+        "Experience with storage solutions and data center hardware vendors"
+      ],
+      "advice": "Obtain a short certification or project exposure in virtualization/storage (e.g., VMware vSphere) and add that to your profile to close the gap."
+    },
+    {
+      "offer_id": "OF005",
+      "match_score": 90,
+      "matched": [
+        "Bachelor's Degree",
+        "6+ years IT service delivery (28 years)",
+        "LAN/WAN/WLAN network expertise",
+        "Cisco routers and firewalls",
+        "VOIP and IP telephony knowledge",
+        "Strong written and verbal communication"
+      ],
+      "missing": [],
+      "advice": "Highlight your willingness to work flexible hours and weekend on‑call rotations in your cover letter to reinforce fit for the role."
+    }
+  ]
+}

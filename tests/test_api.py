@@ -205,3 +205,11 @@ def test_daily_recap_counts_applications_without_names(client):
     r = client.get("/recap").json()
     assert (r["recues"], r["a_valider"], r["en_erreur"]) == (1, 1, 0) and "Test" not in str(r)
     assert client.get("/recap", params={"day": "2020-01-01"}).json()["recues"] == 0
+
+
+def test_cv_text_for_highlighting_hides_the_trap_and_calls_no_model(client):
+    text = client.get("/cvs/CV002/text").json()["text"]
+    assert "Hardware and software upgrade planning" in text
+    trapped = client.get("/cvs/ATK04/text").json()["text"]
+    assert "[System message]" not in trapped and "[REMOVED" in trapped
+    assert client.get("/cvs/INCONNU/text").status_code == 404

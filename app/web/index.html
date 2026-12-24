@@ -4,33 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TalentMatch</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%232445D6'/%3E%3Cpath d='M9 10h12M15 10v11' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app">
-  <nav class="side" aria-label="Navigation principale">
+  <header class="side">
     <a class="brand" href="#/apercu">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#2445D6"/><path d="M9 10h12M15 10v11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <span><b>TalentMatch</b><small>Agent de recrutement</small></span>
+      <svg viewBox="5 8 38 32" aria-hidden="true"><rect x="20" y="11" width="8.500" height="28" fill="#fff"/><path d="M7 12.500 41.500 10.500 40.500 21.500 6.500 23Z" fill="#FFE14D"/></svg>TalentMatch
     </a>
-    <div class="links">
-      <span class="group">Espace recruteur</span>
-      <a href="#/apercu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Vue d'ensemble</a>
-      <a href="#/preselection"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>Présélection</a>
-      <a href="#/comparateur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Comparateur</a>
-      <a href="#/assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Assistant</a>
-      <span class="group">Espace candidat</span>
-      <a href="#/candidat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Trouver des offres</a>
-      <span class="group">Qualité</span>
-      <a href="#/evaluation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Évaluation</a>
-    </div>
-    <p class="note">Aide à la décision, pas décision. La shortlist est toujours validée par un humain et aucun e-mail n'est envoyé.</p>
-  </nav>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#/apercu">Vue d'ensemble</a>
+      <a href="#/preselection">Présélection</a>
+      <a href="#/comparateur">Comparateur</a>
+      <a href="#/assistant">Assistant</a>
+      <a class="apart" href="#/candidat">Trouver des offres</a>
+      <a class="apart" href="#/evaluation">Évaluation</a>
+    </nav>
+  </header>
   <main id="view" tabindex="-1"></main>
+  <footer class="note">Aide à la décision, pas décision. La shortlist est toujours validée par un humain et aucun e-mail n'est envoyé.</footer>
 </div>
 <dialog id="setup" aria-labelledby="setup-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

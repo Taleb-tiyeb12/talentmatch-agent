@@ -126,7 +126,7 @@ def prepare_interviews(state: RecruiterState) -> dict:
         interviews.append({
             "candidate_id": pack.candidate_id, "name": name, "email": r.get("email"),
             "questions": pack.questions,
-            "draft_email": {"to": r.get("email"), "subject": pack.invitation_email.subject,
+            "draft_email": {"to": r.get("email"), "subject": pack.invitation_email.subject.replace("{candidate_name}", name),
                             "body": pack.invitation_email.body.replace("{candidate_name}", name),
                             "status": "draft — not sent"},
         })

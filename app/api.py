@@ -29,6 +29,7 @@ from talentmatch.extract import offer_to_text, parse_offer, read_pdf_text  # noq
 from talentmatch.graphs.candidate import build_candidate_graph  # noqa: E402
 from talentmatch.graphs.chat import build_chat_agent, route  # noqa: E402
 from talentmatch.graphs.recruiter import build_recruiter_graph, ranking_row  # noqa: E402
+from talentmatch.guard import inspect_cv  # noqa: E402
 from talentmatch.llm import is_daily_limit, is_rate_limit  # noqa: E402
 from talentmatch.pipeline import evaluate_cv  # noqa: E402
 from talentmatch.rag import offers_by_id, search_offers, warm_up  # noqa: E402
@@ -128,6 +129,15 @@ def cv_pdf(cv_id: str):
         raise HTTPException(404, "CV inconnu")
     return FileResponse(cv["path"], media_type="application/pdf", content_disposition_type="inline",
                         filename=f"{cv_id}.pdf")
+
+
+@app.get("/cvs/{cv_id}/text")
+def cv_text(cv_id: str):
+    """Texte du CV où l'interface surligne les preuves, sans texte caché ni phrases piégées repérées par les règles."""
+    cv = cv_catalog().get(cv_id)
+    if not cv:
+        raise HTTPException(404, "CV inconnu")
+    return {"text": inspect_cv(read_pdf_text(cv["path"]), cv["path"], use_model=False)[0]}
 
 
 async def _read_pdf_upload(file: UploadFile) -> bytes:

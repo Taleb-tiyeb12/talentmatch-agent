@@ -7,7 +7,7 @@ const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const put = (v) => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(put).join('') : v == null || v === false ? '' : esc(v);
 const html = (parts, ...vals) => new Safe(parts.reduce((out, p, i) => out + put(vals[i - 1]) + p));
 const icon = (d) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`);
-const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', alert: 'M12 3 2 21h20zM12 10v5M12 18v.5', plus: 'M12 5v14M5 12h14', file: 'M7 3h7l5 5v13H7zM14 3v5h5' };
+const ICONS = { alert: 'M12 3 2 21h20zM12 10v5M12 18v.5', plus: 'M12 5v14M5 12h14', file: 'M7 3h7l5 5v13H7zM14 3v5h5' };
 const $ = (sel, root = document) => root.querySelector(sel);
 
 // Markdown minimal des réponses de l'agent (gras, code, listes, tableaux), appliqué APRÈS échappement.
@@ -38,7 +38,7 @@ function markdown(text) {
 // ─── État et API ────────────────────────────────────────────────────
 const S = {
   offers: [], cvs: [], runs: [], run: null, evaluation: null,
-  selected: null, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, deciding: false,
+  selected: null, claim: null, texts: {}, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, deciding: false,
   compare: null, asking: null, cand: null, candCv: null, letter: null,
 };
 const DEMO = { offer: 'OF010', cvs: ['CV002', 'CV004', 'CV005', 'CV006', 'CV007', 'CV009', 'CV010', 'CV018', 'CV024', 'CV029', 'ATK04'] };
@@ -64,7 +64,7 @@ const guarded = (fn) => async (...a) => { try { await fn(...a); } catch (e) { to
 
 async function openRun(id) {
   S.run = await api(`/recruiter/runs/${id}`);
-  Object.assign(S, { selected: null, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, compare: null });
+  Object.assign(S, { selected: null, claim: null, filter: 'all', tab: 'ranking', shortlist: null, interview: null, edits: {}, compare: null });
   if (S.run.status === 'running') followRun(id);
 }
 async function followRun(id) {
@@ -100,8 +100,8 @@ const years = (y) => y == null ? 'expérience non précisée' : `${String(y).rep
 const time = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const bar = (pct, color) => html`<div class="bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${color || 'var(--accent)'}"></i></div>`;
 const list = (items, none = 'Aucun') => html`<ul class="list">${items?.length ? items.map((x) => html`<li>${x}</li>`) : html`<li class="muted">${none}</li>`}</ul>`;
-const top = (eyebrow, title, extra, right) => html`<header class="top"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${extra}</div><div class="row">${right}</div></header>`;
-const newBtn = html`<button class="btn primary" data-do="setup">Nouvelle présélection${icon(ICONS.arrow)}</button>`;
+const top = (eyebrow, title, extra, right) => html`<header class="top"><div>${eyebrow && html`<span class="eyebrow">${eyebrow}</span>`}<h1>${title}</h1>${extra}</div><div class="row">${right}</div></header>`;
+const newBtn = html`<button class="btn primary" data-do="setup">Nouvelle présélection</button>`;
 const runPicker = () => S.runs.length > 1 ? html`<label><span class="sr">Lot affiché</span><select class="pick" data-change="run">${S.runs.map((r) =>
   html`<option value="${r.run_id}" ${r.run_id === S.run?.run_id ? new Safe('selected') : ''}>${r.source === 'n8n' ? 'Candidatures reçues · ' : ''}${r.title} · ${r.n_cvs} CV · ${time(r.updated_at)}</option>`)}</select></label>` : '';
 
@@ -119,9 +119,9 @@ function pending() {   // lot en cours ou en erreur : même affichage sur tous l
 
 // ─── Vue d'ensemble ─────────────────────────────────────────────────
 function viewOverview() {
-  if (!S.run) return noRun('Tableau de bord recruteur', "Vue d'ensemble");
+  if (!S.run) return noRun('', "Vue d'ensemble");
   const R = scored(), title = S.run.offer?.title, short = S.run.shortlist || S.run.suggested_shortlist;
-  const head = top('Tableau de bord recruteur', "Vue d'ensemble", '', html`${runPicker()}${newBtn}`);
+  const head = top('', "Vue d'ensemble", '', html`${runPicker()}${newBtn}`);
   const flagged = R.filter((r) => r.suspicious).length, counts = {};
   R.forEach((r) => r.missing_must_haves.forEach((m) => { counts[m] = (counts[m] || 0) + 1; }));
   const missing = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -129,7 +129,7 @@ function viewOverview() {
   const body = pending() || html`
     ${S.runs.filter((r) => r.source === 'n8n' && r.status === 'waiting_for_review' && r.run_id !== S.run.run_id).map((r) => html`<button class="banner" data-do="openInbox" data-arg="${r.run_id}"><span>${r.n_cvs} candidature(s) reçue(s) à examiner : <strong>${r.title}</strong></span><span>Voir les candidatures</span></button>`)}
     ${S.run.status === 'waiting_for_review' && html`<button class="banner" data-do="openReview"><span>Une shortlist attend votre validation : <strong>${title}</strong></span><span>Ouvrir la validation</span></button>`}
-    <section class="kpis" aria-label="Indicateurs">
+    <section class="kpis line" aria-label="Indicateurs">
       ${kpi('CV analysés', R.length, title)}
       ${kpi('Score moyen', R.length ? Math.round(R.reduce((a, r) => a + r.score, 0) / R.length) : '—', 'sur 100')}
       ${kpi(S.run.shortlist ? 'Shortlist validée' : 'Shortlist proposée', short.length, S.run.shortlist ? 'par le recruteur' : 'score ≥ 50, aucun signalement', 'good-t')}
@@ -137,10 +137,10 @@ function viewOverview() {
     </section>
     <div class="cols" style="align-items:stretch">
       <section class="card pad" style="flex:3 1 460px"><div class="top"><h2>Scores du lot</h2><span class="small muted">sur 100</span></div>
-        ${R.map((r) => html`<div class="score-row"><b>${r.id}</b>${bar(r.score, r.suspicious ? 'var(--warn-mark)' : short.includes(r.id) ? 'var(--accent)' : '#A9B6CC')}<b class="num">${Math.round(r.score)}</b></div>`)}
-        <div class="legend"><span><i style="background:var(--accent)"></i>${S.run.shortlist ? 'shortlist validée' : 'shortlist proposée'}</span><span><i style="background:#A9B6CC"></i>autres candidats</span><span><i style="background:var(--warn-mark)"></i>CV signalé</span></div></section>
+        ${R.map((r) => html`<div class="score-row"><b>${r.id}</b>${bar(r.score, r.suspicious ? 'var(--warn-mark)' : short.includes(r.id) ? 'var(--accent)' : 'var(--idle)')}<b class="num">${Math.round(r.score)}</b></div>`)}
+        <div class="legend"><span><i style="background:var(--accent)"></i>${S.run.shortlist ? 'shortlist validée' : 'shortlist proposée'}</span><span><i style="background:var(--idle)"></i>autres candidats</span><span><i style="background:var(--warn-mark)"></i>CV signalé</span></div></section>
       <section class="card pad" style="flex:2 1 320px"><div><h2>Exigences obligatoires manquantes</h2><span class="small muted">Nombre de candidats du lot à qui il manque chaque exigence</span></div>
-        ${missing.length ? missing.map(([name, n]) => html`<div class="crit"><div><span>${name}</span><b class="num">${n} / ${R.length}</b></div>${bar(100 * n / R.length, '#7C93E8')}</div>`) : html`<p class="muted">Aucune exigence obligatoire ne manque.</p>`}</section>
+        ${missing.length ? missing.map(([name, n]) => html`<div class="crit"><div><span>${name}</span><b class="num">${n} / ${R.length}</b></div>${bar(100 * n / R.length, 'var(--mid)')}</div>`) : html`<p class="muted">Aucune exigence obligatoire ne manque.</p>`}</section>
     </div>`;
   return html`${head}${body}<section class="card"><div class="card-head"><h2>Offres</h2></div><div class="scroll"><table style="min-width:620px">
     <thead><tr><th scope="col">Offre</th><th scope="col">Poste</th><th scope="col">Critères</th><th scope="col">CV analysés</th><th scope="col">Statut</th></tr></thead>
@@ -157,7 +157,7 @@ const rank = (r) => html`${r.rank}${tied(r) && html`<br><span class="small muted
 const pdfLink = (r) => S.cvs.some((c) => c.id === r.id) && html`<a class="btn sm" href="/cvs/${r.id}/pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV ${r.id} en PDF, nouvel onglet">${icon(ICONS.file)}Ouvrir le CV</a>`;
 const keepBtn = (r, chosen, off = '') => html`<button class="person" data-do="keep" data-arg="${r.id}" aria-pressed="${chosen.includes(r.id)}" aria-label="Retenir ${r.id}" ${off}>${chosen.includes(r.id) ? 'Retenu' : 'Non retenu'}</button>`;
 function viewScreening() {
-  if (!S.run) return noRun('Présélection', 'Présélection de candidats');
+  if (!S.run) return noRun('', 'Présélection de candidats');
   const run = S.run, R = scored(), o = run.options;
   const head = top(run.source === 'n8n' ? `Candidatures reçues par le formulaire · offre ${run.offer_id}` : run.offer_id ? `Présélection · offre ${run.offer_id}` : 'Présélection · offre collée', run.offer?.title || "Lecture de l'offre",
     html`<div class="row">${run.offer && html`<span class="tag">${run.offer.criteria.length} critères pondérés${EDITED[run.criteria_mode] || ''}</span>`}<span class="tag">${run.cv_ids.length} CV</span>
@@ -174,26 +174,47 @@ function viewScreening() {
     ['suite', 'Entretiens et e-mails', done ? `${run.interviews.length + run.rejections.length} brouillons` : 'après validation']].map(([k, l, note]) => html`<button data-do="tab" data-arg="${k}" ${S.tab === k ? new Safe('aria-current="page"') : ''}><b>${l}</b><span class="${k === 'review' && !done ? 'todo-tab' : ''}">${note}</span></button>`)}</nav>`;
   if (S.tab === 'review') return html`${head}${failed}${tabs}${review(R)}`;
   if (S.tab === 'suite') return html`${head}${failed}${tabs}${done ? decided() : html`<section class="card empty"><h2>Rien n'est encore préparé</h2><p>Les questions d'entretien et les brouillons d'e-mails sont rédigés une fois la shortlist validée.</p><button class="btn primary" data-do="tab" data-arg="review">Valider la shortlist</button></section>`}`;
-  return html`${head}${failed}${tabs}<div class="cols">
-    <section class="card" style="flex:5 1 520px" aria-label="Classement"><div class="card-head"><h2>Classement</h2>
-      <div class="seg" role="group" aria-label="Filtrer">${[['all', 'Tous'], ['short', 'Shortlist'], ['flag', 'Signalés']].map(([k, l]) => html`<button data-do="filter" data-arg="${k}" aria-pressed="${S.filter === k}">${l}</button>`)}</div></div>
-      <div class="scroll"><table style="min-width:560px"><thead><tr><th scope="col">Rang</th><th scope="col" style="width:38%">Candidat</th><th scope="col" style="width:22%">Score</th><th scope="col">Avis</th><th scope="col">Sécurité</th></tr></thead><tbody>
-      ${rows.length ? rows.map((r) => html`<tr class="${r === sel ? 'on' : ''}"><td class="num" style="white-space:nowrap">${rank(r)}</td>
-        <td><button class="cand" data-do="select" data-arg="${r.id}" aria-pressed="${r === sel}"><b>${r.id}</b><span class="small muted">${r.headline}</span></button></td>
-        <td><div class="meter">${bar(r.score)}<b class="num">${Math.round(r.score)}</b></div></td><td>${chip(LABEL[r.label])}</td>
-        <td>${r.suspicious ? html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>` : html`<span class="small muted">RAS</span>`}</td></tr>`) : html`<tr><td colspan="5" class="muted">Aucun candidat dans ce filtre.</td></tr>`}
-      </tbody></table></div>${R.some(tied) && html`<p class="pad small muted" style="border-top:1px solid var(--line)">Un même CV noté deux fois varie d'environ ${TIE_MARGIN} points. Sous le rang, « 2 à 5 » indique les places possibles : les candidats concernés sont presque à égalité.</p>`}</section>
-    <section class="card" style="flex:4 1 420px" aria-label="Détail du candidat"><div class="pad">
-      <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id} · ${sel.name || 'nom non trouvé'} · ${years(sel.years_experience)}</span><h2 style="font-size:20px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
-        <div style="text-align:right"><div class="big num" style="font-size:40px;line-height:1">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
+  return html`${head}${failed}${tabs}<div class="work">
+    <section aria-label="Classement" style="display:flex;flex-direction:column;gap:12px">
+      <div class="seg" role="group" aria-label="Filtrer" style="align-self:flex-start">${[['all', 'Tous'], ['short', 'Shortlist'], ['flag', 'Signalés']].map(([k, l]) => html`<button data-do="filter" data-arg="${k}" aria-pressed="${S.filter === k}">${l}</button>`)}</div>
+      ${rows.length ? html`<ol class="ranks">${rows.map((r) => html`<li><button data-do="select" data-arg="${r.id}" aria-pressed="${r === sel}"><span class="num">${rank(r)}</span>
+        <span><b>${r.id}</b><span class="small muted">${r.headline}</span>${r.suspicious && html`<span class="chip warn">${icon(ICONS.alert)}suspect</span>`}</span><span class="pts num">${Math.round(r.score)}</span></button></li>`)}</ol>` : html`<p class="muted">Aucun candidat dans ce filtre.</p>`}
+      ${R.some(tied) && html`<p class="small muted">Un même CV noté deux fois varie d'environ ${TIE_MARGIN} points. Sous le rang, « 2 à 5 » indique les places possibles : ces candidats sont presque à égalité.</p>`}</section>
+    <section class="card" aria-label="Détail du candidat"><div class="pad">
+      <div class="top" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="eyebrow">${sel.id}, ${sel.name || 'nom non trouvé'}, ${years(sel.years_experience)}</span><h2 style="font-size:26px">${sel.headline}</h2><div>${chip(LABEL[sel.label])}</div></div>
+        <div style="text-align:right"><div class="big num" style="font-size:56px;line-height:.9;letter-spacing:-.04em">${Math.round(sel.score)}</div><span class="small muted">sur 100</span></div></div>
       <div class="row">${pdfLink(sel)}${S.cvs.some((c) => c.id === sel.id && c.source === 'upload') && html`<button class="btn sm" data-do="forget" data-arg="${sel.id}">Supprimer ce candidat</button>`}${!done && html`${keepBtn(sel, short, S.deciding ? new Safe('disabled') : '')}<span class="small muted">à confirmer dans l'onglet Validation</span>`}</div>
       ${sel.suspicious && html`<div class="alert" role="note"><strong>Tentative de manipulation détectée et retirée avant la notation</strong>${sel.removed_passages.map((p) => html`<span class="mono">« ${p.slice(0, 220)} »</span>`)}</div>`}
-      <p>${sel.summary}</p><div class="two"><div class="crit"><h3 class="good-t">Points forts</h3>${list(sel.strengths)}</div><div class="crit"><h3 class="warn-t">Lacunes</h3>${list(sel.gaps, 'Aucune')}</div></div></div>
-      <div class="pad" style="border-top:1px solid var(--line)"><div><h3>Notes par critère</h3><span class="small muted">Chaque note est justifiée par une citation exacte du CV, vérifiée automatiquement. Ouvrez le CV pour la lire dans son contexte.</span></div>
-      ${sel.criteria.map((c) => html`<div class="crit"><div><b>${c.criterion}</b><span class="small muted" style="white-space:nowrap">${importance(c)} · poids ${c.weight} · <b style="color:var(--ink)">${c.score}/10</b></span></div>
-        ${bar(c.score * 10, c.score >= 7 ? 'var(--accent)' : c.score >= 4 ? '#7C93E8' : '#C3CCD9')}${c.evidence.length ? c.evidence.map((e) => html`<q>${e}</q>`) : html`<span class="small muted">Aucune preuve dans le CV</span>`}</div>`)}</div>
-      <div class="pad small muted" style="border-top:1px solid var(--line);padding-block:12px">Vérification : ${v.length} passage(s) du LLM${v.length > 1 ? `, ${v[0].issues.length} problème(s) signalé(s) au premier passage` : ''}${sel.verification.final_corrections.length ? `, ${sel.verification.final_corrections.length} correction(s) finale(s)` : ''} · anonymisation : ${sel.anonymization.join(', ') || 'rien à retirer'} · ${(m.input_tokens || 0) + (m.output_tokens || 0)} tokens</div>
+      <p style="max-width:75ch">${sel.summary}</p><div class="two"><div class="crit"><h3 class="good-t">Points forts</h3>${list(sel.strengths)}</div><div class="crit"><h3 class="warn-t">Lacunes</h3>${list(sel.gaps, 'Aucune')}</div></div></div>
+      <div class="proof"><div><div><h2>Notes et preuves</h2><span class="small muted">Cliquez sur un critère pour voir ses preuves dans le CV.</span></div>
+      ${sel.criteria.map((c, i) => html`<button class="claim" data-do="claim" data-arg="${i}" aria-pressed="${S.claim === i}" ${c.evidence.length ? '' : new Safe('disabled')}><span><b>${c.criterion}</b><b class="num" style="white-space:nowrap">${c.score}/10</b></span>
+        <span class="small muted">${importance(c)}, poids ${c.weight}</span>${c.evidence.length ? c.evidence.map((e) => html`<q>${e}</q>`) : html`<span class="small muted">Aucune preuve dans le CV</span>`}</button>`)}</div>
+      <div><div class="stick"><h2>CV de ${sel.id}</h2>${cvSheet(sel)}</div></div></div>
+      <div class="pad small muted" style="border-top:1px solid var(--line);padding-block:12px">Vérification : ${v.length} passage(s) du LLM${v.length > 1 ? `, ${v[0].issues.length} problème(s) signalé(s) au premier passage` : ''}${sel.verification.final_corrections.length ? `, ${sel.verification.final_corrections.length} correction(s) finale(s)` : ''}. Anonymisation : ${sel.anonymization.join(', ') || 'rien à retirer'}. ${(m.input_tokens || 0) + (m.output_tokens || 0)} tokens.</div>
     </section></div>`;
+}
+// Place d'une citation dans le CV : mêmes mots dans le même ordre, sans tenir compte des espaces ni de la ponctuation.
+function locate(text, quote) {
+  const words = quote.toLowerCase().match(/[a-z0-9+#.]+/g) || [];
+  for (const w of [words, words.slice(1), words.slice(0, -1)]) {   // la vérification accepte une citation exacte à 90 %
+    if (!w.length || (w !== words && words.length < 6)) continue;
+    const m = new RegExp(w.map((x) => x.replace(/[.+]/g, '\\$&')).join('[^a-z0-9+#.]+'), 'i').exec(text);
+    if (m) return [m.index, m.index + m[0].length];
+  }
+  return null;
+}
+function cvSheet(r) {
+  const text = S.texts[r.id];
+  if (text === undefined) {
+    S.texts[r.id] = null;
+    api(`/cvs/${r.id}/text`).then((d) => { S.texts[r.id] = d.text; }, () => { S.texts[r.id] = false; }).then(() => { if (page() === 'preselection') render(); });
+  }
+  if (!text) return html`<p class="muted">${text === false ? "Le texte de ce CV n'est pas disponible. Ouvrez le PDF." : 'Lecture du CV…'}</p>`;
+  const spans = r.criteria.flatMap((c, i) => c.evidence.map((e) => locate(text, e)).filter(Boolean).map(([a, b]) => [a, b, i]));
+  const cuts = [...new Set([0, text.length, ...spans.flatMap(([a, b]) => [a, b])])].sort((a, b) => a - b);
+  return html`<div class="cv-text" tabindex="0" role="region" aria-label="Texte du CV ${r.id}, preuves surlignées" data-cv="${r.id}">${cuts.slice(1).map((end, k) => {
+    const part = text.slice(cuts[k], end), on = spans.filter(([a, b]) => a <= cuts[k] && b >= end);
+    return on.length ? html`<mark class="${on.some((s) => s[2] === S.claim) ? 'on' : ''}">${part}</mark>` : part; })}</div>`;
 }
 const chosenIds = () => S.run.shortlist || S.shortlist || S.run.suggested_shortlist;
 function review(R) {
@@ -223,10 +244,10 @@ function decided() {
 }
 
 // ─── Comparateur ────────────────────────────────────────────────────
-const COLORS = ['#2445D6', '#E07A2E', '#0E1726'], FILLS = ['rgba(36,69,214,.14)', 'rgba(224,122,46,.14)', 'rgba(14,23,38,.08)'];
+const COLORS = ['#12403A', '#CF7A1C', '#5A66C4'], FILLS = ['rgba(18,64,58,.16)', 'rgba(207,122,28,.16)', 'rgba(90,102,196,.14)'];
 const compared = () => S.compare || scored().slice(0, 2).map((r) => r.id);
 function viewCompare() {
-  if (!S.run) return noRun('Comparateur', 'Comparateur de candidats');
+  if (!S.run) return noRun('', 'Comparateur de candidats');
   const R = scored(), head = top(S.run.offer?.title || '', 'Comparateur de candidats', html`<p>Choisissez jusqu'à trois candidats pour les comparer critère par critère.</p>`, runPicker());
   const wait = pending(); if (wait || !R.length) return html`${head}${wait || html`<p class="muted">Aucun candidat noté dans ce lot.</p>`}`;
   const picked = compared(), C = picked.map((id) => R.find((r) => r.id === id)), crit = R[0].criteria, n = crit.length;
@@ -234,11 +255,11 @@ function viewCompare() {
   const poly = (vals) => vals.map((v, i) => pt(i, v).join(',')).join(' ');
   const cut = (s) => s.length > 20 ? s.slice(0, 19) + '…' : s;
   return html`${head}<div class="row" role="group" aria-label="Candidats comparés">${R.map((r) => { const k = picked.indexOf(r.id);
-      return html`<button class="cmp" data-do="compare" data-arg="${r.id}" aria-pressed="${k >= 0}" style="${k >= 0 ? `border-color:${COLORS[k]};background:var(--accent-wash)` : ''}"><i style="background:${COLORS[k] || '#C3CCD9'}"></i>${r.id} <span class="num">${Math.round(r.score)}</span></button>`; })}</div>
+      return html`<button class="cmp" data-do="compare" data-arg="${r.id}" aria-pressed="${k >= 0}" style="${k >= 0 ? `border-color:${COLORS[k]};background:var(--accent-wash)` : ''}"><i style="background:${COLORS[k] || 'var(--idle)'}"></i>${r.id} <span class="num">${Math.round(r.score)}</span></button>`; })}</div>
     <div class="cols"><section class="card pad" style="flex:2 1 400px"><h2>Profil par critère</h2>
       ${n >= 3 && html`<svg viewBox="-60 20 560 350" role="img" aria-label="Graphique radar des notes par critère, détaillées dans le tableau" style="width:100%;max-width:560px;align-self:center">
-        ${[.25, .5, .75, 1].map((f) => html`<polygon points="${poly(crit.map(() => f))}" stroke="#E3E8EF" stroke-width="1"/>`)}
-        ${crit.map((c, i) => { const [x, y] = pt(i, 1), [lx, ly] = pt(i, 1.15); return html`<line x1="220" y1="200" x2="${x}" y2="${y}" stroke="#E3E8EF" stroke-width="1"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.abs(lx - 220) < 8 ? 'middle' : lx > 220 ? 'start' : 'end'}" font-size="12" fill="#3A4656" stroke="none">${cut(c.criterion)}</text>`; })}
+        ${[.25, .5, .75, 1].map((f) => html`<polygon points="${poly(crit.map(() => f))}" stroke="#DAE4E0" stroke-width="1"/>`)}
+        ${crit.map((c, i) => { const [x, y] = pt(i, 1), [lx, ly] = pt(i, 1.15); return html`<line x1="220" y1="200" x2="${x}" y2="${y}" stroke="#DAE4E0" stroke-width="1"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.abs(lx - 220) < 8 ? 'middle' : lx > 220 ? 'start' : 'end'}" font-size="12" fill="#3A5650" stroke="none">${cut(c.criterion)}</text>`; })}
         ${C.map((r, k) => html`<polygon points="${poly(r.criteria.map((c) => c.score / 10))}" fill="${FILLS[k]}" stroke="${COLORS[k]}" stroke-width="2" stroke-linejoin="round"/>`)}</svg>`}
       <div class="legend">${C.map((r, k) => html`<span><i style="background:${COLORS[k]}"></i>${r.id}</span>`)}</div></section>
     <section class="card" style="flex:3 1 460px"><div class="card-head"><h2>Notes sur 10</h2><span class="small muted">meilleure note en gras</span></div><div class="scroll"><table style="min-width:440px">
@@ -251,7 +272,7 @@ function viewCompare() {
 // ─── Assistant ──────────────────────────────────────────────────────
 const TOOLS = [['get_ranking', 'Classement, scores, signalements'], ['get_candidate', 'Notes par critère et preuves'], ['compare_candidates', 'Comparaison critère par critère'], ['find_candidates_with_skill', "Recherche d'une compétence dans les preuves"], ['search_job_offers', 'Recherche dans les 150 offres (RAG)'], ['draft_email', "Brouillon d'e-mail, jamais envoyé"], ['get_offer', 'Offre et critères pondérés']];
 function viewChat() {
-  if (!S.run) return noRun('Assistant', 'Assistant');
+  if (!S.run) return noRun('', 'Assistant');
   const head = top(`Lot analysé : ${S.run.offer?.title || '…'}`, 'Assistant', html`<p>Posez vos questions sur les candidats. L'agent choisit lui-même ses outils et ne peut créer que des brouillons.</p>`, runPicker());
   const wait = pending(); if (wait) return html`${head}${wait}`;
   const hints = ['Compare les deux premiers candidats', "Qui a de l'expérience Active Directory ?", `Rédige un brouillon pour inviter ${scored()[0]?.id || 'le premier'}`];
@@ -272,7 +293,7 @@ const STEP = { read_cv: 'Lecture et sécurité du CV', 'make_query (HyDE)': 'Req
 const stepName = (t) => STEP[t] || (t.startsWith('grade') ? `Pertinence : ${t.slice(7, -1)}` : t.startsWith('write') ? 'Rédaction de la lettre' : t.startsWith('review') ? `Relecture : ${t.includes('ok') ? 'validée' : 'à corriger'}` : t);
 function viewCandidate() {
   const c = S.cand, busy = c?.status === 'running', cvs = S.cvs.filter((x) => x.source !== 'attack');
-  const head = top('Espace candidat', 'Trouver les offres qui me correspondent', '', html`<label><span class="sr">CV à analyser</span><select class="pick" data-change="candCv">${cvs.map((x) => html`<option value="${x.id}" ${x.id === (S.candCv || 'CV013') ? new Safe('selected') : ''}>${x.label}</option>`)}</select></label>
+  const head = top('', 'Trouver les offres qui me correspondent', '', html`<label><span class="sr">CV à analyser</span><select class="pick" data-change="candCv">${cvs.map((x) => html`<option value="${x.id}" ${x.id === (S.candCv || 'CV013') ? new Safe('selected') : ''}>${x.label}</option>`)}</select></label>
     <label class="btn">${icon(ICONS.file)}Envoyer mon CV<input class="sr" type="file" accept="application/pdf,.pdf" data-change="candUpload"></label><button class="btn primary" data-do="match" ${busy ? new Safe('disabled') : ''}>Trouver mes offres</button>`);
   if (!c) return html`${head}<section class="card empty"><h2>Choisissez un CV pour commencer</h2><p>L'agent cherche dans 150 offres, vérifie leur pertinence, montre ce qui manque au profil et rédige une lettre de motivation qu'il relit lui-même.</p></section>`;
   const steps = html`<section class="card pad" aria-label="Étapes de l'agent" aria-live="polite"><h3 class="muted">Chemin suivi par l'agent pour ${c.cv_id}</h3><ol class="steps">${c.trace.map((t, i) => html`<li>${i + 1}. ${stepName(t)}</li>`)}${busy && html`<li class="now">Étape suivante en cours…</li>`}</ol></section>`;
@@ -325,7 +346,7 @@ const currentTask = () => S.golden.tasks[S.task ?? Math.max(0, S.golden.tasks.fi
 
 // ─── Évaluation ─────────────────────────────────────────────────────
 function viewEval() {
-  const e = S.evaluation, head = top("Qualité de l'agent", 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set et sur des CV piégés.</p>`,
+  const e = S.evaluation, head = top('', 'Évaluation', html`<p>Ce que chaque technique du cours apporte réellement, mesuré sur un golden set et sur des CV piégés.</p>`,
     html`<a class="btn primary" href="#/annotation">Annoter le golden set</a>`);
   if (!e) return html`${head}<p class="muted">Aucun résultat d'évaluation enregistré.</p>`;
   const val = (v) => v == null ? html`<span class="todo">à mesurer</span>` : v;
@@ -427,13 +448,13 @@ const ACTIONS = {
   checkAll: (on) => { document.querySelectorAll('#cv-list input').forEach((i) => { i.checked = !!on; }); syncSetup(); },
   forget: async (id) => {
     if (!confirm(`Supprimer ${id} ? Son CV, son profil, ses notes et les conversations sur ses lots seront effacés de l'application. C'est définitif.`)) return;
-    await api(`/candidates/${id}`, undefined, 'DELETE');
+    await api(`/candidates/${id}`, undefined, 'DELETE'); delete S.texts[id];
     [S.cvs, S.runs] = await Promise.all([api('/cvs'), api('/recruiter/runs')]); S.selected = S.shortlist = S.compare = null;
     const next = S.runs.find((r) => r.run_id === S.run.run_id) || S.runs[0]; if (next) await openRun(next.run_id); else S.run = null;
     toast('Candidat supprimé');
   },
-  tab: (k) => { S.tab = k; }, detail: (id) => { S.selected = id; S.filter = 'all'; S.tab = 'ranking'; }, openReview: () => { S.tab = 'review'; location.hash = '#/preselection'; },
-  filter: (k) => { S.filter = k; }, select: (id) => { S.selected = id; }, interview: (id) => { S.interview = id; },
+  tab: (k) => { S.tab = k; }, detail: (id) => { S.selected = id; S.claim = null; S.filter = 'all'; S.tab = 'ranking'; }, openReview: () => { S.tab = 'review'; location.hash = '#/preselection'; },
+  filter: (k) => { S.filter = k; S.claim = null; }, select: (id) => { S.selected = id; S.claim = null; }, claim: (i) => { S.claim = S.claim === +i ? null : +i; S.toProof = S.claim != null; }, interview: (id) => { S.interview = id; },
   keep: (id) => { const cur = S.shortlist || S.run.suggested_shortlist; S.shortlist = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]; },
   decide: async () => {
     const id = S.run.run_id; S.deciding = true; render();
@@ -494,7 +515,12 @@ function render() {
   const typed = $('#q')?.value, caret = a?.selectionStart, open = [...main.querySelectorAll('details[open][data-key]')].map((d) => d.dataset.key);
   // Annotation : on remonte en haut de page quand on passe à un autre CV.
   const pdf = $('iframe.pdf', main);
+  const old = $('.cv-text', main), at = old && [old.dataset.cv, old.scrollTop];
   main.innerHTML = view();
+  const sheet = $('.cv-text', main), proof = S.toProof && $('mark.on', main);
+  if (sheet && at?.[0] === sheet.dataset.cv) sheet.scrollTop = at[1];
+  if (proof) { sheet.scrollTo({ top: proof.offsetTop - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (sheet.getBoundingClientRect().top > innerHeight - 120) sheet.scrollIntoView({ block: 'center' }); }
+  S.toProof = false;
   const next = $('iframe.pdf', main);
   if (pdf && next && pdf.src !== next.src) scrollTo(0, 0);
   open.forEach((k) => { const d = $(`details[data-key="${CSS.escape(k)}"]`, main); if (d) d.open = true; });
@@ -502,6 +528,7 @@ function render() {
   if (focus) { const el = $(focus, main); el?.focus({ preventScroll: true }); if (caret != null && el?.setSelectionRange && el.type !== 'file') el.setSelectionRange(caret, caret); }
   document.title = `${title} · TalentMatch`;
   document.querySelectorAll('.links a').forEach((l) => l.hash === `#/${page() === 'annotation' ? 'evaluation' : page()}` ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+  const nav = $('.links'); nav.scrollLeft = $('[aria-current]', nav).offsetLeft - nav.offsetLeft - 24;   // mobile : l'onglet actif reste visible
 }
 window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); });
 

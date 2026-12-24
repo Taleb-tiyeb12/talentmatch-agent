@@ -14,7 +14,7 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 
 Le projet se présente en captures d'écran.
 
-**Présélection** : classement, notes justifiées par des citations du CV, CV piégé signalé.
+**Présélection** : chaque note est justifiée par des citations. Un clic sur un critère montre ses preuves, surlignées dans le CV.
 
 ![Présélection](docs/captures/preselection.png)
 

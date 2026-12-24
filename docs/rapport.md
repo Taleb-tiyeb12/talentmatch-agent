@@ -277,7 +277,6 @@ Les 5 attaques sont neutralisées, et les règles ne signalent à tort aucun des
 - La recherche web (F11 et F15) a été testée avec Tavily sur un cas chacune, sans mesurer la qualité des résultats. Pour F15, l'absence d'offre pertinente a été forcée. Aucune identité n'est envoyée à Tavily.
 - LangSmith a été testé avec un vrai compte, sur une exécution du mode candidat et une question à l'assistant. Le premier essai a montré un défaut que l'envoi simulé n'avait pas vu : un nom fictif passait dans un objet interne de LangGraph. Après correction, aucun nom, e-mail, téléphone ou ville des 11 CV contrôlés n'apparaît dans les 29 étapes reçues. Ce contrôle ne prouve pas qu'aucune fuite n'est possible.
 - Une version 3 du prompt de notation, avec des exemples (few-shot), est écrite mais pas encore évaluée : 6 notations sur 73, à cause du quota. L'application garde la version 2.
-- La vidéo de démonstration reste à faire.
 
 ## 7. Éthique et données personnelles
 

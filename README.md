@@ -12,7 +12,7 @@ Le cahier des charges complet est dans [`docs/cahier-des-charges.md`](docs/cahie
 
 ## Aperçu
 
-Le projet se présente en captures d'écran. Une vidéo pourra être ajoutée plus tard, avec le [déroulé prévu](docs/script-demo.md).
+Le projet se présente en captures d'écran.
 
 **Présélection** : classement, notes justifiées par des citations du CV, CV piégé signalé.
 

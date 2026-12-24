@@ -8,7 +8,7 @@
 | **Auteur** | Taleb jidou Mohamed Tiyeb — projet individuel |
 | **Version** | v0.3 — cadrage validé (solo, 1 semaine, double mode, Kaggle, données en anglais) |
 | **Date** | 20/12/2026 |
-| **Rendu** | Fin de semaine — un dépôt Git contenant le code, ce cahier des charges et la démo |
+| **Rendu** | Fin de semaine — un dépôt Git contenant le code, ce cahier des charges et le rapport |
 | **Langue** | Données, prompts et réponses de l'agent en **anglais** (jeux Kaggle d'origine, sans traduction) ; documentation et rapport en français |
 
 ---
@@ -254,7 +254,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 3. **Notebook d'expérimentation** (prototypage des prompts, comparaisons de techniques).
 4. **Jeux de données** fictifs + golden set annoté.
 5. **Rapport** (contexte, état de l'art court, architecture, choix, résultats d'évaluation, limites, éthique).
-6. **Démo** (vidéo de 3 min environ).
+6. **Captures d'écran** de l'application (`docs/captures/`).
 
 ## 13. Planning prévisionnel
 
@@ -268,7 +268,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 | **J4** | FastAPI + interface web (Recruteur, Candidat, Chat) ; questions d'entretien et brouillons d'e-mails | Démo utilisable dans le navigateur |
 | **J5** | Workflow n8n (formulaire → API → tri → tableau de suivi) | Une candidature est traitée automatiquement |
 | **J6** | Golden set + scripts d'évaluation (avec/sans reflection, avec/sans anonymisation, dense/hybride/rerank) | Tableau de résultats chiffrés |
-| **J7** | README, rapport court, vidéo de démo, nettoyage du dépôt | Dépôt prêt à rendre |
+| **J7** | README, rapport court, captures d'écran, nettoyage du dépôt | Dépôt prêt à rendre |
 
 **Si le temps manque, on retire dans cet ordre :** F11 et F15 (web) → F20 → F10 (chat) → F14 (lettre).
 
@@ -287,7 +287,7 @@ Ces comparaisons « avec / sans » forment le cœur du rapport : elles montrent 
 
 ## 15. Décisions de cadrage
 
-- [x] Rendu : **fin de semaine**, sous forme d'un **dépôt Git** (code + cahier des charges + démo).
+- [x] Rendu : **fin de semaine**, sous forme d'un **dépôt Git** (code + cahier des charges + rapport).
 - [x] Projet **individuel**.
 - [x] **Double mode** recruteur + candidat retenu.
 - [x] Données issues de **Kaggle**, gardées **en anglais** (pas de traduction).
